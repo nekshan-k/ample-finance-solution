@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
 import { useCurrency } from "@/app/context/CurrencyContext";
 import { convertCurrency, formatCurrencyByCode, localeToCurrency } from "@/app/lib/currency";
 import { Layout } from "@/app/components/layout/Layout";
 import { Button } from "@/app/components/ui/button";
-import { ArrowRight, Shield, Heart, Car, Plane, Home, Users, CheckCircle, Download } from "lucide-react";
+import { Breadcrumb } from "@/app/components/ui/breadcrumb-custom";
+import { ArrowRight, Shield, Heart, Car, Plane, Home, Users, CheckCircle, Download, Sparkles, TrendingUp } from "lucide-react";
 import { useTheme } from "@/app/context/ThemeContext";
+import { InsuranceCalculator } from "@/app/components/InsuranceCalculator";
 
 export default function Insurance() {
   const t = useTranslations('insurancePage');
@@ -125,10 +128,18 @@ export default function Insurance() {
     <Layout>
       <section className="pt-32 pb-12 bg-gradient-to-b from-success/5 to-transparent overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl overflow-hidden">
-            <span className="inline-block px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium mb-4">
-              {t('tag')}
-            </span>
+          <Breadcrumb />
+          
+          <div className="max-w-3xl overflow-hidden mt-8">
+            <div className="flex items-center gap-2 mb-4">
+              <span className="inline-block px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium">
+                {t('tag')}
+              </span>
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                <Sparkles className="w-3 h-3" />
+                Compare & Save
+              </span>
+            </div>
             <h1 className="text-4xl sm:text-5xl font-bold mb-6 break-words overflow-hidden">
               {t('title')} <span className={useGradient ? "gradient-text" : "solid-text"}>{t('titleHighlight')}</span>
             </h1>
@@ -136,10 +147,12 @@ export default function Insurance() {
               {t('subtitle')}
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button variant="hero" size="lg">
-                {t('getQuote')} <ArrowRight className="w-5 h-5" />
-              </Button>
-              <Button variant="outline" size="lg">
+              <Link href="/pages/contact">
+                <Button variant="hero" size="lg">
+                  {t('getQuote')} <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Button variant="outline" size="lg" onClick={() => window.scrollTo({ top: 800, behavior: 'smooth' })}>
                 {t('comparePlans')}
               </Button>
             </div>
@@ -160,6 +173,12 @@ export default function Insurance() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-secondary/20 overflow-hidden">
+        <div className="container mx-auto px-4">
+             <InsuranceCalculator />
         </div>
       </section>
 

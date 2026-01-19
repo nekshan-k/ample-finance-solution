@@ -10,37 +10,34 @@
       "page": "/",
       "matchers": [
         {
-          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!api|_next\\/static|_next\\/image|favicon.ico|manifest.json|robots.txt).*))(.json)?[\\/#\\?]?$",
-          "originalSource": "/((?!api|_next/static|_next/image|favicon.ico|manifest.json|robots.txt).*)"
+          "regexp": "^/.*$",
+          "originalSource": "/:path*"
         }
       ],
       "wasm": [],
       "assets": [],
       "env": {
-        "__NEXT_BUILD_ID": "E3FkP-7eT75Ymsr7IrFCE",
-        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "aorrVxhwD0jeY1BmfGTxZ3uttv/tzI3xaI1+BNWRUxk=",
-        "__NEXT_PREVIEW_MODE_ID": "d907d09a91e0caac7ee8dd33c3530aef",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "0f242b951c0534afe8667a678d484425bdb52e3f841b9b835ed46208a08dc323",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "c7fe82a8e6d411d2b8f0920d6c6c2544c4e1c140b6f9e9571a107db391167717"
+        "__NEXT_BUILD_ID": "development",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "UWLNIxgFHcLT0RTt9WntXOCJ/SHGXyqd1WCqUzsSi3Q="
       }
     }
   },
   "functions": {
-    "/icon/route": {
+    "/icon/[[...__metadata_id__]]/route": {
       "files": [
         "server/middleware-build-manifest.js",
         "server/middleware-react-loadable-manifest.js",
         "server/next-font-manifest.js",
         "server/interception-route-rewrite-manifest.js",
         "server/edge-runtime-webpack.js",
-        "server/app/icon/route.js"
+        "server/app/icon/[[...__metadata_id__]]/route.js"
       ],
-      "name": "app/icon/route",
-      "page": "/icon/route",
+      "name": "app/icon/[[...__metadata_id__]]/route",
+      "page": "/icon/[[...__metadata_id__]]/route",
       "matchers": [
         {
-          "regexp": "^/icon$",
-          "originalSource": "/icon"
+          "regexp": "^/icon(?:/(?<__metadata_id__>.+?))?$",
+          "originalSource": "/icon/[[...__metadata_id__]]"
         }
       ],
       "wasm": [
@@ -60,11 +57,8 @@
         }
       ],
       "env": {
-        "__NEXT_BUILD_ID": "E3FkP-7eT75Ymsr7IrFCE",
-        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "aorrVxhwD0jeY1BmfGTxZ3uttv/tzI3xaI1+BNWRUxk=",
-        "__NEXT_PREVIEW_MODE_ID": "d907d09a91e0caac7ee8dd33c3530aef",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "0f242b951c0534afe8667a678d484425bdb52e3f841b9b835ed46208a08dc323",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "c7fe82a8e6d411d2b8f0920d6c6c2544c4e1c140b6f9e9571a107db391167717"
+        "__NEXT_BUILD_ID": "development",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "UWLNIxgFHcLT0RTt9WntXOCJ/SHGXyqd1WCqUzsSi3Q="
       }
     }
   },

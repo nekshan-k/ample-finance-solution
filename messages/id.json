@@ -674,5 +674,152 @@
     "GBP": "Pound Inggris (£)",
     "conversionNote": "Semua jumlah adalah konversi perkiraan",
     "baseCurrency": "Mata uang dasar: INR"
+  },
+  "loanCalculator": {
+    "tag": "Alat Keuangan",
+    "title": "Kalkulator Transfer Saldo",
+    "description": "Bandingkan dan hitung penghematan dari transfer saldo",
+    "personal": "Pinjaman Pribadi",
+    "home": "Pinjaman Rumah",
+    "business": "Pinjaman Bisnis",
+    "currentLoanDetails": "Detail Pinjaman Saat Ini",
+    "loanAmountRupees": "Jumlah Pinjaman (₹)",
+    "currentOutstanding": "Saldo Saat Ini (₹)",
+    "currentROI": "ROI Saat Ini (%)",
+    "totalTenure": "Total Jangka Waktu (Bulan)",
+    "remainingTenure": "Jangka Waktu Tersisa (Bulan)",
+    "balanceTransferOptions": "Opsi Transfer Saldo",
+    "newROI": "ROI Baru (%)",
+    "currentLoanSummary": "Ringkasan Pinjaman Saat Ini",
+    "balanceTransferSummary": "Ringkasan Transfer Saldo",
+    "emi": "EMI",
+    "newEMI": "EMI Baru",
+    "totalPayment": "Total Pembayaran",
+    "totalInterest": "Total Bunga",
+    "remainingInterest": "Bunga Tersisa",
+    "totalInterestSaved": "Total Bunga yang Dihemat",
+    "applyNow": "Ajukan Sekarang",
+    "loanAmount": "Jumlah Pinjaman",
+    "interestRate": "Suku Bunga (per tahun)",
+    "loanTenure": "Jangka Waktu Pinjaman",
+    "years": "Tahun",
+    "year": "Tahun",
+    "monthlyEMI": "EMI Bulanan",
+    "principalAmount": "Jumlah Pokok",
+    "paymentBreakdown": "Rincian Pembayaran",
+    "principal": "Pokok",
+    "interest": "Bunga",
+    "showSchedule": "Tampilkan Jadwal Amortisasi",
+    "hideSchedule": "Sembunyikan Jadwal Amortisasi",
+    "amortizationSchedule": "Jadwal Amortisasi",
+    "scheduleDescription": "Rincian pembayaran bulanan yang terperinci",
+    "month": "Bulan",
+    "balance": "Saldo"
+  },
+  "insuranceCalculator": {
+    "tag": "Alat Asuransi",
+    "title": "Kalkulator Pertanggungan",
+    "description": "Perkirakan kebutuhan pertanggungan Asuransi Jiwa dan Kesehatan Anda secara akurat",
+    "lifeTab": "Asuransi Jiwa",
+    "healthTab": "Asuransi Kesehatan",
+    "personalDetails": "Detail Pribadi",
+    "yourAge": "Usia Anda",
+    "annualIncome": "Pendapatan Tahunan",
+    "existingLiabilities": "Kewajiban Saat Ini",
+    "existingCover": "Pertanggungan Saat Ini",
+    "coverageSummary": "Ringkasan Pertanggungan",
+    "incomeReplacement": "Penggantian Pendapatan",
+    "liabilityProtection": "Perlindungan Kewajiban",
+    "estimatedAnnualPremium": "Perkiraan Premi Tahunan",
+    "recommendedLifeCover": "Pertanggungan Jiwa yang Disarankan",
+    "getQuotes": "Dapatkan Penawaran Jiwa",
+    "familyDetails": "Detail Keluarga",
+    "numberOfAdults": "Jumlah Dewasa",
+    "numberOfChildren": "Jumlah Anak",
+    "ageOfEldestMember": "Usia Anggota Tertua",
+    "planSummary": "Ringkasan Rencana",
+    "membersCovered": "Anggota Tertanggung",
+    "recommendedHealthCover": "Pertanggungan Kesehatan yang Disarankan",
+    "getHealthQuotes": "Dapatkan Penawaran Kesehatan"
+  },
+  "productsPage": {
+    "title": "Produk",
+    "titleHighlight": "Kami",
+    "subtitle": "Solusi investasi dan perlindungan yang komprehensif dirancang untuk membantu Anda mencapai tujuan keuangan.",
+    "investments": "Investasi",
+    "protection": "Perlindungan",
+    "creditLoans": "Kredit & Pinjaman",
+    "mutualFunds": "Reksa Dana",
+    "mutualFundsDesc": "Mulai membangun kekayaan dengan reksa dana terbaik India",
+    "insuranceProducts": "Produk Asuransi",
+    "insuranceDesc": "Perlindungan komprehensif untuk ketidakpastian hidup",
+    "loanProducts": "Produk Pinjaman",
+    "loanProductsDesc": "Pinjaman cepat dan mudah untuk setiap kebutuhan keuangan",
+    "viewAllFunds": "Lihat Semua Dana",
+    "viewAllPlans": "Lihat Semua Rencana",
+    "viewAllLoans": "Lihat Semua Pinjaman",
+    "expectedReturns": "Perkiraan Hasil",
+    "riskLevel": "Tingkat Risiko",
+    "readyToStart": "Siap untuk Memulai?",
+    "readyDesc": "Unduh aplikasi kami dan akses semua produk. Mulai berinvestasi atau ajukan pinjaman hari ini.",
+    "downloadApp": "Unduh Aplikasi",
+    "equityFunds": {
+      "name": "Dana Ekuitas",
+      "desc": "Berinvestasi dalam saham untuk penciptaan kekayaan jangka panjang",
+      "returns": "12-15% rata-rata",
+      "risk": "Tinggi"
+    },
+    "debtFunds": {
+      "name": "Dana Utang",
+      "desc": "Hasil stabil dengan risiko lebih rendah melalui obligasi",
+      "returns": "7-9% rata-rata",
+      "risk": "Rendah"
+    },
+    "hybridFunds": {
+      "name": "Dana Hibrid",
+      "desc": "Yang terbaik dari investasi ekuitas dan utang",
+      "returns": "10-12% rata-rata",
+      "risk": "Sedang"
+    },
+    "healthInsurance": {
+      "name": "Asuransi Kesehatan",
+      "desc": "Perlindungan medis komprehensif untuk Anda dan keluarga",
+      "coverage": "Hingga ₹1Cr"
+    },
+    "termInsurance": {
+      "name": "Asuransi Berjangka",
+      "desc": "Lindungi masa depan keuangan keluarga Anda",
+      "coverage": "Hingga ₹2Cr"
+    },
+    "motorInsurance": {
+      "name": "Asuransi Kendaraan",
+      "desc": "Perlindungan lengkap untuk kendaraan Anda",
+      "coverage": "Komprehensif"
+    },
+    "travelInsurance": {
+      "name": "Asuransi Perjalanan",
+      "desc": "Bepergian tanpa khawatir dengan perlindungan lengkap",
+      "coverage": "Global"
+    },
+    "homeLoans": {
+      "name": "Pinjaman Rumah",
+      "desc": "Miliki rumah impian Anda dengan pembiayaan mudah",
+      "coverage": "Hingga ₹1Cr"
+    },
+    "personalLoans": {
+      "name": "Pinjaman Pribadi",
+      "desc": "Dana cepat untuk kebutuhan keuangan apa pun",
+      "coverage": "Hingga ₹50L"
+    },
+    "businessLoans": {
+      "name": "Pinjaman Bisnis",
+      "desc": "Kembangkan bisnis Anda dengan pembiayaan fleksibel",
+      "coverage": "Hingga ₹1Cr"
+    },
+    "educationLoans": {
+      "name": "Pinjaman Pendidikan",
+      "desc": "Investasikan dalam pendidikan masa depan Anda",
+      "coverage": "Hingga ₹40L"
+    }
   }
 }

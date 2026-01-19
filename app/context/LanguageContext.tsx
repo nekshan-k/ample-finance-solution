@@ -1,7 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { Locale, locales, defaultLocale, getLocaleFromCookie } from '../../i18n/config';
+import { createContext, useContext, useState, ReactNode } from 'react';
+import { Locale, defaultLocale } from '../../i18n/config';
 
 interface LanguageContextType {
   locale: Locale;
@@ -10,13 +10,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
-
-  useEffect(() => {
-    const savedLocale = getLocaleFromCookie();
-    setLocaleState(savedLocale);
-  }, []);
+export function LanguageProvider({ children, initialLocale }: { children: ReactNode; initialLocale?: Locale }) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale ?? defaultLocale);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);

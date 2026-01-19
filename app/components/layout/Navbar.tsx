@@ -2,18 +2,22 @@
 
 import { useState, useEffect, useCallback, memo } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, LogOut, User } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { cn } from "@/app/lib/utils";
 import { useAuth } from "@/app/context/AuthContext";
-import { LoginModal } from "@/app/components/LoginModal";
 import { LanguageSwitcher } from "@/app/components/LanguageSwitcher";
 import { CurrencySwitcher } from "@/app/components/CurrencySwitcher";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/app/components/ui/dropdown-menu";
 import { useTranslations } from 'next-intl';
 import { useTheme } from '@/app/context/ThemeContext';
+import dynamic from "next/dynamic";
+
+const LoginModal = dynamic(
+  () => import("@/app/components/LoginModal").then((m) => ({ default: m.LoginModal })),
+  { ssr: false, loading: () => null }
+);
 
 export const Navbar = memo(function Navbar() {
   const t = useTranslations('nav');
@@ -25,9 +29,10 @@ export const Navbar = memo(function Navbar() {
       name: t('products'),
       href: "/pages/products",
       submenu: [
+        { name: "All Products", href: "/pages/products" },
         { name: t('mutualFunds'), href: "/pages/products/mutual-funds" },
         { name: t('insurance'), href: "/pages/products/insurance" },
-        { name: t('loans'), href: "/pages/products/loans" }
+        { name: t('loans'), href: "/pages/loans" }
       ]
     },
     { name: t('about'), href: "/pages/about" },
@@ -294,7 +299,9 @@ export const Navbar = memo(function Navbar() {
         )}
       </div>
 
-      <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+      {isLoginModalOpen && (
+        <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+      )}
     </nav>
   );
 });

@@ -34,13 +34,29 @@ export function TrustSection() {
   const partners = [
     "HDFC Mutual Fund",
     "SBI Mutual Fund",
-    "ICICI Prudential",
+    "ICICI Prudential Mutual Fund",
     "Axis Mutual Fund",
-    "Kotak Mahindra",
-    "Nippon India",
-    "Tata AIA",
+    "Kotak Mahindra Mutual Fund",
+    "Nippon India Mutual Fund",
+    "Tata Mutual Fund",
+    "Aditya Birla Sun Life Mutual Fund",
+    "Mirae Asset Mutual Fund",
+    "DSP Mutual Fund",
+    "Franklin Templeton Mutual Fund",
+    "UTI Mutual Fund",
+    "Canara Robeco Mutual Fund",
+    "HSBC Mutual Fund",
+    "PGIM India Mutual Fund",
+    "Quantum Mutual Fund",
+    "Edelweiss Mutual Fund",
+    "Union Mutual Fund",
     "Max Life Insurance",
+    "Tata AIA",
+    "HDFC Life",
+    "ICICI Prudential Life",
   ];
+
+  const marqueePartners = [...partners, ...partners];
 
   return (
     <section className="py-24 bg-secondary/50 overflow-hidden">
@@ -77,18 +93,62 @@ export function TrustSection() {
           <p className="text-sm text-muted-foreground mb-8">
             {t('trustedPartners')}
           </p>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 opacity-60 overflow-hidden">
-            {partners.map((partner) => (
-              <div
-                key={partner}
-                className="px-4 sm:px-6 py-3 bg-card rounded-lg text-sm font-medium text-muted-foreground break-words overflow-hidden"
-              >
-                {partner}
-              </div>
-            ))}
+
+          <div className="partners-marquee relative overflow-hidden opacity-70">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-secondary/50 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-secondary/50 to-transparent" />
+
+            <div className="partners-track flex items-center gap-4 sm:gap-6 lg:gap-8 w-max">
+              {marqueePartners.map((partner, index) => (
+                <div
+                  key={`${partner}-${index}`}
+                  aria-hidden={index >= partners.length}
+                  className="px-4 sm:px-6 py-3 bg-card rounded-lg text-sm font-medium text-muted-foreground whitespace-nowrap"
+                >
+                  {partner}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .partners-marquee {
+          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+          -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+          );
+        }
+
+        .partners-track {
+          animation: partnersMarquee 92s linear infinite;
+          will-change: transform;
+        }
+
+        .partners-marquee:hover .partners-track {
+          animation-play-state: paused;
+        }
+
+        @keyframes partnersMarquee {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .partners-track {
+            animation: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }

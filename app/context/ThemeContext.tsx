@@ -220,7 +220,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setPrimaryColor, 
       setColorIntensity, 
       setGradientIntensity, 
-      setUseGradient 
+      setUseGradient
     }}>
       {children}
     </ThemeContext.Provider>

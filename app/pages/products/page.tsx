@@ -5,106 +5,107 @@ import Link from "next/link";
 import { ArrowRight, TrendingUp, Shield, Heart, Car, Plane, Briefcase, Home, DollarSign } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { useTheme } from "@/app/context/ThemeContext";
-
-const mutualFundCategories = [
-  {
-    name: "Equity Funds",
-    description: "Invest in stocks for long-term wealth creation",
-    returns: "12-15% avg.",
-    risk: "High",
-    icon: TrendingUp,
-  },
-  {
-    name: "Debt Funds",
-    description: "Stable returns with lower risk through bonds",
-    returns: "7-9% avg.",
-    risk: "Low",
-    icon: Shield,
-  },
-  {
-    name: "Hybrid Funds",
-    description: "Best of both equity and debt investments",
-    returns: "10-12% avg.",
-    risk: "Moderate",
-    icon: Briefcase,
-  },
-];
-
-const insuranceProducts = [
-  {
-    name: "Health Insurance",
-    description: "Comprehensive medical coverage for you and family",
-    coverage: "Up to ₹1Cr",
-    icon: Heart,
-    color: "from-success to-success/70",
-  },
-  {
-    name: "Term Insurance",
-    description: "Protect your family's financial future",
-    coverage: "Up to ₹2Cr",
-    icon: Shield,
-    color: "from-primary to-primary/70",
-  },
-  {
-    name: "Motor Insurance",
-    description: "Complete protection for your vehicles",
-    coverage: "Comprehensive",
-    icon: Car,
-    color: "from-primary to-success",
-  },
-  {
-    name: "Travel Insurance",
-    description: "Travel worry-free with complete coverage",
-    coverage: "Global",
-    icon: Plane,
-    color: "from-success to-primary/70",
-  },
-];
-
-const loanProducts = [
-  {
-    name: "Home Loans",
-    description: "Own your dream home with easy financing",
-    coverage: "Up to ₹1Cr",
-    icon: Home,
-    color: "from-primary to-primary/70",
-  },
-  {
-    name: "Personal Loans",
-    description: "Quick funds for any financial need",
-    coverage: "Up to ₹50L",
-    icon: DollarSign,
-    color: "from-success to-success/70",
-  },
-  {
-    name: "Business Loans",
-    description: "Grow your business with flexible financing",
-    coverage: "Up to ₹1Cr",
-    icon: Briefcase,
-    color: "from-primary to-success",
-  },
-  {
-    name: "Education Loans",
-    description: "Invest in your future education",
-    coverage: "Up to ₹40L",
-    icon: TrendingUp,
-    color: "from-success to-primary/70",
-  },
-];
+import { useTranslations } from 'next-intl';
 
 export default function Products() {
   const { useGradient } = useTheme();
+  const t = useTranslations('productsPage');
+  
+  const mutualFundCategories = [
+    {
+      name: t('equityFunds.name'),
+      description: t('equityFunds.desc'),
+      returns: t('equityFunds.returns'),
+      risk: t('equityFunds.risk'),
+      icon: TrendingUp,
+    },
+    {
+      name: t('debtFunds.name'),
+      description: t('debtFunds.desc'),
+      returns: t('debtFunds.returns'),
+      risk: t('debtFunds.risk'),
+      icon: Shield,
+    },
+    {
+      name: t('hybridFunds.name'),
+      description: t('hybridFunds.desc'),
+      returns: t('hybridFunds.returns'),
+      risk: t('hybridFunds.risk'),
+      icon: Briefcase,
+    },
+  ];
+
+  const insuranceProducts = [
+    {
+      name: t('healthInsurance.name'),
+      description: t('healthInsurance.desc'),
+      coverage: t('healthInsurance.coverage'),
+      icon: Heart,
+      color: "from-success to-success/70",
+    },
+    {
+      name: t('termInsurance.name'),
+      description: t('termInsurance.desc'),
+      coverage: t('termInsurance.coverage'),
+      icon: Shield,
+      color: "from-primary to-primary/70",
+    },
+    {
+      name: t('motorInsurance.name'),
+      description: t('motorInsurance.desc'),
+      coverage: t('motorInsurance.coverage'),
+      icon: Car,
+      color: "from-primary to-success",
+    },
+    {
+      name: t('travelInsurance.name'),
+      description: t('travelInsurance.desc'),
+      coverage: t('travelInsurance.coverage'),
+      icon: Plane,
+      color: "from-success to-primary/70",
+    },
+  ];
+
+  const loanProducts = [
+    {
+      name: t('homeLoans.name'),
+      description: t('homeLoans.desc'),
+      coverage: t('homeLoans.coverage'),
+      icon: Home,
+      color: "from-primary to-primary/70",
+    },
+    {
+      name: t('personalLoans.name'),
+      description: t('personalLoans.desc'),
+      coverage: t('personalLoans.coverage'),
+      icon: DollarSign,
+      color: "from-success to-success/70",
+    },
+    {
+      name: t('businessLoans.name'),
+      description: t('businessLoans.desc'),
+      coverage: t('businessLoans.coverage'),
+      icon: Briefcase,
+      color: "from-primary to-success",
+    },
+    {
+      name: t('educationLoans.name'),
+      description: t('educationLoans.desc'),
+      coverage: t('educationLoans.coverage'),
+      icon: TrendingUp,
+      color: "from-success to-primary/70",
+    },
+  ];
   
   return (
     <Layout>
       <section className="pt-32 pb-20 bg-gradient-to-b from-primary/5 to-transparent">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-6">
-            Our <span className={useGradient ? "gradient-text" : "solid-text"}>Products</span>
+            {t('title')} <span className={useGradient ? "gradient-text" : "solid-text"}>{t('titleHighlight')}</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Comprehensive investment and protection solutions designed to help you 
-            achieve your financial goals.
+            {t('subtitle')}
           </p>
         </div>
       </section>
@@ -114,16 +115,16 @@ export default function Products() {
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div>
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                Investments
+                {t('investments')}
               </span>
-              <h2 className="text-3xl font-bold">Mutual Funds</h2>
+              <h2 className="text-3xl font-bold">{t('mutualFunds')}</h2>
               <p className="text-muted-foreground mt-2">
-                Start building wealth with India's top-performing mutual funds
+                {t('mutualFundsDesc')}
               </p>
             </div>
             <Button variant="outline" asChild>
-              <Link href="/products/mutual-funds">
-                View All Funds <ArrowRight className="w-4 h-4" />
+              <Link href="/pages/products/mutual-funds">
+                {t('viewAllFunds')} <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
           </div>
@@ -142,11 +143,11 @@ export default function Products() {
                 <div className="flex gap-6">
                   <div>
                     <p className="text-lg font-bold text-success">{category.returns}</p>
-                    <p className="text-xs text-muted-foreground">Expected Returns</p>
+                    <p className="text-xs text-muted-foreground">{t('expectedReturns')}</p>
                   </div>
                   <div>
                     <p className="text-lg font-bold">{category.risk}</p>
-                    <p className="text-xs text-muted-foreground">Risk Level</p>
+                    <p className="text-xs text-muted-foreground">{t('riskLevel')}</p>
                   </div>
                 </div>
               </div>
@@ -160,16 +161,16 @@ export default function Products() {
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div>
               <span className="inline-block px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium mb-4">
-                Protection
+                {t('protection')}
               </span>
-              <h2 className="text-3xl font-bold">Insurance Products</h2>
+              <h2 className="text-3xl font-bold">{t('insuranceProducts')}</h2>
               <p className="text-muted-foreground mt-2">
-                Comprehensive coverage for life's uncertainties
+                {t('insuranceDesc')}
               </p>
             </div>
             <Button variant="outline" asChild>
-              <Link href="/products/insurance">
-                View All Plans <ArrowRight className="w-4 h-4" />
+              <Link href="/pages/products/insurance">
+                {t('viewAllPlans')} <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
           </div>
@@ -197,16 +198,16 @@ export default function Products() {
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div>
               <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                Credit & Loans
+                {t('creditLoans')}
               </span>
-              <h2 className="text-3xl font-bold">Loan Products</h2>
+              <h2 className="text-3xl font-bold">{t('loanProducts')}</h2>
               <p className="text-muted-foreground mt-2">
-                Quick and easy loans for every financial need
+                {t('loanProductsDesc')}
               </p>
             </div>
             <Button variant="outline" asChild>
-              <Link href="/products/loans">
-                View All Loans <ArrowRight className="w-4 h-4" />
+              <Link href="/pages/loans">
+                {t('viewAllLoans')} <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
           </div>
@@ -232,17 +233,16 @@ export default function Products() {
       <section className="py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-4">
-            Ready to Get Started?
+            {t('readyToStart')}
           </h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            Download our app and access all products. Start investing or apply for loans today.
+            {t('readyDesc')}
           </p>
           <Button variant="hero" size="xl">
-            Download App <ArrowRight className="w-5 h-5" />
+            {t('downloadApp')} <ArrowRight className="w-5 h-5" />
           </Button>
         </div>
       </section>
     </Layout>
   );
 }
-

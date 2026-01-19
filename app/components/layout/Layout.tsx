@@ -19,10 +19,10 @@ export const Layout = memo(function Layout({ children }: LayoutProps) {
   useDynamicFavicon();
   
   return (
-    <div className="min-h-screen overflow-hidden flex flex-col">
+    <div className="min-h-screen overflow-hidden flex flex-col relative">
       <Navbar />
       <FloatingThemeButton />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 relative z-10">{children}</main>
       <Footer />
     </div>
   );

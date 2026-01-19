@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Play, Shield, TrendingUp, Users } from "lucide-react";
+import { ArrowRight, Shield, TrendingUp, Users, Heart, Car, Home, Briefcase } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import Link from "next/link";
 import { useTranslations, useLocale } from 'next-intl';
@@ -42,11 +42,25 @@ export function HeroSection() {
     { icon: Shield, value: "100%", label: t('securePlatform') },
   ];
 
-  const mockActions = [
-    t('mock.actions.invest'),
-    t('mock.actions.sip'),
-    t('mock.actions.insurance'),
-    t('mock.actions.more'),
+  const products = [
+    { 
+      name: "Mutual Funds", 
+      icon: TrendingUp, 
+      href: "/pages/products/mutual-funds",
+      color: "from-primary to-primary/70"
+    },
+    { 
+      name: "Insurance", 
+      icon: Shield, 
+      href: "/pages/products/insurance",
+      color: "from-success to-success/70"
+    },
+    { 
+      name: "Loans", 
+      icon: Home, 
+      href: "/pages/loans",
+      color: "from-primary to-success"
+    },
   ];
 
   return (
@@ -73,19 +87,34 @@ export function HeroSection() {
               {t('subtitle')}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start mb-12 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.2s" }}>
-              <Button variant="hero" size="sm" className="text-sm sm:text-base sm:h-12 sm:px-8" asChild>
-                <Link href="/products">
-                  {t('cta')} <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.2s" }}>
+              {products.map((product) => (
+                <Link 
+                  key={product.name}
+                  href={product.href}
+                  className="group"
+                >
+                  <div className="bg-card rounded-xl p-4 sm:p-6 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1 text-center">
+                    <div className={`w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-xl bg-gradient-to-br ${product.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                      <product.icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+                    </div>
+                    <h3 className="text-sm sm:text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {product.name}
+                    </h3>
+                  </div>
                 </Link>
-              </Button>
-              <Button variant="outline" size="sm" className="text-sm sm:text-base sm:h-12 sm:px-8 gap-2">
-                <Play className="w-4 h-4 sm:w-5 sm:h-5" />
-                {t('learnMore')}
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start mb-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.3s" }}>
+              <Button variant="hero" size="sm" className="text-sm sm:text-base sm:h-12 sm:px-8" asChild>
+                <Link href="/pages/products">
+                  Explore All Products <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Link>
               </Button>
             </div>
 
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4 sm:gap-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.3s" }}>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 sm:gap-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.4s" }}>
               {stats.map((stat) => (
                 <div key={stat.label} className="text-center lg:text-left">
                   <div className="flex items-center gap-2 justify-center lg:justify-start mb-1">
@@ -122,29 +151,23 @@ export function HeroSection() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-2 mb-4">
-                      {mockActions.map((action) => (
-                        <div key={action} className="text-center">
-                          <div className="w-10 h-10 mx-auto rounded-xl bg-primary/10 flex items-center justify-center mb-1">
-                            <div className="w-4 h-4 rounded bg-primary" />
+                    <div className="space-y-3 mb-4">
+                      {products.map((product, idx) => (
+                        <div key={product.name} className="bg-card rounded-xl p-3 shadow-soft">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${product.color} flex items-center justify-center`}>
+                              <product.icon className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-medium text-foreground truncate">{product.name}</p>
+                              <p className="text-xs text-muted-foreground truncate">
+                                {idx === 0 ? "High Returns" : idx === 1 ? "Full Coverage" : "Low Interest"}
+                              </p>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-muted-foreground" />
                           </div>
-                          <span className="text-[10px] text-muted-foreground truncate">{action}</span>
                         </div>
                       ))}
-                    </div>
-
-                    <div className="bg-card rounded-xl p-3 shadow-soft">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-lg ${useGradient ? 'gradient-primary' : 'solid-primary'}`} />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-foreground truncate">{t('mock.fundName')}</p>
-                          <p className="text-xs text-muted-foreground truncate">{t('mock.fundType')}</p>
-                        </div>
-                        <div className="text-right flex-shrink-0">
-                          <p className="text-sm font-medium text-success">+18.2%</p>
-                          <p className="text-xs text-muted-foreground">{t('mock.fundReturnLabel')}</p>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>

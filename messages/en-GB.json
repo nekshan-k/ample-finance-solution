@@ -636,6 +636,153 @@
       "line2": "Jammu, Jammu and Kashmir 400051"
     }
   },
+  "loanCalculator": {
+    "tag": "Financial Tools",
+    "title": "Balance Transfer Calculator",
+    "description": "Compare and calculate savings from balance transfer",
+    "personal": "Personal Loan",
+    "home": "Home Loan",
+    "business": "Business Loan",
+    "currentLoanDetails": "Current Loan Details",
+    "loanAmountRupees": "Loan Amount (₹)",
+    "currentOutstanding": "Current Outstanding (₹)",
+    "currentROI": "Current ROI (%)",
+    "totalTenure": "Total Tenure (Months)",
+    "remainingTenure": "Remaining Tenure (Months)",
+    "balanceTransferOptions": "Balance Transfer Options",
+    "newROI": "New ROI (%)",
+    "currentLoanSummary": "Current Loan Summary",
+    "balanceTransferSummary": "Balance Transfer Summary",
+    "emi": "EMI",
+    "newEMI": "New EMI",
+    "totalPayment": "Total Payment",
+    "totalInterest": "Total Interest",
+    "remainingInterest": "Remaining Interest",
+    "totalInterestSaved": "Total Interest Saved",
+    "applyNow": "Apply Now",
+    "loanAmount": "Loan Amount",
+    "interestRate": "Interest Rate (p.a.)",
+    "loanTenure": "Loan Tenure",
+    "years": "Years",
+    "year": "Year",
+    "monthlyEMI": "Monthly EMI",
+    "principalAmount": "Principal Amount",
+    "paymentBreakdown": "Payment Breakdown",
+    "principal": "Principal",
+    "interest": "Interest",
+    "showSchedule": "Show Amortisation Schedule",
+    "hideSchedule": "Hide Amortisation Schedule",
+    "amortizationSchedule": "Amortisation Schedule",
+    "scheduleDescription": "Detailed month-by-month payment breakdown",
+    "month": "Month",
+    "balance": "Balance"
+  },
+  "insuranceCalculator": {
+    "tag": "Insurance Tools",
+    "title": "Coverage Calculator",
+    "description": "Estimate your Life and Health Insurance coverage needs accurately",
+    "lifeTab": "Life Insurance",
+    "healthTab": "Health Insurance",
+    "personalDetails": "Personal Details",
+    "yourAge": "Your Age",
+    "annualIncome": "Annual Income",
+    "existingLiabilities": "Existing Liabilities",
+    "existingCover": "Existing Cover",
+    "coverageSummary": "Coverage Summary",
+    "incomeReplacement": "Income Replacement",
+    "liabilityProtection": "Liability Protection",
+    "estimatedAnnualPremium": "Est. Annual Premium",
+    "recommendedLifeCover": "Recommended Life Cover",
+    "getQuotes": "Get Life Quotes",
+    "familyDetails": "Family Details",
+    "numberOfAdults": "Number of Adults",
+    "numberOfChildren": "Number of Children",
+    "ageOfEldestMember": "Age of Eldest Member",
+    "planSummary": "Plan Summary",
+    "membersCovered": "Members Covered",
+    "recommendedHealthCover": "Recommended Health Cover",
+    "getHealthQuotes": "Get Health Quotes"
+  },
+  "productsPage": {
+    "title": "Our",
+    "titleHighlight": "Products",
+    "subtitle": "Comprehensive investment and protection solutions designed to help you achieve your financial goals.",
+    "investments": "Investments",
+    "protection": "Protection",
+    "creditLoans": "Credit & Loans",
+    "mutualFunds": "Mutual Funds",
+    "mutualFundsDesc": "Start building wealth with India's top-performing mutual funds",
+    "insuranceProducts": "Insurance Products",
+    "insuranceDesc": "Comprehensive coverage for life's uncertainties",
+    "loanProducts": "Loan Products",
+    "loanProductsDesc": "Quick and easy loans for every financial need",
+    "viewAllFunds": "View All Funds",
+    "viewAllPlans": "View All Plans",
+    "viewAllLoans": "View All Loans",
+    "expectedReturns": "Expected Returns",
+    "riskLevel": "Risk Level",
+    "readyToStart": "Ready to Get Started?",
+    "readyDesc": "Download our app and access all products. Start investing or apply for loans today.",
+    "downloadApp": "Download App",
+    "equityFunds": {
+      "name": "Equity Funds",
+      "desc": "Invest in stocks for long-term wealth creation",
+      "returns": "12-15% avg.",
+      "risk": "High"
+    },
+    "debtFunds": {
+      "name": "Debt Funds",
+      "desc": "Stable returns with lower risk through bonds",
+      "returns": "7-9% avg.",
+      "risk": "Low"
+    },
+    "hybridFunds": {
+      "name": "Hybrid Funds",
+      "desc": "Best of both equity and debt investments",
+      "returns": "10-12% avg.",
+      "risk": "Moderate"
+    },
+    "healthInsurance": {
+      "name": "Health Insurance",
+      "desc": "Comprehensive medical coverage for you and family",
+      "coverage": "Up to ₹1Cr"
+    },
+    "termInsurance": {
+      "name": "Term Insurance",
+      "desc": "Protect your family's financial future",
+      "coverage": "Up to ₹2Cr"
+    },
+    "motorInsurance": {
+      "name": "Motor Insurance",
+      "desc": "Complete protection for your vehicles",
+      "coverage": "Comprehensive"
+    },
+    "travelInsurance": {
+      "name": "Travel Insurance",
+      "desc": "Travel worry-free with complete coverage",
+      "coverage": "Global"
+    },
+    "homeLoans": {
+      "name": "Home Loans",
+      "desc": "Own your dream home with easy financing",
+      "coverage": "Up to ₹1Cr"
+    },
+    "personalLoans": {
+      "name": "Personal Loans",
+      "desc": "Quick funds for any financial need",
+      "coverage": "Up to ₹50L"
+    },
+    "businessLoans": {
+      "name": "Business Loans",
+      "desc": "Grow your business with flexible financing",
+      "coverage": "Up to ₹1Cr"
+    },
+    "educationLoans": {
+      "name": "Education Loans",
+      "desc": "Invest in your future education",
+      "coverage": "Up to ₹40L"
+    }
+  },
   "footer": {
     "newsletter": {
       "title": "Stay Updated",

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Your trusted partner for smart investments. Mutual funds, insurance, and loans all in one place.",
     siteName: "Ample Finance",
   },
-  twitter: {
+  twitter: {  
     card: "summary_large_image",
     title: "Ample Finance - Smart Investments Made Simple",
     description: "Your trusted partner for smart investments. Start investing today.",

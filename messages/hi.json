@@ -640,5 +640,152 @@
       "regulatory": "नियामक"
     },
     "copyright": "© 2024 अपले फाइनेंस। सर्वाधिकार सुरक्षित।"
+  },
+  "loanCalculator": {
+    "tag": "वित्तीय उपकरण",
+    "title": "बैलेंस ट्रांसफर कैलकुलेटर",
+    "description": "बैलेंस ट्रांसफर से बचत की तुलना और गणना करें",
+    "personal": "व्यक्तिगत ऋण",
+    "home": "गृह ऋण",
+    "business": "व्यावसायिक ऋण",
+    "currentLoanDetails": "वर्तमान ऋण विवरण",
+    "loanAmountRupees": "ऋण राशि (₹)",
+    "currentOutstanding": "वर्तमान बकाया (₹)",
+    "currentROI": "वर्तमान ब्याज दर (%)",
+    "totalTenure": "कुल अवधि (महीने)",
+    "remainingTenure": "शेष अवधि (महीने)",
+    "balanceTransferOptions": "बैलेंस ट्रांसफर विकल्प",
+    "newROI": "नई ब्याज दर (%)",
+    "currentLoanSummary": "वर्तमान ऋण सारांश",
+    "balanceTransferSummary": "बैलेंस ट्रांसफर सारांश",
+    "emi": "EMI",
+    "newEMI": "नई EMI",
+    "totalPayment": "कुल भुगतान",
+    "totalInterest": "कुल ब्याज",
+    "remainingInterest": "शेष ब्याज",
+    "totalInterestSaved": "कुल बचत ब्याज",
+    "applyNow": "अभी आवेदन करें",
+    "loanAmount": "ऋण राशि",
+    "interestRate": "ब्याज दर (वार्षिक)",
+    "loanTenure": "ऋण अवधि",
+    "years": "वर्ष",
+    "year": "वर्ष",
+    "monthlyEMI": "मासिक EMI",
+    "principalAmount": "मूल राशि",
+    "paymentBreakdown": "भुगतान विवरण",
+    "principal": "मूल राशि",
+    "interest": "ब्याज",
+    "showSchedule": "परिशोधन अनुसूची दिखाएं",
+    "hideSchedule": "परिशोधन अनुसूची छुपाएं",
+    "amortizationSchedule": "परिशोधन अनुसूची",
+    "scheduleDescription": "विस्तृत महीने-दर-महीने भुगतान विवरण",
+    "month": "महीना",
+    "balance": "शेष राशि"
+  },
+  "insuranceCalculator": {
+    "tag": "बीमा उपकरण",
+    "title": "कवरेज कैलकुलेटर",
+    "description": "अपनी जीवन और स्वास्थ्य बीमा कवरेज आवश्यकताओं का सटीक अनुमान लगाएं",
+    "lifeTab": "जीवन बीमा",
+    "healthTab": "स्वास्थ्य बीमा",
+    "personalDetails": "व्यक्तिगत विवरण",
+    "yourAge": "आपकी आयु",
+    "annualIncome": "वार्षिक आय",
+    "existingLiabilities": "मौजूदा देनदारियां",
+    "existingCover": "मौजूदा कवर",
+    "coverageSummary": "कवरेज सारांश",
+    "incomeReplacement": "आय प्रतिस्थापन",
+    "liabilityProtection": "दायित्व सुरक्षा",
+    "estimatedAnnualPremium": "अनुमानित वार्षिक प्रीमियम",
+    "recommendedLifeCover": "अनुशंसित जीवन कवर",
+    "getQuotes": "जीवन बीमा कोट्स प्राप्त करें",
+    "familyDetails": "पारिवारिक विवरण",
+    "numberOfAdults": "वयस्कों की संख्या",
+    "numberOfChildren": "बच्चों की संख्या",
+    "ageOfEldestMember": "सबसे बड़े सदस्य की आयु",
+    "planSummary": "योजना सारांश",
+    "membersCovered": "कवर किए गए सदस्य",
+    "recommendedHealthCover": "अनुशंसित स्वास्थ्य कवर",
+    "getHealthQuotes": "स्वास्थ्य बीमा कोट्स प्राप्त करें"
+  },
+  "productsPage": {
+    "title": "हमारे",
+    "titleHighlight": "उत्पाद",
+    "subtitle": "आपके वित्तीय लक्ष्यों को प्राप्त करने में मदद के लिए डिज़ाइन किए गए व्यापक निवेश और सुरक्षा समाधान।",
+    "investments": "निवेश",
+    "protection": "सुरक्षा",
+    "creditLoans": "ऋण और क्रेडिट",
+    "mutualFunds": "म्यूचुअल फंड",
+    "mutualFundsDesc": "भारत के शीर्ष प्रदर्शन करने वाले म्यूचुअल फंड के साथ धन निर्माण शुरू करें",
+    "insuranceProducts": "बीमा उत्पाद",
+    "insuranceDesc": "जीवन की अनिश्चितताओं के लिए व्यापक कवरेज",
+    "loanProducts": "ऋण उत्पाद",
+    "loanProductsDesc": "हर वित्तीय आवश्यकता के लिए त्वरित और आसान ऋण",
+    "viewAllFunds": "सभी फंड देखें",
+    "viewAllPlans": "सभी योजनाएं देखें",
+    "viewAllLoans": "सभी ऋण देखें",
+    "expectedReturns": "अपेक्षित रिटर्न",
+    "riskLevel": "जोखिम स्तर",
+    "readyToStart": "शुरू करने के लिए तैयार हैं?",
+    "readyDesc": "हमारा ऐप डाउनलोड करें और सभी उत्पादों तक पहुंचें। आज ही निवेश शुरू करें या ऋण के लिए आवेदन करें।",
+    "downloadApp": "ऐप डाउनलोड करें",
+    "equityFunds": {
+      "name": "इक्विटी फंड",
+      "desc": "दीर्घकालिक धन सृजन के लिए शेयरों में निवेश करें",
+      "returns": "12-15% औसत",
+      "risk": "उच्च"
+    },
+    "debtFunds": {
+      "name": "डेट फंड",
+      "desc": "बॉन्ड के माध्यम से कम जोखिम के साथ स्थिर रिटर्न",
+      "returns": "7-9% औसत",
+      "risk": "कम"
+    },
+    "hybridFunds": {
+      "name": "हाइब्रिड फंड",
+      "desc": "इक्विटी और डेट निवेश दोनों का सर्वश्रेष्ठ",
+      "returns": "10-12% औसत",
+      "risk": "मध्यम"
+    },
+    "healthInsurance": {
+      "name": "स्वास्थ्य बीमा",
+      "desc": "आपके और परिवार के लिए व्यापक चिकित्सा कवरेज",
+      "coverage": "₹1 करोड़ तक"
+    },
+    "termInsurance": {
+      "name": "टर्म इंश्योरेंस",
+      "desc": "अपने परिवार के वित्तीय भविष्य की रक्षा करें",
+      "coverage": "₹2 करोड़ तक"
+    },
+    "motorInsurance": {
+      "name": "मोटर बीमा",
+      "desc": "आपके वाहनों के लिए पूर्ण सुरक्षा",
+      "coverage": "व्यापक"
+    },
+    "travelInsurance": {
+      "name": "यात्रा बीमा",
+      "desc": "पूर्ण कवरेज के साथ चिंता मुक्त यात्रा करें",
+      "coverage": "वैश्विक"
+    },
+    "homeLoans": {
+      "name": "गृह ऋण",
+      "desc": "आसान वित्तपोषण के साथ अपने सपनों का घर प्राप्त करें",
+      "coverage": "₹1 करोड़ तक"
+    },
+    "personalLoans": {
+      "name": "व्यक्तिगत ऋण",
+      "desc": "किसी भी वित्तीय आवश्यकता के लिए त्वरित धन",
+      "coverage": "₹50 लाख तक"
+    },
+    "businessLoans": {
+      "name": "व्यवसाय ऋण",
+      "desc": "लचीले वित्तपोषण के साथ अपने व्यवसाय को बढ़ाएं",
+      "coverage": "₹1 करोड़ तक"
+    },
+    "educationLoans": {
+      "name": "शिक्षा ऋण",
+      "desc": "अपने भविष्य की शिक्षा में निवेश करें",
+      "coverage": "₹40 लाख तक"
+    }
   }
 }

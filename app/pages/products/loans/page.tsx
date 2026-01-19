@@ -1,40 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useLocale } from "next-intl";
+import Link from "next/link";
 import { useCurrency } from "@/app/context/CurrencyContext";
 import { convertCurrency, formatCurrencyByCode, localeToCurrency } from "@/app/lib/currency";
 import { Layout } from "@/app/components/layout/Layout";
 import { Button } from "@/app/components/ui/button";
-import { ArrowRight, DollarSign, Home, TrendingUp, Briefcase, Users, CheckCircle, Download, Clock, Shield, Zap } from "lucide-react";
+import { DollarSign, Home, TrendingUp, Briefcase, Car, Building, Clock, Shield, Zap, HeadphonesIcon, Calculator, ArrowRight, CheckCircle2, Award, Star } from "lucide-react";
 import { useTheme } from "@/app/context/ThemeContext";
+import { ProductHero, StatsBar, FeatureGrid, ProductCard, PartnersGrid } from "@/app/components/products";
 
 export default function Loans() {
-  const t = useTranslations('loansPage');
   const locale = useLocale();
   const { currency } = useCurrency();
   const { useGradient } = useTheme();
-  const [exchangeRates, setExchangeRates] = useState<Record<string, number>>({});
   const [conversionRates, setConversionRates] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const loadRates = async () => {
       try {
-        const rates: Record<string, number> = {};
-        const currencyCodes = ['USD', 'GBP', 'INR', 'IDR'];
-        for (const currCode of currencyCodes) {
+        const rates: Record<string, number> = { INR: 1 };
+        for (const localeKey of Object.keys(localeToCurrency)) {
+          const currCode = localeToCurrency[localeKey].code;
           if (currCode !== 'INR') {
             rates[currCode] = await convertCurrency(1, 'INR', currCode);
           }
         }
-        setExchangeRates(rates);
-        const convRates: Record<string, number> = { INR: 1 };
-        for (const currCode of currencyCodes) {
-          if (currCode !== 'INR') {
-            convRates[currCode] = await convertCurrency(1, 'INR', currCode);
-          }
-        }
-        setConversionRates(convRates);
+        setConversionRates(rates);
       } catch (err) {
         console.warn('Failed to load exchange rates:', err);
       }
@@ -44,266 +37,230 @@ export default function Loans() {
 
   const conversionRate = conversionRates[currency] ?? 1;
 
-  const loanTypes = [
-    {
-      icon: Home,
-      nameKey: "home.name",
-      taglineKey: "home.tagline",
-      descKey: "home.desc",
-      featuresKey: ["home.feature1", "home.feature2", "home.feature3", "home.feature4", "home.feature5"],
-      coverage: formatCurrencyByCode(10000000 * conversionRate, currency, locale, 2),
-      startingAt: "6.75% p.a.",
-      color: "from-primary to-primary/70",
-    },
+  const loanProducts = [
     {
       icon: TrendingUp,
-      nameKey: "personal.name",
-      taglineKey: "personal.tagline",
-      descKey: "personal.desc",
-      featuresKey: ["personal.feature1", "personal.feature2", "personal.feature3", "personal.feature4", "personal.feature5"],
-      coverage: formatCurrencyByCode(5000000 * conversionRate, currency, locale, 2),
-      startingAt: "9% p.a.",
-      color: "from-success to-success/70",
+      name: "Personal Loan",
+      tagline: "Quick funds for any personal need",
+      description: "Get instant approval for personal loans with minimal documentation",
+      roi: "10.85% - 24% p.a.",
+      tenure: "Up to 60 Months",
+      maxAmount: formatCurrencyByCode(4000000 * conversionRate, currency, locale, 0),
+      features: ["Instant Approval", "Minimal Documentation", "Flexible Tenure", "No Collateral Required"],
+      color: "from-primary to-primary/70",
+      bank: "HDFC Bank",
     },
     {
       icon: Briefcase,
-      nameKey: "business.name",
-      taglineKey: "business.tagline",
-      descKey: "business.desc",
-      featuresKey: ["business.feature1", "business.feature2", "business.feature3", "business.feature4", "business.feature5"],
-      coverage: formatCurrencyByCode(10000000 * conversionRate, currency, locale, 2),
-      startingAt: "11% p.a.",
-      color: "from-primary to-success",
+      name: "Business Loan",
+      tagline: "Fuel your business growth",
+      description: "Unsecured business loans for MSMEs with competitive rates",
+      roi: "18% - 36% p.a.",
+      tenure: "12 - 36 Months",
+      maxAmount: formatCurrencyByCode(2500000 * conversionRate, currency, locale, 0),
+      features: ["Quick Disbursement", "Minimal Documentation", "No Collateral", "CGTMSE Available"],
+      color: "from-success to-success/70",
+      bank: "Protium Finance",
     },
     {
-      icon: DollarSign,
-      nameKey: "education.name",
-      taglineKey: "education.tagline",
-      descKey: "education.desc",
-      featuresKey: ["education.feature1", "education.feature2", "education.feature3", "education.feature4", "education.feature5"],
-      coverage: formatCurrencyByCode(4000000 * conversionRate, currency, locale, 2),
-      startingAt: "6.95% p.a.",
-      color: "from-success to-primary/70",
+      icon: Home,
+      name: "Home Loan",
+      tagline: "Own your dream home",
+      description: "Low interest home loans with easy financing options",
+      roi: "8.5% - 11% p.a.",
+      tenure: "Up to 30 Years",
+      maxAmount: formatCurrencyByCode(10000000 * conversionRate, currency, locale, 0),
+      features: ["Low Interest Rates", "Long Tenure", "Tax Benefits", "Balance Transfer Available"],
+      color: "from-primary to-success",
+      bank: "SBI & HDFC",
     },
-  ];
+    {
+      icon: Car,
+      name: "Car Loan",
+      tagline: "Drive your dream car home",
+      description: "Affordable car loans with flexible repayment options",
+      roi: "7.5% - 13% p.a.",
+      tenure: "Up to 7 Years",
+      maxAmount: formatCurrencyByCode(2000000 * conversionRate, currency, locale, 0),
+      features: ["Up to 100% Funding", "Minimal Processing Fee", "Quick Approval", "New & Used Cars"],
+      color: "from-success to-primary/70",
+      bank: "Multiple Banks",
+    },
+    {
+      icon: Building,
+      name: "Loan Against Property",
+      tagline: "Unlock property value",
+      description: "Leverage your property for business or personal needs",
+      roi: "10.5% - 16% p.a.",
+      tenure: "Up to 15 Years",
+      maxAmount: formatCurrencyByCode(7500000 * conversionRate, currency, locale, 0),
+      features: ["Lower Interest Rates", "Higher Loan Amount", "Flexible End Use", "Long Tenure"],
+      color: "from-primary to-primary/70",
+      bank: "HDFC & Axis",
+    },
+    {
+      icon: TrendingUp,
+      name: "Working Capital Loan",
+      tagline: "Manage cash flow smoothly",
+      description: "Short-term financing for day-to-day business operations",
+      roi: "14% - 24% p.a.",
+      tenure: "12 - 36 Months",
+      maxAmount: formatCurrencyByCode(3000000 * conversionRate, currency, locale, 0),
+      features: ["Quick Processing", "Flexible Repayment", "Overdraft Facility", "Minimal Documentation"],
+      color: "from-success to-success/70",
+      bank: "ABFL & Others",
+    },
+  ].map(loan => ({
+    ...loan,
+    applyUrl: '/pages/contact',
+    specs: [
+      { label: "Interest Rate", value: loan.roi },
+      { label: "Max Amount", value: loan.maxAmount },
+      { label: "Tenure", value: loan.tenure },
+      { label: "Partner", value: loan.bank },
+    ]
+  }));
 
-  const whyLoans = [
+  const whyChooseUs = [
     {
       icon: Zap,
-      titleKey: "why.quick.title",
-      descKey: "why.quick.desc",
+      title: "Quick Approval",
+      description: "Get instant loan approvals within 24-48 hours with minimal documentation",
     },
     {
       icon: DollarSign,
-      titleKey: "why.rates.title",
-      descKey: "why.rates.desc",
+      title: "Competitive Rates",
+      description: "Access loans at competitive interest rates from 100+ banks and NBFCs",
     },
     {
       icon: Clock,
-      titleKey: "why.flexible.title",
-      descKey: "why.flexible.desc",
+      title: "Fast Disbursal",
+      description: "Quick loan disbursal ensuring timely access to funds when you need them",
     },
     {
-      icon: Shield,
-      titleKey: "why.secure.title",
-      descKey: "why.secure.desc",
+      icon: HeadphonesIcon,
+      title: "Expert Support",
+      description: "Dedicated relationship managers to guide you through the entire process",
     },
   ];
 
-  const basicRequirements = [
-    "eligibility.req1",
-    "eligibility.req2",
-    "eligibility.req3",
-    "eligibility.req4",
-    "eligibility.req5",
-  ];
-
-  const documents = [
-    "eligibility.doc1",
-    "eligibility.doc2",
-    "eligibility.doc3",
-    "eligibility.doc4",
-    "eligibility.doc5",
+  const stats = [
+    { label: "Happy Customers", value: "24,000+" },
+    { label: "Loan Disbursed", value: formatCurrencyByCode(1152100000000 * conversionRate, currency, locale, 0) },
+    { label: "Banks & NBFCs", value: "100+" },
+    { label: "Office Locations", value: "40+" },
   ];
 
   const partners = [
-    "ICICI Bank",
-    "HDFC Bank",
-    "SBI",
-    "Axis Bank",
-    "IndusInd Bank",
-    "Kotak Bank",
-    "IDBI Bank",
-    "Federal Bank",
+    "HDFC Bank", "ICICI Bank", "SBI", "Axis Bank", "Kotak Mahindra Bank",
+    "IndusInd Bank", "Yes Bank", "Federal Bank", "IDFC First Bank", "AU Small Finance Bank",
+    "Bajaj Finance", "Tata Capital", "Poonawalla Fincorp", "Hero FinCorp", "L&T Finance",
+    "IIFL Finance", "Aditya Birla Finance", "Shriram Finance", "Piramal Finance", "Protium Finance",
   ];
 
   return (
     <Layout>
-      <section className="pt-32 pb-12 bg-gradient-to-b from-primary/5 to-transparent overflow-hidden">
+      <ProductHero
+        badge="Credit & Loans"
+        secondaryBadge="✨ 24-48 Hour Approval"
+        title="Smart Loans for"
+        titleHighlight="Every Need"
+        subtitle="Get instant approval on personal, business, home, and car loans from India's top banks and NBFCs with competitive interest rates."
+        trustBadges={[
+          "24,000+ Happy Customers",
+          "100+ Lending Partners", 
+          "₹11,521 Cr+ Disbursed",
+          "Paperless Process"
+        ]}
+        buttons={[
+          { label: 'Apply Now', variant: 'hero' as const, icon: ArrowRight, onClick: () => window.location.href = '/pages/contact' },
+          { label: 'Calculate EMI', variant: 'outline' as const, icon: Calculator, onClick: () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }) }
+        ]}
+        useGradient={useGradient}
+      />
+
+      <StatsBar stats={stats} columns={4} />
+
+      <FeatureGrid features={whyChooseUs} columns={4} />
+
+      <section className="py-20 bg-secondary/50">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl overflow-hidden">
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              {t('tag')}
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-bold mb-6 break-words overflow-hidden">
-              {t('title')} <span className={useGradient ? "gradient-text" : "solid-text"}>{t('titleHighlight')}</span>
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 break-words overflow-hidden">
-              {t('subtitle')}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button variant="hero" size="lg">
-                {t('applyNow')} <ArrowRight className="w-5 h-5" />
-              </Button>
-              <Button variant="outline" size="lg">
-                {t('checkEligibility')}
-              </Button>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <TrendingUp className="w-4 h-4" />
+              <span>Popular Loan Products</span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 border-b border-border overflow-hidden">
-        <div className="container mx-auto px-4 overflow-hidden">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 overflow-hidden">
-            {whyLoans.map((item) => (
-              <div key={item.titleKey} className="text-center overflow-hidden">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4 flex-shrink-0">
-                  <item.icon className="w-7 h-7 text-primary flex-shrink-0" />
-                </div>
-                <h3 className="font-semibold mb-2 break-words overflow-hidden">{t(item.titleKey)}</h3>
-                <p className="text-sm text-muted-foreground break-words overflow-hidden">{t(item.descKey)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 overflow-hidden">
-        <div className="container mx-auto px-4 overflow-hidden">
-          <div className="text-center max-w-2xl mx-auto mb-16 overflow-hidden">
-            <h2 className="text-3xl font-bold mb-4 break-words overflow-hidden">
-              {t('choose')} <span className={useGradient ? "gradient-text" : "solid-text"}>{t('loanType')}</span>
+            <h2 className="text-3xl font-bold mb-4">
+              Choose Your <span className={useGradient ? "gradient-text" : "solid-text"}>Loan Type</span>
             </h2>
-            <p className="text-muted-foreground break-words overflow-hidden">
-              {t('chooseDesc')}
+            <p className="text-muted-foreground">
+              Compare and apply for loans tailored to your specific financial needs with competitive rates
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 overflow-hidden">
-            {loanTypes.map((loan) => (
-              <div
-                key={loan.nameKey}
-                className="bg-card rounded-3xl p-6 sm:p-8 shadow-soft hover:shadow-card transition-all duration-300 group overflow-hidden"
-              >
-                <div className="flex items-start gap-4 mb-6 min-w-0">
-                  <div className={`w-14 h-14 rounded-2xl ${useGradient ? `bg-gradient-to-br ${loan.color}` : 'solid-primary'} flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0`}>
-                    <loan.icon className="w-7 h-7 text-primary-foreground flex-shrink-0" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-2xl font-bold break-words">{t(loan.nameKey)}</h3>
-                    <p className="text-muted-foreground break-words">{t(loan.taglineKey)}</p>
-                  </div>
-                </div>
-
-                <p className="text-muted-foreground mb-6 break-words overflow-hidden">
-                  {t(loan.descKey)}
-                </p>
-
-                <div className="space-y-3 mb-8 overflow-hidden">
-                  {loan.featuresKey.map((featureKey) => (
-                    <div key={featureKey} className="flex items-start gap-3 min-w-0">
-                      <CheckCircle className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
-                      <span className="text-sm break-words">{t(featureKey)}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-secondary/50 rounded-xl mb-6 gap-4 overflow-hidden">
-                  <div className="min-w-0">
-                    <p className="text-sm text-muted-foreground break-words">{t('loanAmount')}</p>
-                    <p className="font-semibold break-words">{loan.coverage}</p>
-                  </div>
-                  <div className="text-right min-w-0">
-                    <p className="text-sm text-muted-foreground break-words">{t('rateFrom')}</p>
-                    <p className="font-semibold text-primary break-words">{loan.startingAt}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button variant="outline" className="flex-1">
-                    {t('details')}
-                  </Button>
-                  <Button className="flex-1">
-                    {t('applyNow')} <ArrowRight className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
+          <div className="grid lg:grid-cols-2 gap-8">
+            {loanProducts.map((loan) => (
+              <ProductCard
+                key={loan.name}
+                icon={loan.icon}
+                name={loan.name}
+                tagline={loan.tagline}
+                description={loan.description}
+                specs={loan.specs}
+                features={loan.features}
+                color={loan.color}
+                useGradient={useGradient}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-secondary/50 overflow-hidden">
-        <div className="container mx-auto px-4 text-center overflow-hidden">
-          <p className="text-sm text-muted-foreground mb-8 break-words">
-            {t('partners')}
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8 opacity-60 overflow-hidden">
-            {partners.map((partner) => (
-              <div
-                key={partner}
-                className="px-4 sm:px-6 py-3 bg-card rounded-lg text-sm font-medium text-muted-foreground break-words overflow-hidden"
-              >
-                {partner}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PartnersGrid 
+        title="Our Lending Partners"
+        subtitle="Partnered with 100+ leading banks and NBFCs across India"
+        partners={partners}
+        useGradient={useGradient}
+      />
 
-      <section className="py-20 border-b border-border overflow-hidden">
-        <div className="container mx-auto px-4 overflow-hidden">
-          <div className="text-center max-w-2xl mx-auto mb-16 overflow-hidden">
-            <h2 className="text-3xl font-bold mb-4 break-words">{t('eligibility.title')}</h2>
-            <p className="text-muted-foreground break-words overflow-hidden">
-              {t('eligibility.subtitle')}
+      <section className="py-20 bg-gradient-to-b from-primary/5 to-transparent relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
+        <div className="container mx-auto px-4 text-center relative z-10">
+          <div className="max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium mb-6">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Quick & Hassle-Free Process</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">Ready to Get Started?</h2>
+            <p className="text-muted-foreground mb-8">
+              Apply now and get instant approval from India's top lenders. Our experts will guide you through every step.
             </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 sm:gap-12 max-w-4xl mx-auto overflow-hidden">
-            <div className="space-y-6 overflow-hidden">
-              <h3 className="text-xl font-semibold mb-6 break-words">{t('eligibility.requirements')}</h3>
-              {basicRequirements.map((req, i) => (
-                <div key={i} className="flex gap-4 min-w-0">
-                  <CheckCircle className="w-5 h-5 text-success flex-shrink-0 mt-1" />
-                  <p className="break-words">{t(req)}</p>
-                </div>
-              ))}
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Link href="/pages/contact">
+                <Button variant="hero" size="xl" className="shadow-lg hover:shadow-xl transition-all">
+                  Apply for Loan <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Button variant="outline" size="xl" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                <Calculator className="w-5 h-5" /> Calculate EMI
+              </Button>
             </div>
-
-            <div className="space-y-6 overflow-hidden">
-              <h3 className="text-xl font-semibold mb-6 break-words">{t('eligibility.documents')}</h3>
-              {documents.map((doc, i) => (
-                <div key={i} className="flex gap-4 min-w-0">
-                  <CheckCircle className="w-5 h-5 text-success flex-shrink-0 mt-1" />
-                  <p className="break-words">{t(doc)}</p>
-                </div>
-              ))}
+            
+            <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-success" />
+                <span>No Hidden Charges</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-success" />
+                <span>100% Paperless</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-success" />
+                <span>24-48 Hour Approval</span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="py-20 overflow-hidden">
-        <div className="container mx-auto px-4 text-center overflow-hidden">
-          <h2 className="text-3xl font-bold mb-4 break-words">{t('appTitle')}</h2>
-          <p className="text-muted-foreground mb-8 max-w-xl mx-auto break-words overflow-hidden">
-            {t('appDesc')}
-          </p>
-          <Button variant="hero" size="xl">
-            <Download className="w-5 h-5" /> {t('downloadApp')}
-          </Button>
         </div>
       </section>
     </Layout>
