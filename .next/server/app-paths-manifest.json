@@ -1,8 +1,0 @@
-{
-  "/icon/[[...__metadata_id__]]/route": "app/icon/[[...__metadata_id__]]/route.js",
-  "/pages/about/page": "app/pages/about/page.js",
-  "/pages/products/page": "app/pages/products/page.js",
-  "/pages/products/insurance/page": "app/pages/products/insurance/page.js",
-  "/pages/loans/page": "app/pages/loans/page.js",
-  "/pages/products/loans/page": "app/pages/products/loans/page.js"
-}
