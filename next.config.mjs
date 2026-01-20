@@ -57,6 +57,13 @@ const nextConfig = {
   },
   
   webpack: (config, { isServer }) => {
+    // Suppress the "Parsing of ... failed" warning from next-intl
+    config.ignoreWarnings = [
+      // @ts-ignore
+      ...(config.ignoreWarnings || []),
+      { module: /node_modules\/next-intl/ }
+    ];
+
     // Optimize client-side bundle
     if (!isServer) {
       config.optimization.splitChunks = {
