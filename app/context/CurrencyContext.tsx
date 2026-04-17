@@ -2,7 +2,9 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-export type CurrencyCode = 'USD' | 'GBP' | 'INR' | 'IDR';
+export type CurrencyCode = 'USD' | 'GBP' | 'INR';
+
+const SUPPORTED_CURRENCIES: CurrencyCode[] = ['USD', 'GBP', 'INR'];
 
 interface CurrencyContextType {
   currency: CurrencyCode;
@@ -25,7 +27,11 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     }, {} as Record<string, string>);
 
     const savedCurrency = (cookies[CURRENCY_COOKIE_NAME] || DEFAULT_CURRENCY) as CurrencyCode;
-    setCurrencyState(savedCurrency);
+    const normalizedCurrency = SUPPORTED_CURRENCIES.includes(savedCurrency)
+      ? savedCurrency
+      : DEFAULT_CURRENCY;
+
+    setCurrencyState(normalizedCurrency);
   }, []);
 
   const setCurrency = (newCurrency: CurrencyCode) => {

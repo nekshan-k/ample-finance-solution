@@ -193,3 +193,214 @@ This platform is designed for commercial use in the financial services sector. A
 ---
 
 *Last Updated: January 16, 2026*
+
+
+
+
+
+
+
+NavBar: 
+
+AMPl Logo 
+
+Loans Drop Down 
+
+Investments Drop Down 
+
+Insurance Drop Down 
+
+NRI Solutions 
+
+Tools & Calculators 
+
+Resources 
+
+About 
+
+Contact US 
+
+ 
+
+Hero Section 
+
+AMPL-ify your financial trajectory 
+
+H1: One platform for your savings, investments, and protection 
+
+Sub Text: Structure, allocate, and optimise your money through a unified financial system designed for long-term growth and stability. 
+
+Loans | Investments | Insurance 
+
+CTA: Explore all Products 
+
+ 
+
+Section 2: 
+
+H2: Built as a unified financial system 
+
+SubText: Bring together savings, investments, and protection into one structured platform designed for better financial decisions. 
+
+H3: Unified Financial View 
+
+See your savings, investments, and protection in one connected view 
+
+H3: Risk & Protection Balance 
+
+Protect your wealth with the right coverage in place 
+
+H3: Continuous Optimisation 
+
+Monitor and refine your financial decisions over time 
+
+H3: Goal-Based Investing 
+
+Investment strategies built around defined financial objectives 
+
+H3: Insights & Adjustments 
+
+Get insights and make informed financial decisions over time 
+
+H3: Aligned Credit Decisions 
+
+Borrow in line with your overall financial strategy 
+
+ 
+
+ 
+
+Section 3: 
+
+H2: Apply for a loan with clarity and control 
+
+Subtext: Access loans through a structured process with transparent terms and repayment options aligned to your financial position. 
+
+Button: Check Eligibility 
+
+No impact on your credit score 
+
+ 
+
+Section 4: 
+
+H2: Loan options designed for different needs 
+
+Subtext: Select from a range of loan options, each structured to support different financial requirements and goals 
+
+Personal Loan : For immediate expenses and short-term financial needs 
+
+Home Loan: Buy, build, or refinance your property 
+
+Car loan: Finance a new or pre-owned vehicle 
+
+Commercial Property Loan: Invest in or refinance commercial real estate 
+
+Business Loan: Support growth, operations, and working capital 
+
+(Make all these tiles clickable to the respective pages of these sections) 
+
+ 
+
+Section 5: 
+
+H2: Discover how to invest better 
+
+Sub Text: Build your investments with a structured approach based on your goals, time horizon, and risk profile. 
+
+Mutual Funds: Professionally managed funds designed for diversified, long-term investing 
+
+Direct Equity: Invest directly in companies and participate in market growth  
+
+Fixed Deposit: Low-risk investment options offering stable and predictable returns 
+
+Retirement Planning (NPS) : Long-term retirement-focused investing with tax efficiency benefits 
+
+Bonds & ETF: Balanced investment options combining stability, income, and market exposure 
+
+Section 6: 
+
+H2: Discover the right insurance for your needs 
+
+Sub Text: Choose from insurance options designed to protect your income, health, and long-term financial security. 
+
+Life insurance: Financial security for your family and long-term protection 
+
+Health insurance: Coverage for medical expenses and hospitalisation 
+
+Unit Linked Insurance Plan (ULIP): Combine insurance with market-linked investment for long-term goals 
+
+Motor Insurance: Protection for your vehicle against damage, accidents, and liabilities 
+
+Home Insurance: Safeguard your home and belongings against unforeseen risks 
+
+ 
+
+ 
+
+Section 7: 
+
+H2: Plan better with smart calculators: 
+
+Subtext: Use our calculators to estimate, compare, and plan your financial decisions with clarity. 
+
+Investment Calculators: Plan returns, growth, and long-term wealth strategies 
+
+SIP Calculator  
+
+Lump Sum Calculator  
+
+NPS Calculator  
+
+ULIP Calculator  
+
+ CTA: Explore investment calculators → 
+
+ 
+
+Insurance Calculators: Estimate coverage, premiums, and protection needs 
+
+Life Insurance Calculator  
+
+Term Insurance Calculator  
+
+Health Insurance Premium Calculator 
+
+Motor Insurance Calculator 
+
+CTA: Explore insurance calculators → 
+
+ 
+
+🔹 Loan Calculators: Understand EMIs, affordability, and repayment structure 
+
+EMI Calculator  
+
+Loan Eligibility Calculator  
+
+Affordability Calculator  
+
+CTA: Explore loan calculators → 
+
+ 
+
+Section 8 
+
+H2: Trusted by people making smarter financial decisions 
+
+Subtext: See how individuals and families use AMPL to manage loans, investments, and insurance with clarity and confidence. 
+
+Testimonial tiles. 
+
+ 
+
+Section 9 
+
+H2: Use AMPL on your mobile 
+
+Subtext: Access loans, investments, and insurance in a single platform designed for clarity, control, and better financial decisions. 
+
+
+update the home section according to thsi and caret global class for h1 h2 h3 and all so that same can be folloew everwhere 
+
+teh design will be same just make changes in teh sectiona nd add new sectiona nd make it clean an attractive liek it is now and also in hoem craete compennet folder and there craeet multiple compient for sectiosn

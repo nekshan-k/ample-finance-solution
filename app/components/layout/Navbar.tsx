@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useCallback, memo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, LogOut, User } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import { cn } from "@/app/lib/utils";
 import { useAuth } from "@/app/context/AuthContext";
-import { LanguageSwitcher } from "@/app/components/LanguageSwitcher";
 import { CurrencySwitcher } from "@/app/components/CurrencySwitcher";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/app/components/ui/dropdown-menu";
 import { useTranslations } from 'next-intl';
@@ -100,13 +100,15 @@ export const Navbar = memo(function Navbar() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className={`w-10 h-10 rounded-xl ${useGradient ? 'gradient-primary' : 'solid-primary'} flex items-center justify-center`}>
-              <span className="text-primary-foreground font-bold text-xl">A</span>
-            </div>
-            <span className="text-lg font-bold hidden sm:inline">
-              Ample<span className={useGradient ? "gradient-text" : "solid-text"}>Finance</span>
-            </span>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/AmplLogo/Ampl%20Logo%20Green.png"
+              alt="Ample Finance"
+              width={186}
+              height={72}
+              priority
+              className="h-[72px] w-[186px] object-contain"
+            />
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
@@ -167,7 +169,6 @@ export const Navbar = memo(function Navbar() {
           </div>
 
           <div className="hidden lg:flex gap-2 items-center">
-            <LanguageSwitcher />
             <CurrencySwitcher />
             <Button variant="outline" size="sm">{tCommon('getStarted')}</Button>
             {user ? (
@@ -269,7 +270,6 @@ export const Navbar = memo(function Navbar() {
               ))}
 
               <div className="mt-4 space-y-2">
-                <LanguageSwitcher />
                 <CurrencySwitcher />
                 <Button variant="outline" className="w-full">{tCommon('getStarted')}</Button>
                 {user ? (

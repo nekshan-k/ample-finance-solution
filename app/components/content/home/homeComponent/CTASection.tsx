@@ -36,7 +36,7 @@ export function CTASection() {
   const minAmount = formatCurrencyByCode(100 * conversionRate, currency, locale, 2);
 
   return (
-    <section className="py-24">
+    <section className="py-4">
       <div className="container mx-auto px-4">
         <div className="relative rounded-3xl overflow-hidden">
           <div className="absolute inset-0 gradient-primary" />

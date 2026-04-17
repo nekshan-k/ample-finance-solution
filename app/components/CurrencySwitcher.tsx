@@ -14,7 +14,6 @@ const currencies = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
   { code: 'GBP', symbol: '£', name: 'British Pound' },
   { code: 'INR', symbol: '₹', name: 'Indian Rupee' },
-  { code: 'IDR', symbol: 'Rp', name: 'Indonesian Rupiah' },
 ];
 
 export function CurrencySwitcher() {

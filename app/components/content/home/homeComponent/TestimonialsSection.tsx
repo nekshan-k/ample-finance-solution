@@ -1,57 +1,60 @@
 'use client';
 
 import { Star, Quote } from "lucide-react";
-import { useTranslations } from "next-intl";
 import { useTheme } from '@/app/context/ThemeContext';
 
 export function TestimonialsSection() {
-  const t = useTranslations('testimonials');
   const { useGradient } = useTheme();
 
   const testimonials = [
     {
-      nameKey: "testimonial1Name",
-      roleKey: "testimonial1Role",
-      contentKey: "testimonial1",
+      name: "Priya Sharma",
+      role: "Software Engineer",
+      content: "I used AMPL to structure my SIPs and insurance together. Seeing everything in one place made my monthly decisions much more confident.",
       rating: 5,
       avatar: "PS",
     },
     {
-      nameKey: "testimonial2Name",
-      roleKey: "testimonial2Role",
-      contentKey: "testimonial2",
+      name: "Rajesh Kumar",
+      role: "Business Owner",
+      content: "Loan planning, investment allocation, and risk coverage are now connected for me. The platform keeps my financial choices disciplined.",
       rating: 5,
       avatar: "RK",
     },
     {
-      nameKey: "testimonial3Name",
-      roleKey: "testimonial3Role",
-      contentKey: "testimonial3",
+      name: "Anita Desai",
+      role: "Doctor",
+      content: "From policy selection to investment tracking, AMPL gives me clarity. It helps me manage long-term goals without confusion.",
       rating: 5,
       avatar: "AD",
     },
   ];
 
   return (
-    <section className="py-24 overflow-hidden">
+    <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-b from-background via-secondary/10 to-background">
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute top-6 left-8 w-56 h-56 bg-primary/10 blur-3xl rounded-full" />
+        <div className="absolute bottom-0 right-8 w-56 h-56 bg-secondary/60 blur-3xl rounded-full" />
+      </div>
       <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16 overflow-hidden">
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            {t('tag')}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 overflow-hidden">
+          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-4 border border-primary/20">
+            Testimonials 
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4 break-words overflow-hidden">
-            {t('title')} <span className={useGradient ? 'gradient-text whitespace-nowrap' : 'solid-text whitespace-nowrap'}>{t('titleHighlight')}</span> {t('titleEnd')}
+          <h2 className="heading-h2 mb-4 break-words overflow-hidden">
+            Trusted by people making{' '}
+            <span className={useGradient ? 'gradient-text' : 'solid-text'}>smarter financial decisions</span>
           </h2>
           <p className="text-lg text-muted-foreground break-words overflow-hidden">
-            {t('subtitle')}
+            See how individuals and families use AMPL to manage loans, investments, and insurance with clarity and confidence.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 overflow-hidden">
+        <div className="grid md:grid-cols-3 gap-5 sm:gap-6 overflow-hidden">
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.avatar}
-              className="relative bg-card rounded-3xl p-6 sm:p-8 shadow-soft hover:shadow-card transition-all duration-300 overflow-hidden"
+              className="group relative bg-card/95 rounded-3xl p-6 sm:p-8 shadow-soft border border-border/50 hover:shadow-card hover:-translate-y-1 transition-all duration-300 overflow-hidden"
             >
               <Quote className="absolute top-6 right-6 w-10 h-10 text-primary/10 flex-shrink-0" />
               
@@ -62,7 +65,7 @@ export function TestimonialsSection() {
               </div>
               
               <p className="text-muted-foreground mb-8 leading-relaxed break-words overflow-hidden">
-                "{t(testimonial.contentKey)}"
+                "{testimonial.content}"
               </p>
               
               <div className="flex items-center gap-4 min-w-0">
@@ -70,8 +73,8 @@ export function TestimonialsSection() {
                   {testimonial.avatar}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-semibold text-foreground truncate">{t(testimonial.nameKey)}</p>
-                  <p className="text-sm text-muted-foreground truncate">{t(testimonial.roleKey)}</p>
+                  <h4 className="heading-h4 font-semibold text-foreground truncate">{testimonial.name}</h4>
+                  <p className="text-sm text-muted-foreground truncate">{testimonial.role}</p>
                 </div>
               </div>
             </div>

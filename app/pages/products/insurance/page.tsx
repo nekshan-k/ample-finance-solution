@@ -24,7 +24,7 @@ export default function Insurance() {
     const loadRates = async () => {
       try {
         const rates: Record<string, number> = {};
-        const currencyCodes = ['USD', 'GBP', 'INR', 'IDR'];
+        const currencyCodes = ['USD', 'GBP', 'INR'];
         for (const currCode of currencyCodes) {
           if (currCode !== 'INR') {
             rates[currCode] = await convertCurrency(1, 'INR', currCode);

@@ -2,7 +2,6 @@ export const localeToCurrency: Record<string, { code: string; symbol: string }> 
   'en-US': { code: 'USD', symbol: '$' },
   'en-GB': { code: 'GBP', symbol: '£' },
   'hi': { code: 'INR', symbol: '₹' },
-  'id': { code: 'IDR', symbol: 'Rp' },
 };
 
 let exchangeRateCache: { [key: string]: { rate: number; timestamp: number } } = {};
@@ -47,26 +46,17 @@ function getFallbackRate(fromCurrency: string, toCurrency: string): number {
     INR: {
       USD: 0.012,
       GBP: 0.0095,
-      IDR: 190,
       INR: 1,
     },
     USD: {
       INR: 83,
       GBP: 0.79,
-      IDR: 15800,
       USD: 1,
     },
     GBP: {
       INR: 105,
       USD: 1.27,
-      IDR: 20000,
       GBP: 1,
-    },
-    IDR: {
-      INR: 0.0053,
-      USD: 0.000063,
-      GBP: 0.00005,
-      IDR: 1,
     },
   };
 
@@ -95,7 +85,7 @@ export function formatCurrencyByLocale(
   }
 
   const formatted = new Intl.NumberFormat(
-    locale === 'en-GB' ? 'en-GB' : locale === 'hi' ? 'en-IN' : locale === 'id' ? 'id-ID' : 'en-US',
+    locale === 'en-GB' ? 'en-GB' : locale === 'hi' ? 'en-IN' : 'en-US',
     {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,

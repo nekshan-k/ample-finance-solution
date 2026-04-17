@@ -8,8 +8,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#5654f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#7371fc' },
+    { media: '(prefers-color-scheme: light)', color: '#006969' },
+    { media: '(prefers-color-scheme: dark)', color: '#005454' },
   ],
 };
 
@@ -39,6 +39,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ample Finance - Smart Investments Made Simple",
     description: "Your trusted partner for smart investments. Start investing today.",
+  },
+  icons: {
+    icon: '/AmplLogo/Favicon%20Green.png',
+    shortcut: '/AmplLogo/Favicon%20Green.png',
+    apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
 };
