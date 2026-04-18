@@ -59,8 +59,8 @@ export function HeroSection() {
   ];
 
   return (
-    <section className="relative flex items-start lg:items-center overflow-x-hidden pt-14 sm:pt-24 md:pt-16 lg:pt-16 pb-10 sm:pb-12 md:pb-14 lg:pb-8 min-h-[auto] lg:min-h-screen">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+    <section className="relative flex items-start lg:items-center overflow-x-hidden pt-32 sm:pt-24 md:pt-16 lg:pt-16 pb-10 sm:pb-12 md:pb-14 lg:pb-8 min-h-[auto]  lg:min-h-screen">
+      <div className="absolute inset-0 -z-10 overflow-hidden sm:pt-8 ">
         <div className="absolute top-20 -left-40 sm:left-10 w-72 h-72 bg-primary/6 rounded-full blur-3xl animate-float" />
         <div className="absolute bottom-20 -right-40 sm:right-10 w-96 h-96 bg-success/6 rounded-full blur-3xl animate-float-delayed" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[800px] h-[400px] sm:h-[800px] bg-gradient-to-r from-primary/3 to-success/3 rounded-full blur-3xl" />

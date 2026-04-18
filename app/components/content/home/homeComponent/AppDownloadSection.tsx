@@ -8,7 +8,7 @@ export function AppDownloadSection() {
   const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}`;
 
   return (
-    <section className="py-10 sm:py-14 lg:py-16 bg-background overflow-hidden">
+    <section id="app-download" className="py-10 sm:py-14 lg:py-16 bg-background overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="relative overflow-visible rounded-[1.15rem] bg-[linear-gradient(90deg,#0a7879_0%,#0f8f8f_48%,#13a7a1_100%)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.35)] p-6 sm:p-8 lg:p-10">
           <div className="grid lg:grid-cols-[0.84fr_1.16fr] gap-3 lg:gap-1 items-center">

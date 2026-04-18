@@ -56,7 +56,7 @@ const nextConfig = {
     ];
   },
   
-  webpack: (config, { isServer }) => {
+  webpack: (config) => {
     // Suppress the "Parsing of ... failed" warning from next-intl
     config.ignoreWarnings = [
       // @ts-ignore
@@ -64,28 +64,6 @@ const nextConfig = {
       { module: /node_modules\/next-intl/ }
     ];
 
-    // Optimize client-side bundle
-    if (!isServer) {
-      config.optimization.splitChunks = {
-        chunks: 'all',
-        cacheGroups: {
-          default: false,
-          vendors: false,
-          lib: {
-            test: /node_modules/,
-            name: 'lib',
-            chunks: 'all',
-            priority: 10,
-          },
-          commons: {
-            name: 'commons',
-            minChunks: 2,
-            priority: 5,
-          },
-        },
-      };
-    }
-    
     return config;
   },
 };
