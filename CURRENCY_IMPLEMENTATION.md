@@ -84,7 +84,7 @@ Indonesian translations:
    - Number formatting (Indian style with L, Cr for large numbers in hi/en-GB)
    - Decimal places based on currency precision
 
-## Example Conversions
+## ExAMPL Conversions
 
 If user is in **en-US** locale and views SIPCalculator:
 - Base monthly: ₹27,500 → Fetches USD rate (~0.33) → Displays $9,075

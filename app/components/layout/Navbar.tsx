@@ -95,7 +95,7 @@ export const Navbar = memo(function Navbar() {
 
         <div className="flex-1 mr-6">
           <Link href="/" className="flex items-center">
-            <Image src="/AmplLogo/AMPLLOGO.png" alt="logo" width={150} height={50} />
+            <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={150} height={50} />
           </Link>
         </div>
 
@@ -179,7 +179,7 @@ export const Navbar = memo(function Navbar() {
           <div className="absolute left-0 top-0 h-full w-[85%] max-w-sm bg-white flex flex-col">
 
             <div className="flex items-center justify-between px-5 py-4 border-b">
-              <Image src="/AmplLogo/AMPLLOGO.png" alt="logo" width={140} height={50} />
+              <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={140} height={50} />
               <button onClick={() => setIsOpen(false)}>
                 <X />
               </button>

@@ -2,7 +2,7 @@
 
 ## 🎯 Project Purpose
 
-**Grow Wealth Hub** (Ample Finance) is a comprehensive financial services platform designed to simplify wealth management and financial planning for users across India and internationally. The platform serves as a one-stop solution for managing investments, securing insurance, and accessing credit facilities.
+**Grow Wealth Hub** (AMPL Finance) is a comprehensive financial services platform designed to simplify wealth management and financial planning for users across India and internationally. The platform serves as a one-stop solution for managing investments, securing insurance, and accessing credit facilities.
 
 ## 🌟 Core Objectives
 

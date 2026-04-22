@@ -127,7 +127,7 @@ export function AboutContent() {
                     <div className={`w-24 h-24 mx-auto rounded-2xl ${useGradient ? 'gradient-primary' : 'solid-primary'} flex items-center justify-center mb-6`}>
                       <span className="text-5xl font-bold text-primary-foreground">A</span>
                     </div>
-                    <h3 className="text-2xl font-bold mb-2">Ample Finance</h3>
+                    <h3 className="text-2xl font-bold mb-2">AMPL Finance</h3>
                     <p className="text-muted-foreground">{t('story.established')}</p>
                   </div>
                 </div>

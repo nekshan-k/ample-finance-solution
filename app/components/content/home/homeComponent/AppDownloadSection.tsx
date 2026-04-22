@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Apple, Play } from 'lucide-react';
 
 export function AppDownloadSection() {
-  const qrData = encodeURIComponent('https://amplefinance.app/download');
+  const qrData = encodeURIComponent('https://AMPLfinance.app/download');
   const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}`;
 
   return (

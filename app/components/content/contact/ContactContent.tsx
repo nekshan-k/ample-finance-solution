@@ -21,8 +21,8 @@ const contactInfo = [
     icon: Mail,
     titleKey: "contactInfo.email.title",
     descKey: "contactInfo.email.desc",
-    value: "hello@amplefinance.com",
-    link: "mailto:hello@amplefinance.com",
+    value: "hello@AMPLfinance.com",
+    link: "mailto:hello@AMPLfinance.com",
   },
   {
     icon: Phone,

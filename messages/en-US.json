@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Ample Finance",
+    "appName": "AMPL Finance",
     "loading": "Loading...",
     "error": "Error",
     "success": "Success",
@@ -158,13 +158,13 @@
     "titleHighlight": "2 Million+",
     "titleEnd": "Investors",
     "subtitle": "Don't just take our word for it. Here's what our investors have to say.",
-    "testimonial1": "Started my investment journey with Ample Finance last year. The app is incredibly easy to use, and I've already seen great returns on my SIPs!",
+    "testimonial1": "Started my investment journey with AMPL Finance last year. The app is incredibly easy to use, and I've already seen great returns on my SIPs!",
     "testimonial1Name": "Priya Sharma",
     "testimonial1Role": "Software Engineer",
     "testimonial2": "Best platform for mutual funds. The research tools and fund recommendations have helped me build a diversified portfolio with confidence.",
     "testimonial2Name": "Rajesh Kumar",
     "testimonial2Role": "Business Owner",
-    "testimonial3": "Got my health insurance through Ample Finance. The claim process was smooth, and their customer support is exceptional.",
+    "testimonial3": "Got my health insurance through AMPL Finance. The claim process was smooth, and their customer support is exceptional.",
     "testimonial3Name": "Anita Desai",
     "testimonial3Role": "Doctor"
   },
@@ -188,7 +188,7 @@
   "cta": {
     "tag": "Start with just {amount}",
     "title": "Ready to Start Your Investment Journey?",
-    "subtitle": "Join millions of smart investors who trust Ample Finance. Download the app now and get started in under 5 minutes.",
+    "subtitle": "Join millions of smart investors who trust AMPL Finance. Download the app now and get started in under 5 minutes.",
     "getStarted": "Get Started Free",
     "talkToExpert": "Talk to an Expert"
   },
@@ -477,7 +477,7 @@
   "about": {
     "title": "About Us",
     "subtitle": "Empowering Millions",
-    "description": "Learn how Ample Finance is making wealth creation accessible to every Indian.",
+    "description": "Learn how AMPL Finance is making wealth creation accessible to every Indian.",
     "stats": {
       "investors": {
         "value": "2M+",
@@ -499,7 +499,7 @@
     "story": {
       "tag": "Our Story",
       "title": "Born from a Simple Belief",
-      "para1": "Ample Finance was founded in 2020 with a singular vision: to make investing as simple as ordering food online. We saw millions of Indians wanting to grow their wealth but held back by complex processes and jargon-filled advice.",
+      "para1": "AMPL Finance was founded in 2020 with a singular vision: to make investing as simple as ordering food online. We saw millions of Indians wanting to grow their wealth but held back by complex processes and jargon-filled advice.",
       "para2": "Our founders, coming from backgrounds in Goldman Sachs and Google, knew technology could bridge this gap. They set out to build a platform that anyone could use – whether you're a first-time investor or a seasoned pro.",
       "para3": "Today, we serve over 2 million investors across India, helping them build wealth through smart, accessible investment options. And we're just getting started.",
       "established": "Est. 2020"
@@ -556,7 +556,7 @@
     },
     "cta": {
       "title": "Join Our Growing Family",
-      "description": "Start your investment journey with Ample Finance today and become part of our 2M+ strong investor community.",
+      "description": "Start your investment journey with AMPL Finance today and become part of our 2M+ strong investor community.",
       "startInvesting": "Start Investing",
       "contactUs": "Contact Us"
     }
@@ -589,7 +589,7 @@
       "name": "Full Name *",
       "namePlaceholder": "John Doe",
       "email": "Email *",
-      "emailPlaceholder": "john@example.com",
+      "emailPlaceholder": "john@exAMPL.com",
       "phone": "Phone",
       "phonePlaceholder": "+91 98765 43210",
       "subject": "Subject *",
@@ -820,6 +820,6 @@
       "disclaimer": "Disclaimer",
       "regulatory": "Regulatory"
     },
-    "copyright": "© 2024 Ample Finance. All rights reserved."
+    "copyright": "© 2024 AMPL Finance. All rights reserved."
   }
 }

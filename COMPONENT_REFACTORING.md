@@ -102,7 +102,7 @@ export { PartnersGrid } from './PartnersGrid';
 export { ProductHero } from './ProductHero';
 ```
 
-## Implementation Example
+## Implementation ExAMPL
 
 ### Before (Monolithic Page)
 ```tsx

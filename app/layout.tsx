@@ -15,14 +15,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ample Finance - Smart Investments Made Simple",
-    template: "%s | Ample Finance"
+    default: "AMPL Finance - Smart Investments Made Simple",
+    template: "%s | AMPL Finance"
   },
   description: "Your trusted partner for smart investments. Mutual funds, insurance, and loans all in one place. Start investing with confidence.",
   keywords: ["investments", "mutual funds", "insurance", "loans", "SIP calculator", "wealth management", "financial planning"],
-  authors: [{ name: "Ample Finance" }],
-  creator: "Ample Finance",
-  publisher: "Ample Finance",
+  authors: [{ name: "AMPL Finance" }],
+  creator: "AMPL Finance",
+  publisher: "AMPL Finance",
   robots: {
     index: true,
     follow: true,
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "",
-    title: "Ample Finance - Smart Investments Made Simple",
+    title: "AMPL Finance - Smart Investments Made Simple",
     description: "Your trusted partner for smart investments. Mutual funds, insurance, and loans all in one place.",
-    siteName: "Ample Finance",
+    siteName: "AMPL Finance",
   },
   twitter: {  
     card: "summary_large_image",
-    title: "Ample Finance - Smart Investments Made Simple",
+    title: "AMPL Finance - Smart Investments Made Simple",
     description: "Your trusted partner for smart investments. Start investing today.",
   },
   icons: {
