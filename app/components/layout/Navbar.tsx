@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useEffect, useCallback, memo } from "react"
+import { useState, useEffect, useCallback, memo, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { Menu, X, ChevronDown, LogOut, User } from "lucide-react"
 import { Button } from "@/app/components/ui/button"
 import { cn } from "@/app/lib/utils"
@@ -60,7 +60,20 @@ export const Navbar = memo(function Navbar() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
 
   const pathname = usePathname()
+  const router = useRouter()
   const { user, logout } = useAuth()
+
+  const prefetchedRoutes = useMemo(
+    () => [
+      "/pages/products/loans",
+      "/pages/products/mutual-funds",
+      "/pages/products/insurance",
+      "/pages/nri-solutions",
+      "/pages/about",
+      "/pages/contact",
+    ],
+    []
+  )
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 10)
@@ -69,7 +82,31 @@ export const Navbar = memo(function Navbar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "auto"
+    if (!isOpen) {
+      return
+    }
+
+    const scrollY = window.scrollY
+    const originalBodyOverflow = document.body.style.overflow
+    const originalBodyPosition = document.body.style.position
+    const originalBodyTop = document.body.style.top
+    const originalBodyWidth = document.body.style.width
+    const originalHtmlOverflow = document.documentElement.style.overflow
+
+    document.documentElement.style.overflow = "hidden"
+    document.body.style.overflow = "hidden"
+    document.body.style.position = "fixed"
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.width = "100%"
+
+    return () => {
+      document.documentElement.style.overflow = originalHtmlOverflow
+      document.body.style.overflow = originalBodyOverflow
+      document.body.style.position = originalBodyPosition
+      document.body.style.top = originalBodyTop
+      document.body.style.width = originalBodyWidth
+      window.scrollTo(0, scrollY)
+    }
   }, [isOpen])
 
   useEffect(() => {
@@ -77,8 +114,19 @@ export const Navbar = memo(function Navbar() {
     setIsOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    prefetchedRoutes.forEach((href) => {
+      router.prefetch(href)
+    })
+  }, [prefetchedRoutes, router])
+
   const isActive = useCallback(
     (href?: string) => href && pathname === href,
+    [pathname]
+  )
+
+  const isSubmenuActive = useCallback(
+    (submenu?: Array<{ href: string }>) => Boolean(submenu?.some((item) => pathname === item.href)),
     [pathname]
   )
 
@@ -102,15 +150,22 @@ export const Navbar = memo(function Navbar() {
         <div className="hidden lg:flex items-center justify-center gap-4 xl:gap-6 2xl:gap-8 flex-1 whitespace-nowrap">
           {navLinks.map(link => (
             link.submenu ? (
+              (() => {
+                const active = isSubmenuActive(link.submenu)
+
+                return (
               <div
                 key={link.name}
                 className="relative"
                 onMouseEnter={() => setOpenSubmenu(link.name)}
                 onMouseLeave={() => setOpenSubmenu(null)}
               >
-                <button className="flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap text-gray-600 hover:text-primary transition">
+                <button className={cn(
+                  "flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap transition",
+                  active ? "text-primary" : "text-gray-600 hover:text-primary"
+                )}>
                   {link.name}
-                  <ChevronDown className={cn("w-4 h-4 transition", openSubmenu === link.name && "rotate-180")} />
+                  <ChevronDown className={cn("w-4 h-4 transition", openSubmenu === link.name && "rotate-180", active && "text-primary")} />
                 </button>
 
                 {openSubmenu === link.name && (
@@ -120,7 +175,10 @@ export const Navbar = memo(function Navbar() {
                         <Link
                           key={s.name}
                           href={s.href}
-                          className="block px-4 py-2 text-sm text-gray-600 hover:text-primary hover:bg-gray-50"
+                          className={cn(
+                            "block px-4 py-2 text-sm hover:text-primary hover:bg-gray-50",
+                            isActive(s.href) ? "text-primary bg-gray-50" : "text-gray-600"
+                          )}
                         >
                           {s.name}
                         </Link>
@@ -129,11 +187,16 @@ export const Navbar = memo(function Navbar() {
                   </div>
                 )}
               </div>
+                )
+              })()
             ) : (
               <Link
                 key={link.name}
                 href={link.href || "#"}
-                className="flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap text-gray-600 hover:text-primary"
+                className={cn(
+                  "flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap transition",
+                  isActive(link.href) ? "text-primary" : "text-gray-600 hover:text-primary"
+                )}
               >
                 {link.name}
               </Link>
@@ -167,25 +230,25 @@ export const Navbar = memo(function Navbar() {
           )}
         </div>
 
-        <button onClick={() => setIsOpen(true)} className="lg:hidden ml-auto">
+        <button onClick={() => setIsOpen(true)} className="lg:hidden ml-auto" aria-expanded={isOpen} aria-label="Open navigation menu">
           <Menu />
         </button>
       </div>
 
       {isOpen && (
         <div className="lg:hidden fixed inset-0 z-[9999]">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setIsOpen(false)} />
+          <div className="absolute inset-0 bg-slate-950/35 backdrop-blur-[2px]" onClick={() => setIsOpen(false)} />
 
-          <div className="absolute left-0 top-0 h-full w-[85%] max-w-sm bg-white flex flex-col">
+          <div className="absolute left-0 top-0 flex h-dvh w-[86%] max-w-sm flex-col bg-white shadow-2xl">
 
-            <div className="flex items-center justify-between px-5 py-4 border-b">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-5 py-4">
               <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={140} height={50} />
-              <button onClick={() => setIsOpen(false)}>
+              <button onClick={() => setIsOpen(false)} aria-label="Close navigation menu">
                 <X />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-1">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-1">
 
               {navLinks.map(link => (
                 <div key={link.name} className="border-b border-gray-100">
@@ -193,7 +256,10 @@ export const Navbar = memo(function Navbar() {
                   {!link.submenu ? (
                     <Link
                       href={link.href || "#"}
-                      className="block py-3 text-base text-gray-700"
+                      className={cn(
+                        "block py-3 text-base transition",
+                        isActive(link.href) ? "text-primary font-semibold" : "text-gray-700"
+                      )}
                       onClick={() => setIsOpen(false)}
                     >
                       {link.name}
@@ -202,10 +268,13 @@ export const Navbar = memo(function Navbar() {
                     <>
                       <button
                         onClick={() => toggleSubmenu(link.name)}
-                        className="w-full flex items-center justify-between py-3 text-base text-gray-800"
+                        className={cn(
+                          "w-full flex items-center justify-between py-3 text-base transition",
+                          isSubmenuActive(link.submenu) ? "text-primary font-semibold" : "text-gray-800"
+                        )}
                       >
                         {link.name}
-                        <ChevronDown className={cn("w-4 h-4 transition", openSubmenu === link.name && "rotate-180")} />
+                        <ChevronDown className={cn("w-4 h-4 transition", openSubmenu === link.name && "rotate-180", isSubmenuActive(link.submenu) && "text-primary")} />
                       </button>
 
                       {openSubmenu === link.name && (
@@ -214,7 +283,10 @@ export const Navbar = memo(function Navbar() {
                             <Link
                               key={s.name}
                               href={s.href}
-                              className="py-2 text-sm text-gray-600"
+                              className={cn(
+                                "py-2 text-sm transition",
+                                isActive(s.href) ? "text-primary font-semibold" : "text-gray-600"
+                              )}
                               onClick={() => setIsOpen(false)}
                             >
                               {s.name}
@@ -231,7 +303,7 @@ export const Navbar = memo(function Navbar() {
             </div>
 
 
-            <div className="p-5 border-t flex flex-col gap-3">
+            <div className="border-t bg-white p-5 flex flex-col gap-3">
               <Link href="/#app-download" scroll={true} passHref legacyBehavior>
                 <Button className="w-full rounded-lg text-base" >Get App</Button>
               </Link>
