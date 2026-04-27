@@ -336,49 +336,82 @@ export const Navbar = memo(function Navbar() {
       {isLoginModalOpen && (
         <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
       )}
+<Dialog open={isAppModalOpen} onOpenChange={setIsAppModalOpen}>
+  <DialogContent className="w-[94vw] max-w-[880px] overflow-hidden rounded-[24px] border border-slate-200 bg-white p-0 shadow-[0_30px_80px_-30px_rgba(15,23,42,0.45)] [&>button]:right-5 [&>button]:top-5 [&>button]:z-20 [&>button]:rounded-full [&>button]:bg-white/10 [&>button]:p-2 [&>button]:text-white [&>button]:opacity-100">
 
-      <Dialog open={isAppModalOpen} onOpenChange={setIsAppModalOpen}>
-        <DialogContent className="w-[92vw] max-w-sm rounded-2xl border-border/70 p-5 sm:p-6">
-          <DialogHeader className="space-y-2 text-center sm:text-center">
-            <DialogTitle className="text-xl font-semibold">Get the AMPL app</DialogTitle>
-            <DialogDescription>
-              Scan the QR code or choose your store below.
-            </DialogDescription>
-          </DialogHeader>
+    <div className="grid min-h-[500px] md:grid-cols-[1.1fr_0.9fr]">
 
-          <div className="flex flex-row items-center justify-center gap-3 pt-1 sm:gap-4">
-            <div className="rounded-2xl border border-border/70 bg-muted/40 p-3">
-              <div className="overflow-hidden rounded-xl bg-white p-1.5 shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={qrSrc} alt="Scan QR code to download the AMPL app" className="h-24 w-24 sm:h-28 sm:w-28" />
-              </div>
+      <div className="flex flex-col justify-center pl-6 py-10">
+
+        <DialogHeader className="space-y-2 text-left">
+          <DialogTitle className="text-[30px] font-semibold tracking-tight text-slate-900 whitespace-nowrap">
+            Download AMPL Mobile App
+          </DialogTitle>
+          <DialogDescription className="text-[15px] text-slate-600">
+            Scan Code to Download
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="mt-7 flex items-center gap-6">
+
+          <div className="rounded-[10px] bg-white p-2 ring-1 ring-slate-200">
+            <img src={qrSrc} className="h-[180px] w-[180px]" />
+          </div>
+
+          <div className="flex items-center gap-4">
+
+            <div className="relative flex items-center justify-center">
+              <div className="h-[180px] w-px bg-slate-300" />
+              <span className="absolute bg-white px-2 text-xs text-slate-500">OR</span>
             </div>
-
-            <div className="h-24 w-px bg-border/80 sm:h-28" aria-hidden="true" />
 
             <div className="flex flex-col gap-3">
               <a
                 href={appDownloadUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-white transition-all duration-300 hover:opacity-95"
+                className="flex w-[170px] items-center justify-center gap-2 rounded-full bg-black px-4 py-2 text-white"
               >
-                  <Apple className="h-4 w-4 flex-shrink-0" />
-                  <span className="text-sm font-medium">App Store</span>
+                <Apple className="h-4 w-4" />
+                <span className="text-sm">App Store</span>
               </a>
+
               <a
                 href={appDownloadUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-white transition-all duration-300 hover:opacity-95"
+                className="flex w-[170px] items-center justify-center gap-2 rounded-full bg-black px-4 py-2 text-white"
               >
-                  <Play className="h-4 w-4 fill-current flex-shrink-0" />
-                  <span className="text-sm font-medium">Google Play</span>
+                <Play className="h-4 w-4 fill-current" />
+                <span className="text-sm">Google Play</span>
               </a>
             </div>
+
           </div>
-        </DialogContent>
-      </Dialog>
+
+        </div>
+
+      </div>
+
+      <div className="relative hidden md:flex ml-[-182px] items-center justify-center">
+
+        <div className="absolute right-0 top-0 h-full w-[56%] bg-[linear-gradient(180deg,#119b97_0%,#0e847f_100%)] rounded-l-[26px]" />
+
+        <div className="relative z-10 h-[440px] w-[440px]">
+          <Image
+            src="/HomePage/PhoneGetApp.png"
+            alt="App"
+            fill
+            className="object-contain"
+          />
+        </div>
+
+        <div className="absolute bottom-10 h-8 w-[40%] rounded-full bg-black/20 blur-2xl" />
+
+      </div>
+
+    </div>
+
+  </DialogContent>
+</Dialog>
     </nav>
   )
 })
