@@ -53,12 +53,33 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const themeBootstrapScript = `
+    (() => {
+      try {
+        const storedPreference = localStorage.getItem('themePreference');
+        const legacyDarkMode = localStorage.getItem('isDarkMode');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const shouldUseDark = storedPreference === 'dark'
+          || (storedPreference !== 'light' && storedPreference !== 'dark' && legacyDarkMode === 'true')
+          || (storedPreference !== 'light' && storedPreference !== 'dark' && legacyDarkMode === null && prefersDark);
+
+        document.documentElement.classList.toggle('dark', shouldUseDark);
+      } catch (error) {
+        document.documentElement.classList.toggle(
+          'dark',
+          window.matchMedia('(prefers-color-scheme: dark)').matches,
+        );
+      }
+    })();
+  `;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
       <body>
         <Providers>{children}</Providers>

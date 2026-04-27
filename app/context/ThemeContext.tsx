@@ -35,6 +35,13 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+type ThemePreference = Theme | 'system'
+
+function getSystemDarkMode(): boolean {
+  if (typeof window === 'undefined') return false
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
   if (!result) return '0 0 0'
@@ -223,6 +230,7 @@ export const primaryColors: Record<PrimaryColor, ColorShades> = {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkModeState] = useState<boolean>(false)
+  const [themePreference, setThemePreferenceState] = useState<ThemePreference>('system')
   const [primaryColor, setPrimaryColorState] = useState<PrimaryColor>('teal')
   const [colorIntensity, setColorIntensityState] = useState<number>(100)
   const [gradientIntensity, setGradientIntensityState] = useState<number>(100)
@@ -231,28 +239,51 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true)
-    const savedDarkMode = localStorage.getItem('isDarkMode') === 'true'
+    const savedThemePreference = localStorage.getItem('themePreference') as ThemePreference | null
+    const legacyDarkMode = localStorage.getItem('isDarkMode')
     const savedColor = localStorage.getItem('primaryColor') as PrimaryColor
     const savedIntensity = parseInt(localStorage.getItem('colorIntensity') || '100')
     const savedGradientIntensity = parseInt(localStorage.getItem('gradientIntensity') || '100')
     const savedGradient = localStorage.getItem('useGradient') !== 'false'
+    const nextThemePreference: ThemePreference = savedThemePreference === 'light' || savedThemePreference === 'dark'
+      ? savedThemePreference
+      : legacyDarkMode === 'true' || legacyDarkMode === 'false'
+        ? legacyDarkMode === 'true'
+          ? 'dark'
+          : 'light'
+        : 'system'
+    const nextIsDarkMode = nextThemePreference === 'system'
+      ? getSystemDarkMode()
+      : nextThemePreference === 'dark'
     
-    if (localStorage.getItem('isDarkMode') !== null) {
-      setIsDarkModeState(savedDarkMode)
-    }
+    setThemePreferenceState(nextThemePreference)
+    setIsDarkModeState(nextIsDarkMode)
+
     if (savedColor && Object.keys(primaryColors).includes(savedColor)) {
       setPrimaryColorState(savedColor)
     }
     setColorIntensityState(savedIntensity)
     setGradientIntensityState(savedGradientIntensity)
     setUseGradientState(savedGradient)
-
-    if (savedDarkMode) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
   }, [])
+
+  useEffect(() => {
+    if (!mounted || typeof window === 'undefined') return
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (themePreference === 'system') {
+        setIsDarkModeState(event.matches)
+      }
+    }
+
+    if (themePreference === 'system') {
+      setIsDarkModeState(mediaQuery.matches)
+    }
+
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [mounted, themePreference])
 
   useEffect(() => {
     if (!mounted) return
@@ -274,6 +305,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty('--color-intensity', intensity.toString())
     root.style.setProperty('--gradient-intensity', (gradientIntensity / 100).toString())
 
+    localStorage.setItem('themePreference', themePreference)
     localStorage.setItem('isDarkMode', isDarkMode.toString())
     localStorage.setItem('primaryColor', primaryColor)
     localStorage.setItem('colorIntensity', colorIntensity.toString())
@@ -285,9 +317,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       document.documentElement.classList.remove('dark')
     }
-  }, [isDarkMode, primaryColor, colorIntensity, gradientIntensity, useGradient, mounted])
+  }, [isDarkMode, primaryColor, colorIntensity, gradientIntensity, useGradient, mounted, themePreference])
 
   const setIsDarkMode = (isDark: boolean) => {
+    setThemePreferenceState(isDark ? 'dark' : 'light')
     setIsDarkModeState(isDark)
   }
 

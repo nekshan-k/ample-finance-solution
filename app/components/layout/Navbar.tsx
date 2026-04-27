@@ -4,12 +4,13 @@ import { useState, useEffect, useCallback, memo, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { Menu, X, ChevronDown, LogOut, User } from "lucide-react"
+import { Apple, ChevronDown, LogOut, Menu, Play, User, X } from "lucide-react"
 import { Button } from "@/app/components/ui/button"
 import { cn } from "@/app/lib/utils"
 import { useAuth } from "@/app/context/AuthContext"
 import { CurrencySwitcher } from "@/app/components/CurrencySwitcher"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/app/components/ui/dropdown-menu"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/app/components/ui/dialog"
 import dynamic from "next/dynamic"
 
 const LoginModal = dynamic(
@@ -18,6 +19,10 @@ const LoginModal = dynamic(
 )
 
 export const Navbar = memo(function Navbar() {
+  const appDownloadUrl = "https://AMPLfinance.app/download"
+  const qrData = encodeURIComponent(appDownloadUrl)
+  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${qrData}`
+
   const navLinks = [
     {
       name: "Loans",
@@ -58,6 +63,7 @@ export const Navbar = memo(function Navbar() {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
+  const [isAppModalOpen, setIsAppModalOpen] = useState(false)
 
   const pathname = usePathname()
   const router = useRouter()
@@ -137,7 +143,7 @@ export const Navbar = memo(function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 w-full z-50 transition-all",
-      isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm py-3" : "bg-transparent py-4"
+      isScrolled ? "bg-background/95 backdrop-blur-md shadow-sm py-3 supports-[backdrop-filter]:bg-background/85" : "bg-transparent py-4"
     )}>
       <div className="max-w-[1380px] mx-auto px-4 flex items-center">
 
@@ -162,7 +168,7 @@ export const Navbar = memo(function Navbar() {
               >
                 <button className={cn(
                   "flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap transition",
-                  active ? "text-primary" : "text-gray-600 hover:text-primary"
+                  active ? "text-primary" : "text-foreground/70 hover:text-primary"
                 )}>
                   {link.name}
                   <ChevronDown className={cn("w-4 h-4 transition", openSubmenu === link.name && "rotate-180", active && "text-primary")} />
@@ -170,14 +176,14 @@ export const Navbar = memo(function Navbar() {
 
                 {openSubmenu === link.name && (
                   <div className="absolute left-0 top-full pt-2">
-                    <div className="bg-white border rounded-xl shadow-lg min-w-[220px] py-2">
+                    <div className="min-w-[220px] rounded-xl border bg-background py-2 shadow-lg">
                       {link.submenu.map(s => (
                         <Link
                           key={s.name}
                           href={s.href}
                           className={cn(
-                            "block px-4 py-2 text-sm hover:text-primary hover:bg-gray-50",
-                            isActive(s.href) ? "text-primary bg-gray-50" : "text-gray-600"
+                            "block px-4 py-2 text-sm hover:bg-muted hover:text-primary",
+                            isActive(s.href) ? "bg-muted text-primary" : "text-foreground/70"
                           )}
                         >
                           {s.name}
@@ -195,7 +201,7 @@ export const Navbar = memo(function Navbar() {
                 href={link.href || "#"}
                 className={cn(
                   "flex items-center gap-1 text-[13px] xl:text-sm 2xl:text-base font-medium whitespace-nowrap transition",
-                  isActive(link.href) ? "text-primary" : "text-gray-600 hover:text-primary"
+                  isActive(link.href) ? "text-primary" : "text-foreground/70 hover:text-primary"
                 )}
               >
                 {link.name}
@@ -206,14 +212,19 @@ export const Navbar = memo(function Navbar() {
 
         <div className="hidden lg:flex items-center justify-end gap-3 flex-1 ml-6">
           <CurrencySwitcher />
-          <Link href="/#app-download" scroll={true} passHref legacyBehavior>
-            <Button variant="outline" size="sm">Get App</Button>
-          </Link>
+          <Button
+            variant="outline"
+            size="sm"
+            className="bg-background/40 backdrop-blur-sm supports-[backdrop-filter]:bg-background/30"
+            onClick={() => setIsAppModalOpen(true)}
+          >
+            Get App
+          </Button>
 
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10">
+                <button className="flex items-center gap-2 rounded-full border border-border/60 bg-background/50 px-3 py-1.5 backdrop-blur-sm">
                   <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                     <User className="w-4 h-4 text-white" />
                   </div>
@@ -226,11 +237,11 @@ export const Navbar = memo(function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button onClick={() => setIsLoginModalOpen(true)}>Login</Button>
+            <Button onClick={() => setIsLoginModalOpen(true)} className="shadow-none">Login</Button>
           )}
         </div>
 
-        <button onClick={() => setIsOpen(true)} className="lg:hidden ml-auto" aria-expanded={isOpen} aria-label="Open navigation menu">
+        <button onClick={() => setIsOpen(true)} className="lg:hidden ml-auto text-foreground" aria-expanded={isOpen} aria-label="Open navigation menu">
           <Menu />
         </button>
       </div>
@@ -239,11 +250,11 @@ export const Navbar = memo(function Navbar() {
         <div className="lg:hidden fixed inset-0 z-[9999]">
           <div className="absolute inset-0 bg-slate-950/35 backdrop-blur-[2px]" onClick={() => setIsOpen(false)} />
 
-          <div className="absolute left-0 top-0 flex h-dvh w-[86%] max-w-sm flex-col bg-white shadow-2xl">
+          <div className="absolute left-0 top-0 flex h-dvh w-[86%] max-w-sm flex-col bg-background shadow-2xl">
 
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-5 py-4">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-5 py-4">
               <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={140} height={50} />
-              <button onClick={() => setIsOpen(false)} aria-label="Close navigation menu">
+              <button onClick={() => setIsOpen(false)} className="text-foreground outline-none" aria-label="Close navigation menu">
                 <X />
               </button>
             </div>
@@ -251,14 +262,14 @@ export const Navbar = memo(function Navbar() {
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-1">
 
               {navLinks.map(link => (
-                <div key={link.name} className="border-b border-gray-100">
+                <div key={link.name} className="border-b border-border/70">
 
                   {!link.submenu ? (
                     <Link
                       href={link.href || "#"}
                       className={cn(
                         "block py-3 text-base transition",
-                        isActive(link.href) ? "text-primary font-semibold" : "text-gray-700"
+                        isActive(link.href) ? "text-primary font-semibold" : "text-foreground/80"
                       )}
                       onClick={() => setIsOpen(false)}
                     >
@@ -270,7 +281,7 @@ export const Navbar = memo(function Navbar() {
                         onClick={() => toggleSubmenu(link.name)}
                         className={cn(
                           "w-full flex items-center justify-between py-3 text-base transition",
-                          isSubmenuActive(link.submenu) ? "text-primary font-semibold" : "text-gray-800"
+                          isSubmenuActive(link.submenu) ? "text-primary font-semibold" : "text-foreground"
                         )}
                       >
                         {link.name}
@@ -285,7 +296,7 @@ export const Navbar = memo(function Navbar() {
                               href={s.href}
                               className={cn(
                                 "py-2 text-sm transition",
-                                isActive(s.href) ? "text-primary font-semibold" : "text-gray-600"
+                                isActive(s.href) ? "text-primary font-semibold" : "text-foreground/70"
                               )}
                               onClick={() => setIsOpen(false)}
                             >
@@ -303,10 +314,16 @@ export const Navbar = memo(function Navbar() {
             </div>
 
 
-            <div className="border-t bg-white p-5 flex flex-col gap-3">
-              <Link href="/#app-download" scroll={true} passHref legacyBehavior>
-                <Button className="w-full rounded-lg text-base" >Get App</Button>
-              </Link>
+            <div className="border-t bg-background p-5 flex flex-col gap-3">
+              <Button
+                className="w-full rounded-lg text-base"
+                onClick={() => {
+                  setIsOpen(false)
+                  setIsAppModalOpen(true)
+                }}
+              >
+                Get App
+              </Button>
               <Button className="w-full rounded-lg text-base">
                 Explore all Products →
               </Button>
@@ -319,6 +336,49 @@ export const Navbar = memo(function Navbar() {
       {isLoginModalOpen && (
         <LoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
       )}
+
+      <Dialog open={isAppModalOpen} onOpenChange={setIsAppModalOpen}>
+        <DialogContent className="w-[92vw] max-w-sm rounded-2xl border-border/70 p-5 sm:p-6">
+          <DialogHeader className="space-y-2 text-center sm:text-center">
+            <DialogTitle className="text-xl font-semibold">Get the AMPL app</DialogTitle>
+            <DialogDescription>
+              Scan the QR code or choose your store below.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex flex-row items-center justify-center gap-3 pt-1 sm:gap-4">
+            <div className="rounded-2xl border border-border/70 bg-muted/40 p-3">
+              <div className="overflow-hidden rounded-xl bg-white p-1.5 shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={qrSrc} alt="Scan QR code to download the AMPL app" className="h-24 w-24 sm:h-28 sm:w-28" />
+              </div>
+            </div>
+
+            <div className="h-24 w-px bg-border/80 sm:h-28" aria-hidden="true" />
+
+            <div className="flex flex-col gap-3">
+              <a
+                href={appDownloadUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-white transition-all duration-300 hover:opacity-95"
+              >
+                  <Apple className="h-4 w-4 flex-shrink-0" />
+                  <span className="text-sm font-medium">App Store</span>
+              </a>
+              <a
+                href={appDownloadUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-white transition-all duration-300 hover:opacity-95"
+              >
+                  <Play className="h-4 w-4 fill-current flex-shrink-0" />
+                  <span className="text-sm font-medium">Google Play</span>
+              </a>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </nav>
   )
 })

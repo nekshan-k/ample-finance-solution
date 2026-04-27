@@ -6,280 +6,242 @@ import {
   Mail, 
   Phone, 
   MapPin, 
-  MessageSquare, 
   Clock,
   Send,
-  CheckCircle
+  MessageSquare
 } from "lucide-react";
 import { useState, useRef } from "react";
 import { useToast } from "@/app/hooks/use-toast";
-import { useTranslations } from 'next-intl';
 import { useScrollReveal } from '@/app/hooks/useScrollReveal';
 
-const contactInfo = [
+const officeAddress = [
+  '12th FLOOR, UNIT NO. 1216,',
+  'C WING, ONE BKC, G Block, Bandra Kurla Complex,',
+  'Bandra East, Mumbai,',
+  'Maharashtra 400051',
+];
+
+const officeLatitude = '19.0607';
+const officeLongitude = '72.8691';
+const officeCoordinates = `${officeLatitude},${officeLongitude}`;
+const officeLabel = encodeURIComponent('AMPL Wealth Office');
+const mapViewportCenter = '19.0596,72.8716';
+
+const exactLocationLink = `https://www.google.com/maps/search/?api=1&query=${officeCoordinates}`;
+const exactEmbedLink = `https://maps.google.com/maps?hl=en&q=${officeCoordinates}&ll=${mapViewportCenter}&z=17&t=m&output=embed`;
+
+const supportTiles = [
   {
     icon: Mail,
-    titleKey: "contactInfo.email.title",
-    descKey: "contactInfo.email.desc",
-    value: "hello@AMPLfinance.com",
-    link: "mailto:hello@AMPLfinance.com",
+    title: "Email Us",
+    description: "Our team will respond within 24 hours.",
+    value: "support@amplwealth.com",
+    link: "mailto:support@amplwealth.com",
   },
   {
     icon: Phone,
-    titleKey: "contactInfo.phone.title",
-    descKey: "contactInfo.phone.desc",
-    value: "+91 1800-123-4567",
-    link: "tel:+911800123456",
+    title: "Call Us",
+    description: "Mon - Sat, 9 AM - 7 PM IST",
+    value: "+91 86577 04944",
+    link: "tel:+918657704944",
   },
   {
     icon: MapPin,
-    titleKey: "contactInfo.visit.title",
-    descKey: "contactInfo.visit.desc",
-    value: "Jammu, Jammu and Kashmir, India",
-    link: "#",
+    title: "Visit Us",
+    description: "12th FLOOR, 1216, C WING, ONE BKC, G Block, Bandra Kurla Complex, Mumbai.",
+    value: "Open in Google Maps",
+    link: exactLocationLink,
   },
   {
     icon: MessageSquare,
-    titleKey: "contactInfo.chat.title",
-    descKey: "contactInfo.chat.desc",
-    valueKey: "contactInfo.chat.value",
-    link: "#",
+    title: "Live Chat",
+    description: "Chat with our support team.",
+    value: "Start a conversation",
+    link: "mailto:support@amplwealth.com?subject=Live%20Chat%20Request",
   },
 ];
 
-const faqsData = [
-  { questionKey: "faqs.q1.question", answerKey: "faqs.q1.answer" },
-  { questionKey: "faqs.q2.question", answerKey: "faqs.q2.answer" },
-  { questionKey: "faqs.q3.question", answerKey: "faqs.q3.answer" },
-  { questionKey: "faqs.q4.question", answerKey: "faqs.q4.answer" },
+const supportHours = [
+  'Monday - Friday: 9:00 AM - 7:00 PM IST',
+  'Saturday: 10:00 AM - 4:00 PM IST',
+  'Sunday: Closed',
 ];
 
 export function ContactContent() {
   const { toast } = useToast();
-  const t = useTranslations('contact');
-  const tCommon = useTranslations('common');
   
-  const contactInfoRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
-  const faqRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
 
-  useScrollReveal([contactInfoRef, formRef, faqRef, ctaRef]);
+  useScrollReveal([heroRef, formRef, mapRef]);
   
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
+    fullName: "",
+    phoneNumber: "",
+    emailAddress: "",
+    requirement: "",
     message: "",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
+
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
     toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
+      title: "Message Sent",
+      description: "Our team will connect shortly.",
     });
-    
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+
+    setFormData({
+      fullName: "",
+      phoneNumber: "",
+      emailAddress: "",
+      requirement: "",
+      message: "",
+    });
+
     setIsSubmitting(false);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: any) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
     <Layout>
-      <section className="pt-32 pb-12 bg-gradient-to-b from-primary/5 to-transparent">
-        <div className="container mx-auto px-4 text-center">
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            {t('title')}
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-6">
-            {t('subtitle')}
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
-        </div>
-      </section>
-
-      <section ref={contactInfoRef} className="py-16 scroll-reveal">
+      <section ref={heroRef} className="bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(245,248,252,0.94))] pt-24 dark:bg-[linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.94))] sm:pt-28 lg:pt-32">
         <div className="container mx-auto px-4">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactInfo.map((info) => (
-              <a
-                key={info.titleKey}
-                href={info.link}
-                className="bg-card rounded-2xl p-6 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <info.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-semibold mb-1">{t(info.titleKey)}</h3>
-                <p className="text-sm text-muted-foreground mb-2">{t(info.descKey)}</p>
-                <p className="text-sm font-medium text-primary">{info.valueKey ? t(info.valueKey) : info.value}</p>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section ref={formRef} className="py-16 bg-secondary/50 scroll-reveal-scale">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div>
-              <h2 className="text-2xl font-bold mb-6">{t('form.title')}</h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      {t('form.name')}
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
-                      placeholder={t('form.namePlaceholder')}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      {t('form.email')}
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
-                      placeholder={t('form.emailPlaceholder')}
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      {t('form.phone')}
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
-                      placeholder={t('form.phonePlaceholder')}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      {t('form.subject')}
-                    </label>
-                    <select
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-primary/20"
-                    >
-                      <option value="">{t('form.selectTopic')}</option>
-                      <option value="investment">{t('form.investmentQuery')}</option>
-                      <option value="insurance">{t('form.insuranceQuery')}</option>
-                      <option value="account">{t('form.accountSupport')}</option>
-                      <option value="feedback">{t('form.feedback')}</option>
-                      <option value="other">{t('form.other')}</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">
-                    {t('form.message')}
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-xl border border-border bg-card focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"
-                    placeholder={t('form.messagePlaceholder')}
-                  />
-                </div>
-
-                <Button 
-                  type="submit" 
-                  variant="hero" 
-                  size="lg" 
-                  className="w-full sm:w-auto"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>{t('form.sending')}</>
-                  ) : (
-                    <>{t('form.send')} <Send className="w-4 h-4" /></>
-                  )}
-                </Button>
-              </form>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold mb-6">{t('faq.title')}</h2>
-              <div className="space-y-4">
-                {faqsData.map((faq, index) => (
-                  <div
-                    key={index}
-                    className="bg-card rounded-2xl p-6 shadow-soft"
-                  >
-                    <h3 className="font-semibold mb-2 flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
-                      {t(faq.questionKey)}
-                    </h3>
-                    <p className="text-muted-foreground text-sm pl-8">
-                      {t(faq.answerKey)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 bg-primary/5 rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <Clock className="w-5 h-5 text-primary" />
-                  <h3 className="font-semibold">{t('support.hours')}</h3>
-                </div>
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>{t('support.weekday')}</p>
-                  <p>{t('support.saturday')}</p>
-                  <p>{t('support.sunday')}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section ref={ctaRef} className="h-80 bg-secondary relative scroll-reveal">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
-            <p className="text-muted-foreground">
-              {t('address.line1')}<br />
-              {t('address.line2')}
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="inline-flex rounded-full bg-[#e8f8fb] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#35b9cf]">
+              Get In Touch
+            </span>
+            <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              We&apos;re Here to Help
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+              Whether you are exploring loans, investments, or insurance, our team is here to guide you with clarity and confidence.
             </p>
           </div>
         </div>
       </section>
+
+      <section ref={formRef} className="bg-[linear-gradient(180deg,rgba(245,248,252,0.94),rgba(255,255,255,1))] py-10 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.94),rgba(2,6,23,1))] sm:py-12 lg:pb-20">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+
+            <div className="p-6 sm:p-8 lg:p-10">
+
+              <div className="mb-8">
+                <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
+                  Tell us how we can help.
+                </h2>
+                <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
+                  Share a few details and our team will get back to you shortly.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name" required className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground" />
+                  <input name="emailAddress" value={formData.emailAddress} onChange={handleChange} placeholder="Email" required className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground" />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input name="phoneNumber" value={formData.phoneNumber} onChange={handleChange} placeholder="Phone" required className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground" />
+                  <select name="requirement" value={formData.requirement} onChange={handleChange} required className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground">
+                    <option value="">Select</option>
+                    <option value="loan">Loan</option>
+                    <option value="investment">Investment</option>
+                    <option value="insurance">Insurance</option>
+                  </select>
+                </div>
+
+                <textarea name="message" value={formData.message} onChange={handleChange} rows={5} placeholder="Message" className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground" />
+
+                <Button type="submit" className="w-full bg-[#35b9cf] text-white">
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                  <Send className="ml-2 w-4 h-4" />
+                </Button>
+
+              </form>
+            </div>
+
+            <div className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {supportTiles.map((tile) => (
+                  <a key={tile.title} href={tile.link} className="rounded-[24px] border border-border bg-card p-5 transition-colors hover:border-primary/25">
+                    <tile.icon className="h-5 w-5 text-[#35b9cf]" />
+                    <p className="mt-4 font-semibold text-foreground">{tile.title}</p>
+                    <p className="text-sm text-muted-foreground">{tile.description}</p>
+                    <p className="text-sm text-[#35b9cf]">{tile.value}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+<section ref={mapRef} className="py-8 sm:py-10">
+  <div className="container mx-auto px-4">
+          <div className="overflow-hidden rounded-[28px] border border-border bg-card/95">
+      <div className="relative h-[320px] sm:h-[380px]">
+
+        <iframe
+          title="AMPL Wealth office location"
+          src={exactEmbedLink}
+          className="w-full h-full border-0"
+          loading="lazy"
+        />
+
+        <div className="absolute left-3 top-3 z-10 w-[min(72%,252px)] rounded-[20px] border border-border/80 bg-background/95 p-3 backdrop-blur-sm sm:left-4 sm:top-4 sm:w-[min(60%,280px)] sm:p-3.5 md:w-[min(54%,300px)] lg:left-6 lg:top-6 lg:w-[min(92%,380px)] lg:rounded-[24px] lg:p-5">
+
+          <div className="flex items-start gap-3">
+
+            <div className="relative mt-1 flex h-3.5 w-3.5 shrink-0 lg:h-4 lg:w-4">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#35b9cf]/40 animate-ping"></span>
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#35b9cf] lg:h-3 lg:w-3"></span>
+            </div>
+
+            <div className="flex-1">
+              <h3 className="text-base font-semibold text-foreground lg:text-lg">
+                Our Mumbai Office
+              </h3>
+
+              <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6 lg:hidden">
+                One BKC, Bandra East, Mumbai
+              </p>
+              <p className="mt-1 hidden text-sm leading-6 text-muted-foreground lg:block">
+                12th FLOOR, UNIT NO. 1216, C WING, ONE BKC, G Block, Bandra Kurla Complex, Bandra East, Mumbai
+              </p>
+
+              <a
+                href={exactLocationLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-[#35b9cf] sm:mt-3 sm:text-sm"
+              >
+                <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                View on Google Maps
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
     </Layout>
   );
 }

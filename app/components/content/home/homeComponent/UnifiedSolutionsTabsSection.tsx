@@ -46,7 +46,7 @@ export function UnifiedSolutionsTabsSection() {
   const lastSwitchAtRef = useRef(0);
 
   const cardClassName =
-    'flex min-h-[118px] w-full flex-col items-center justify-center rounded-md border border-[#e5e7eb] bg-white px-2 py-4 text-center shadow-[0_2px_8px_rgba(15,23,42,0.12)] transition hover:shadow-[0_4px_12px_rgba(15,23,42,0.16)] sm:w-[136px] sm:px-3';
+    'flex min-h-[118px] w-full flex-col items-center justify-center rounded-md border border-border bg-card px-2 py-4 text-center shadow-[0_2px_8px_rgba(15,23,42,0.12)] transition hover:border-primary/25 hover:shadow-[0_4px_12px_rgba(15,23,42,0.16)] dark:shadow-[0_2px_10px_rgba(2,6,23,0.35)] dark:hover:shadow-[0_6px_16px_rgba(2,6,23,0.42)] sm:w-[136px] sm:px-3';
 
   useEffect(() => {
     const handleWheel = (event: WheelEvent) => {
@@ -89,21 +89,21 @@ export function UnifiedSolutionsTabsSection() {
   }, [activeTab]);
 
   return (
-    <section ref={sectionRef} className="bg-[#eef2f5] py-10 sm:py-12">
+    <section ref={sectionRef} className="bg-[#eef2f5] py-10 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] sm:py-12">
       <div className="container mx-auto px-4">
 
         <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-[#142338] sm:text-3xl">
+          <h2 className="mb-3 text-2xl font-semibold text-foreground sm:text-3xl">
             Financial solutions for <span className="text-[#0fa06f]">every need</span>
           </h2>
-          <p className="text-sm text-[#6b7280] sm:text-base">
+          <p className="text-sm text-muted-foreground sm:text-base">
             Select from a range of financial solutions tailored to your needs.
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabKey)}>
 
-          <div className="mb-8 border-b border-[#c7d2da] sm:mb-10">
+          <div className="mb-8 border-b border-border/80 sm:mb-10">
             <TabsList className="flex h-auto w-full flex-nowrap justify-center gap-6 overflow-x-auto rounded-none bg-transparent p-0 sm:gap-10 md:gap-14">
               {Object.entries(tabMeta).map(([key, item]) => {
                 const Icon = item.icon;
@@ -111,7 +111,7 @@ export function UnifiedSolutionsTabsSection() {
                   <TabsTrigger
                     key={key}
                     value={key}
-                    className="inline-flex items-center gap-1.5 rounded-none border-b-2 border-transparent px-0 pb-3 pt-0 text-xs font-semibold text-[#0e7e88] data-[state=active]:border-[#0e7e88] data-[state=active]:bg-transparent data-[state=active]:text-[#0e7e88] data-[state=active]:shadow-none sm:text-sm"
+                    className="inline-flex items-center gap-1.5 rounded-none border-b-2 border-transparent px-0 pb-3 pt-0 text-xs font-semibold text-primary/75 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none sm:text-sm"
                   >
                     <Icon className="w-3.5 h-3.5" />
                     {item.label}
@@ -132,10 +132,10 @@ export function UnifiedSolutionsTabsSection() {
                 className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
               >
                 <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-[#142338] sm:text-4xl lg:text-[42px]">
+                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
                     Discover loans that work for you
                   </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-[#7a8390] sm:mb-8 sm:text-base sm:leading-8">
+                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
                     Select from a range of loan options, each structured to support
                     different financial requirements and goals.
                   </p>
@@ -157,7 +157,7 @@ export function UnifiedSolutionsTabsSection() {
                             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
                               <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
                             </div>
-                            <p className="text-[13px] font-semibold leading-tight text-[#0e8b73] sm:text-[14px]">{item.title}</p>
+                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
                           </Link>
                         </motion.div>
                       );
@@ -186,10 +186,10 @@ export function UnifiedSolutionsTabsSection() {
                 className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
               >
                 <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-[#142338] sm:text-4xl lg:text-[42px]">
+                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
                     Grow your wealth with smart investments
                   </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-[#7a8390] sm:mb-8 sm:text-base sm:leading-8">
+                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
                     Explore investment options designed for long-term growth.
                   </p>
 
@@ -210,7 +210,7 @@ export function UnifiedSolutionsTabsSection() {
                             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
                               <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
                             </div>
-                            <p className="text-[13px] font-semibold leading-tight text-[#0e8b73] sm:text-[14px]">{item.title}</p>
+                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
                           </Link>
                         </motion.div>
                       );
@@ -239,10 +239,10 @@ export function UnifiedSolutionsTabsSection() {
                 className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
               >
                 <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-[#142338] sm:text-4xl lg:text-[42px]">
+                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
                     Protect what matters most
                   </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-[#7a8390] sm:mb-8 sm:text-base sm:leading-8">
+                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
                     Secure your future with the right insurance plans.
                   </p>
 
@@ -263,7 +263,7 @@ export function UnifiedSolutionsTabsSection() {
                             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
                               <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
                             </div>
-                            <p className="text-[13px] font-semibold leading-tight text-[#0e8b73] sm:text-[14px]">{item.title}</p>
+                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
                           </Link>
                         </motion.div>
                       );
