@@ -2,7 +2,13 @@
 
 import Image from 'next/image';
 import { Apple, Play } from 'lucide-react';
-
+function AppStoreLogo({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 384 512" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M318.7 268.7c-.2-36.7 16.3-64.5 49.8-84.7-18.8-26.9-47.1-41.7-84.5-44.6-35.4-2.8-74.1 20.7-88.2 20.7-14.9 0-49.2-19.8-76.2-19.8C63.7 141.1 0 186.6 0 275.8c0 26.3 4.8 53.5 14.4 81.6 12.8 36.7 58.9 126.7 107 125.2 25.1-.6 42.8-17.8 75.5-17.8 31.7 0 48.1 17.8 76.1 17.8 48.5-.7 90.2-82.5 102.3-119.3-57.3-27-56.6-91.2-56.6-94.6zM296.5 89.3C323.7 56.3 321.8 26.2 321 15c-24 1.4-51.8 16.3-67.6 35.7-17.4 20.8-27.6 46.5-25.4 74.4 25.9 2 49.4-11.2 68.5-35.8z" />
+    </svg>
+  )
+}
 export function AppDownloadSection() {
   const qrData = encodeURIComponent('https://AMPLfinance.app/download');
   const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}`;
@@ -33,7 +39,7 @@ export function AppDownloadSection() {
               <div className="flex flex-wrap items-start gap-3 sm:gap-5">
                 <div className="flex flex-wrap gap-3">
                   <button className="group flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-md hover:opacity-95 transition-all duration-300">
-                    <Apple className="w-4 h-4 flex-shrink-0" />
+                    <AppStoreLogo className="w-4 h-4 flex-shrink-0" />
                     <span className="text-sm font-medium">App Store</span>
                   </button>
 
