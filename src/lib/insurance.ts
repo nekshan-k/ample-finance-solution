@@ -101,7 +101,9 @@ export function calculateHealthInsurance(input: HealthInsuranceInput): Insurance
   };
 }
 
-export function getInsuranceDefaults(type: InsuranceType): any {
+export function getInsuranceDefaults(type: "life"): LifeInsuranceInput;
+export function getInsuranceDefaults(type: "health"): HealthInsuranceInput;
+export function getInsuranceDefaults(type: InsuranceType): LifeInsuranceInput | HealthInsuranceInput {
   if (type === 'life') {
     return {
       age: 30,

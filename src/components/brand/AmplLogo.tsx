@@ -1,5 +1,5 @@
 import { forwardRef, type SVGProps } from 'react';
-import { cn } from '@/app/lib/utils';
+import { cn } from '@/lib/cn';
 
 /**
  * Vector trace of the AMPL Wealth Management logo (source: public/AmplLogo/Ampl Logo Green.png).
