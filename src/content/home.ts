@@ -1,81 +1,53 @@
 /* DRAFT COPY for the home page. No figures or licence claims. To be confirmed by AMPL Wealth. */
 import type { TitledText } from "@/components/ui/blocks";
 
-export const chapterNames = ["The rupee", "Loans", "Investments", "Insurance", "All together"];
-
-export const story = {
-  start: {
-    title: "Every rupee has a job to do",
-    text: "AMPL Wealth brings loans, investments and insurance together. Scroll and follow one gold rupee through all three.",
-    jobs: ["Borrow for a home", "Grow your savings", "Protect your family"],
-  },
-  loans: {
-    title: "It starts a home",
-    text: "A loan turns years of waiting into a set of keys. Compare what fits before you borrow, and look at the full cost, not just the monthly payment.",
-    items: [
-      { title: "Home loan", text: "Buy, build or renovate the place you live in." },
-      { title: "Loan against property", text: "Borrow against a property you already own." },
-      { title: "Personal loan", text: "For planned or sudden expenses, usually without collateral." },
-      { title: "Car loan", text: "A new or pre-owned vehicle, repaid over a term you choose." },
-      { title: "Business and working capital loan", text: "Stock, equipment, expansion or cash flow." },
-    ],
-    link: { label: "Explore loans", href: "/pages/products/loans" },
-    tool: { label: "Work out an EMI", href: "#emi-calculator" },
-  },
-  invest: {
-    title: "Then it grows",
-    text: "A monthly SIP puts a fixed amount to work, so saving happens before spending. Returns move with the market and are not guaranteed.",
-    items: [
-      { title: "Mutual funds", text: "Invest monthly through a SIP, or all at once." },
-      { title: "Retirement (NPS)", text: "A long-term account for the years after work." },
-      { title: "Fixed deposit", text: "A set rate for a chosen period." },
-      { title: "Bonds and ETFs", text: "Fixed income and index exposure." },
-      { title: "Direct equity", text: "Own shares in companies you pick yourself." },
-    ],
-    link: { label: "Explore investments", href: "/pages/products/mutual-funds" },
-    tool: { label: "Plan a SIP", href: "#sip-calculator" },
-  },
-  protect: {
-    title: "And guards your family",
-    text: "Cover helps keep one bad day from undoing years of work. Start with the people who depend on your income.",
-    items: [
-      { title: "Term life insurance", text: "Money for your family if you are not there to earn it." },
-      { title: "Health insurance", text: "Hospital bills paid without draining savings." },
-      { title: "Motor insurance", text: "Third-party cover is required by law; own-damage cover protects your vehicle." },
-      { title: "Home insurance", text: "The building and what is inside it." },
-      { title: "ULIP", text: "Life cover combined with market-linked investment." },
-    ],
-    link: { label: "Explore insurance", href: "/pages/products/insurance" },
-    tool: { label: "Estimate your cover", href: "/pages/products/insurance#calculator" },
-  },
-  finale: {
-    title: "Home. Growth. Protection.",
-    text: "One rupee, one place to plan all three.",
-    steps: [
-      { title: "Tell us the goal", text: "What you want, and by when." },
-      { title: "Compare the options", text: "Costs, terms and risks side by side." },
-      { title: "Start, then review", text: "Revisit the plan as life changes." },
-    ],
-    cta: { label: "Talk to an advisor", href: "/pages/contact" },
-  },
-};
-
-export const steps: TitledText[] = [
-  { title: "Share your goal", text: "Use the contact form or call us. Say what you are planning and roughly when." },
-  { title: "See your options", text: "Look at costs, tenure, cover and risk before choosing anything." },
-  { title: "Complete the paperwork", text: "Identity, income and address documents, as the provider requires." },
-  { title: "Review each year", text: "Income, family and goals change. Loans, investments and cover should keep up." },
+/** The five beats of the story. Few words: the world does the telling. */
+export const beats = [
+  { name: "One rupee", title: "Every rupee has a job to do.", text: "Follow one, and watch what it builds." },
+  { name: "A home", title: "First, a home.", text: "Home, personal, car and business loans, compared before you borrow.", link: "Explore loans", href: "/pages/products/loans" },
+  { name: "Growth", title: "Then it grows.", text: "SIPs, funds, deposits and retirement. Returns move with the market and are not guaranteed.", link: "Explore investments", href: "/pages/products/mutual-funds" },
+  { name: "Protection", title: "Storms come. It holds.", text: "Life, health, motor and home cover for the people who depend on you.", link: "Explore insurance", href: "/pages/products/insurance" },
+  { name: "Home, growth, protection", title: "One rupee. A whole life.", text: "Plan your home, your growth and your protection in one place.", link: "Talk to an advisor", href: "/pages/contact" },
 ];
 
-export const products = [
-  { name: "Loans", text: "Home, personal, car, business and commercial property loans.", href: "/pages/products/loans" },
-  { name: "Mutual Funds", text: "SIPs and lump-sum investing across fund categories.", href: "/pages/products/mutual-funds" },
-  { name: "Insurance", text: "Life, health, motor and home cover, and ULIPs.", href: "/pages/products/insurance" },
-  { name: "Retirement (NPS)", text: "A long-term account for the years after work.", href: "/pages/products/retirement-planning" },
-  { name: "Fixed Deposit", text: "A set rate for a chosen period.", href: "/pages/products/fixed-deposit" },
-  { name: "Bonds & ETF", text: "Fixed income and index exposure.", href: "/pages/products/bonds-etf" },
-  { name: "Direct Equity", text: "Own shares in companies you choose.", href: "/pages/products/direct-equity" },
-  { name: "NRI Solutions", text: "Loans, investments and insurance in India, from abroad.", href: "/pages/nri-solutions" },
+export const services = [
+  {
+    name: "Borrow",
+    text: "Compare the full cost of a loan, not only the monthly payment.",
+    items: [
+      { title: "Home loan", text: "Buy, build or renovate.", href: "/pages/products/loans" },
+      { title: "Loan against property", text: "Borrow against what you own.", href: "/pages/products/loans" },
+      { title: "Personal and car loans", text: "Planned spending or a sudden one.", href: "/pages/products/loans" },
+      { title: "Business loans", text: "Stock, equipment and cash flow.", href: "/pages/products/loans" },
+    ],
+  },
+  {
+    name: "Grow",
+    text: "Give each investment a purpose and a date, then pick the risk to match.",
+    items: [
+      { title: "Mutual funds", text: "A monthly SIP or a lump sum.", href: "/pages/products/mutual-funds" },
+      { title: "Retirement (NPS)", text: "For the years after work.", href: "/pages/products/retirement-planning" },
+      { title: "Fixed deposit, bonds and ETFs", text: "Steadier places for money.", href: "/pages/products/fixed-deposit" },
+      { title: "Direct equity", text: "Shares you choose yourself.", href: "/pages/products/direct-equity" },
+    ],
+  },
+  {
+    name: "Protect",
+    text: "Cover the people who depend on your income before anything else.",
+    items: [
+      { title: "Term life", text: "Money for your family if you cannot earn it.", href: "/pages/products/insurance" },
+      { title: "Health", text: "Hospital bills without draining savings.", href: "/pages/products/insurance" },
+      { title: "Motor and home", text: "Your vehicle, your walls, what is inside.", href: "/pages/products/insurance" },
+      { title: "ULIP", text: "Life cover with market-linked investment.", href: "/pages/products/insurance" },
+    ],
+  },
+];
+
+export const steps: TitledText[] = [
+  { title: "Share your goal", text: "Say what you are planning, and roughly when." },
+  { title: "See your options", text: "Cost, tenure, cover and risk, side by side." },
+  { title: "Complete the paperwork", text: "Identity, income and address documents." },
+  { title: "Review each year", text: "Life changes. Your plan should too." },
 ];
 
 export const tips: TitledText[] = [

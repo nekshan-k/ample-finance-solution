@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,15 +6,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Reveal } from "@/components/ui/Reveal";
 import { Draft, Section } from "@/components/ui/Section";
-import { CtaBand, Steps, Tips } from "@/components/ui/blocks";
-import { chapterNames, faqs, products, steps, tips } from "@/content/home";
+import { CtaBand, Tips } from "@/components/ui/blocks";
+import { faqs, services, steps, tips } from "@/content/home";
+import { GetAppButton } from "@/features/app-download/GetAppButton";
 import { EmiCalculator } from "@/features/calculators/EmiCalculator";
 import { SipCalculator } from "@/features/calculators/SipCalculator";
 import { ContactDetails } from "@/features/contact/ContactDetails";
 import { ContactForm } from "@/features/contact/ContactForm";
-import { GetAppButton } from "@/features/app-download/GetAppButton";
-import { storyChapters } from "@/features/home/chapters";
-import { Posters } from "@/features/home/posters";
+import { beatNames, storyBeats } from "@/features/home/beats";
 import { Story } from "@/features/home/Story";
 import { getDictionary, type PageProps } from "@/lib/i18n";
 
@@ -23,23 +22,45 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <>
-      <Story chapters={storyChapters} names={chapterNames} posters={<Posters />} />
+      <Story beats={storyBeats} names={beatNames} />
 
-      <Section title="How it works" lead="Four steps, whichever of the three you are planning." draft>
-        <Steps items={steps} />
-      </Section>
-
-      <Section id="products" title="What would you like to plan?">
-        <Reveal variant="deal" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p) => (
-            <Link key={p.name} href={p.href} className="panel group flex flex-col p-6 transition-colors duration-fast hover:border-link">
-              <h3 className="text-lg">{p.name}</h3>
-              <span className="mt-2 flex-1 text-sm text-muted">{p.text}</span>
-              <ArrowRight aria-hidden="true" className="mt-4 h-5 w-5 text-link transition-transform duration-fast group-hover:translate-x-1" />
-            </Link>
+      <Section id="services" title="Three things, done carefully">
+        <Reveal variant="deal" className="grid gap-x-12 gap-y-14 lg:grid-cols-3">
+          {services.map((service) => (
+            <div key={service.name}>
+              <h3 className="text-3xl text-link">{service.name}</h3>
+              <p className="mt-3 text-muted">{service.text}</p>
+              <ul className="mt-6 divide-y divide-line/15 border-y border-line/15">
+                {service.items.map((item) => (
+                  <li key={item.title}>
+                    <Link href={item.href} className="group flex items-center justify-between gap-4 py-4">
+                      <span>
+                        <span className="block font-semibold group-hover:text-link">{item.title}</span>
+                        <span className="block text-sm text-muted">{item.text}</span>
+                      </span>
+                      <ArrowUpRight aria-hidden="true" className="h-5 w-5 flex-none text-link transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </Reveal>
-        <Draft className="mt-6" />
+        <Draft className="mt-8" />
+      </Section>
+
+      <Section title="How it works" draft>
+        <Reveal as="ol" variant="stack" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, i) => (
+            <li key={step.title} className="border-t border-line/25 pt-5">
+              <span aria-hidden="true" className="font-display text-5xl font-bold text-accent">
+                {i + 1}
+              </span>
+              <h3 className="mt-3 text-lg">{step.title}</h3>
+              <p className="mt-1 text-muted">{step.text}</p>
+            </li>
+          ))}
+        </Reveal>
       </Section>
 
       <Section id="sip-calculator" title={d.calculator.heading} lead={d.calculator.description}>
@@ -59,18 +80,16 @@ export default async function HomePage({ params }: PageProps) {
       </Section>
 
       <section className="py-section">
-        <div className="container-page grid items-center gap-8 lg:grid-cols-2">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
           <Reveal variant="wipe">
             <h2>Living abroad, planning in India?</h2>
-            <p className="mt-4 text-lead text-muted">Loans, investments and insurance for non-resident Indians, handled from wherever you are.</p>
+            <p className="mt-4 max-w-md text-lead text-muted">Loans, investments and insurance for non-resident Indians, from wherever you are.</p>
             <ButtonLink href="/pages/nri-solutions" variant="secondary" className="mt-6">
               NRI Solutions
             </ButtonLink>
           </Reveal>
           <Reveal variant="zoom">
-            <div className="panel p-3">
-              <Image src="/maps/nri-routes.svg" alt="World map with routes from major cities abroad to India" width={920} height={500} unoptimized className="h-auto w-full" />
-            </div>
+            <Image src="/maps/nri-routes.svg" alt="World map with routes from major cities abroad to India" width={920} height={500} unoptimized className="h-auto w-full" />
           </Reveal>
         </div>
       </section>
