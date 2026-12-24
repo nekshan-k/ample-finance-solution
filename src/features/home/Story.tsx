@@ -110,7 +110,7 @@ export function Story({ beats, names }: { beats: ReactNode[]; names: string[] })
     };
     const schedule = () => {
       events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
-      timer = window.setTimeout(start, 1200);
+      timer = window.setTimeout(start, 2600); // after the opening animation
     };
     if (document.readyState === "complete") schedule();
     else window.addEventListener("load", schedule, { once: true });
@@ -138,14 +138,17 @@ export function Story({ beats, names }: { beats: ReactNode[]; names: string[] })
   return (
     <section ref={root} className="story on-world" data-beat="0" aria-label="Follow one rupee">
       <div className="story-world">
-        {stills &&
-          names.map((name, i) => (
-            <picture key={name}>
-              <source media="(orientation: portrait)" srcSet={`/story/tall-${i}.webp`} />
-              {/* eslint-disable-next-line @next/next/no-img-element -- art-directed by orientation */}
-              <img src={`/story/wide-${i}.webp`} alt="" data-still={i} className="story-still" loading="lazy" decoding="async" />
-            </picture>
-          ))}
+        {/* the opening view is always there; the rest only where the 3D world will not run */}
+        {names.map(
+          (name, i) =>
+            (stills || i === 0) && (
+              <picture key={name}>
+                <source media="(orientation: portrait)" srcSet={`/story/tall-${i}.webp`} />
+                {/* eslint-disable-next-line @next/next/no-img-element -- art-directed by orientation */}
+                <img src={`/story/wide-${i}.webp`} alt="" data-still={i} className="story-still" loading={i ? "lazy" : "eager"} decoding="async" />
+              </picture>
+            ),
+        )}
         {load3d && (
           <div className="story-canvas" aria-hidden="true">
             <WorldCanvas progress={progress} active={onScreen && !covered} paused={paused} onReady={ready} onTooSlow={keepStills} />

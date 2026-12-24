@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
+import { LogoIntro } from "@/components/brand/LogoIntro";
 import { Backdrop } from "@/components/layout/Backdrop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -65,6 +66,7 @@ export default function RootLayout({ children, params }: { children: React.React
         <a href="#main" className="sr-only z-50 rounded-full bg-action px-5 py-3 font-semibold text-action-on focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
+        <LogoIntro />
         <Backdrop />
         <Header />
         <main id="main">{children}</main>
