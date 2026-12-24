@@ -43,6 +43,7 @@ export default async function InsurancePage({ params }: PageProps) {
       />
 
       <Section className="!pt-0">
+        <h2 className="sr-only">Why insurance matters</h2>
         <Tips items={[t.why.protection, t.why.peace, t.why.asset, t.why.family].map((w) => ({ title: w.title, text: w.desc }))} />
       </Section>
 

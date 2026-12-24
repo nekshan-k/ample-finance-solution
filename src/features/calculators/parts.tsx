@@ -72,7 +72,7 @@ export function NumberField({
         inputMode="decimal"
         autoComplete="off"
         step={step}
-        placeholder={`e.g. ${placeholder}`}
+        placeholder={`e.g. ${placeholder}…`}
         value={value || ""}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
         className="field tabular-nums"

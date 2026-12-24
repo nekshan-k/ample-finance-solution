@@ -10,7 +10,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b bg-bg/90 backdrop-blur-md">
       <div className="container-page flex h-header items-center justify-between gap-3">
-        <Link href="/" aria-label="AMPL Wealth Management, home" className="flex min-h-11 items-center text-teal dark:text-gold">
+        <Link href="/" translate="no" aria-label="AMPL Wealth Management, home" className="flex min-h-11 items-center text-teal dark:text-gold">
           <AmplLogo variant="lockup" title="" className="w-32" />
         </Link>
         <DesktopNav />

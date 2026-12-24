@@ -12,6 +12,7 @@ type Props = {
   active: boolean;
   paused: boolean;
   onReady: () => void;
+  onTooSlow: () => void;
 };
 
 const MAX_DPR = 1.5;
@@ -48,7 +49,7 @@ function Rupee({ assets }: { assets: Assets }) {
   );
 }
 
-function World({ progress, paused, onReady }: Omit<Props, "active">) {
+function World({ progress, paused, onReady, onTooSlow }: Omit<Props, "active">) {
   const { gl, scene, camera, size, setDpr } = useThree();
   const assets = useMemo(() => createAssets(), []);
 
@@ -115,11 +116,12 @@ function World({ progress, paused, onReady }: Omit<Props, "active">) {
     const finale = clamp(stage - 3);
     const t = s.time;
 
-    // Lower the resolution if frames are consistently slow.
+    // Lower the resolution if frames are consistently slow; if that is not enough, keep the poster.
     s.frames += 1;
     s.slow += delta > 1 / 45 ? 1 : 0;
     if (s.frames === 60) {
       if (s.slow > 30 && s.dpr > 0.75) setDpr((s.dpr -= 0.25));
+      else if (s.slow > 45) onTooSlow();
       s.frames = 0;
       s.slow = 0;
     }
