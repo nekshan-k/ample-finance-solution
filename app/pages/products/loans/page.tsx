@@ -59,7 +59,7 @@ export default function Loans() {
       tenure: "12 - 36 Months",
       maxAmount: formatCurrencyByCode(2500000 * conversionRate, currency, locale, 0),
       features: ["Quick Disbursement", "Minimal Documentation", "No Collateral", "CGTMSE Available"],
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
       bank: "Protium Finance",
     },
     {
@@ -71,7 +71,7 @@ export default function Loans() {
       tenure: "Up to 30 Years",
       maxAmount: formatCurrencyByCode(10000000 * conversionRate, currency, locale, 0),
       features: ["Low Interest Rates", "Long Tenure", "Tax Benefits", "Balance Transfer Available"],
-      color: "from-primary to-success",
+      color: "from-primary to-gold-400",
       bank: "SBI & HDFC",
     },
     {
@@ -83,7 +83,7 @@ export default function Loans() {
       tenure: "Up to 7 Years",
       maxAmount: formatCurrencyByCode(2000000 * conversionRate, currency, locale, 0),
       features: ["Up to 100% Funding", "Minimal Processing Fee", "Quick Approval", "New & Used Cars"],
-      color: "from-success to-primary/70",
+      color: "from-gold-400 to-primary/70",
       bank: "Multiple Banks",
     },
     {
@@ -107,7 +107,7 @@ export default function Loans() {
       tenure: "12 - 36 Months",
       maxAmount: formatCurrencyByCode(3000000 * conversionRate, currency, locale, 0),
       features: ["Quick Processing", "Flexible Repayment", "Overdraft Facility", "Minimal Documentation"],
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
       bank: "ABFL & Others",
     },
   ].map(loan => ({
@@ -183,7 +183,7 @@ export default function Loans() {
 
       <FeatureGrid features={whyChooseUs} columns={4} />
 
-      <section className="py-20 bg-secondary/50">
+      <section className="band py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
@@ -223,11 +223,11 @@ export default function Loans() {
         useGradient={useGradient}
       />
 
-      <section className="py-20 bg-gradient-to-b from-primary/5 to-transparent relative overflow-hidden">
+      <section className="py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300 text-sm font-medium mb-6">
               <CheckCircle2 className="w-4 h-4" />
               <span>Quick & Hassle-Free Process</span>
             </div>

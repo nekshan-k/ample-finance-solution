@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, BarChart3, Shield, Wallet } from 'lucide-react';
+import { Reveal } from '@/app/components/motion/Reveal';
 import { useTheme } from '@/app/context/ThemeContext';
 
 type CalculatorGroup = {
@@ -44,11 +45,7 @@ export function CalculatorsSection() {
   const { useGradient } = useTheme();
 
   return (
-    <section className="relative py-16 sm:py-20 bg-gradient-to-b from-secondary/10 via-background to-secondary/10 overflow-hidden">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute -top-16 right-0 w-72 h-72 bg-primary/10 blur-3xl rounded-full" />
-        <div className="absolute -bottom-20 left-0 w-72 h-72 bg-secondary/70 blur-3xl rounded-full" />
-      </div>
+    <section className="relative py-16 sm:py-20 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-4 border border-primary/20">
@@ -63,13 +60,13 @@ export function CalculatorsSection() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-5 sm:gap-6">
+        <Reveal stagger={0.12} className="grid lg:grid-cols-3 gap-5 sm:gap-6">
           {calculatorGroups.map((group) => (
+            <div key={group.title} className="group h-full">
             <div
-              key={group.title}
-              className="group rounded-2xl bg-card/95 border border-border/60 p-5 sm:p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300"
+              className="gold-rule relative flex h-full flex-col overflow-hidden rounded-2xl bg-card/95 border border-border/60 p-5 sm:p-6 shadow-soft hover:shadow-card transition-[transform,box-shadow,border-color] duration-base hover:border-gold-400/60 hover:-translate-y-1.5"
             >
-              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 border border-primary/20">
+              <div className="w-11 h-11 rounded-xl bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300 flex items-center justify-center mb-4 border border-gold-400/40">
                 <group.icon className="w-5 h-5" />
               </div>
 
@@ -86,13 +83,14 @@ export function CalculatorsSection() {
 
               <Link
                 href={group.href}
-                className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all"
+                className="mt-auto inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-[gap] duration-base"
               >
                 {group.cta} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

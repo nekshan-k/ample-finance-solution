@@ -1,7 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { Apple, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
+import { Button } from '@/app/components/ui/button';
+
 function AppStoreLogo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 384 512" aria-hidden="true" className={className} fill="currentColor">
@@ -14,9 +16,9 @@ export function AppDownloadSection() {
   const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}`;
 
   return (
-    <section id="app-download" className="py-10 sm:py-14 lg:py-16 bg-background overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="relative overflow-visible rounded-[1.15rem] bg-[linear-gradient(90deg,#0a7879_0%,#0f8f8f_48%,#13a7a1_100%)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.35)] p-6 sm:p-8 lg:p-10">
+    <section id="app-download" className="py-10 sm:py-14 lg:py-16 overflow-hidden">
+      <div className="container mx-auto px-4">
+        <div className="relative overflow-visible rounded-[1.15rem] bg-brand-700 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.35)] p-6 sm:p-8 lg:p-10">
           <div className="grid lg:grid-cols-[0.84fr_1.16fr] gap-3 lg:gap-1 items-center">
             <div className="relative w-full aspect-[5/4] sm:aspect-[11/9] lg:aspect-[6/5] -mt-2 lg:-mt-[96px] lg:-mb-[66px] lg:-ml-[-96px]">
               <div className="absolute  -bottom-8 h-6 bg-black/20 blur-xl rounded-full hidden lg:block" />
@@ -38,15 +40,15 @@ export function AppDownloadSection() {
 
               <div className="flex flex-wrap items-start gap-3 sm:gap-5">
                 <div className="flex flex-wrap gap-3">
-                  <button className="group flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-md hover:opacity-95 transition-all duration-300">
+                  <Button className="bg-gold-400 text-ink-950 hover:bg-gold-300">
                     <AppStoreLogo className="w-4 h-4 flex-shrink-0" />
                     <span className="text-sm font-medium">App Store</span>
-                  </button>
+                  </Button>
 
-                  <button className="group flex items-center gap-2 px-4 py-2.5 bg-black text-white rounded-md hover:opacity-95 transition-all duration-300">
+                  <Button className="bg-gold-400 text-ink-950 hover:bg-gold-300">
                     <Play className="w-4 h-4 fill-current flex-shrink-0" />
                     <span className="text-sm font-medium">Google Play</span>
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="flex flex-col items-center justify-start gap-1 shrink-0 min-w-[88px]">

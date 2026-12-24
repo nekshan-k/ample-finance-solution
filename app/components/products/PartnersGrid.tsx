@@ -9,7 +9,7 @@ interface PartnersGridProps {
 
 export function PartnersGrid({ title, subtitle, partners, useGradient }: PartnersGridProps) {
   return (
-    <section className="py-20 bg-secondary/30">
+    <section className="band py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">

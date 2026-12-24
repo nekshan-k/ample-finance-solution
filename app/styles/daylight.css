@@ -1,0 +1,474 @@
+/* ==========================================================================
+   DAYLIGHT SECTION — the home long-scroll world.
+   A cross-section of the financial "house"; one shaft of gold daylight travels
+   down it as you scroll, lighting one room (chapter) at a time.
+   Palette is the logo's only: teal (#006969) · gold (#D4B367) · ink (#021313)
+   on warm limewash paper. CSS-first motion, ease-in-out, reduced-motion aware.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --------------------------------------------------------------------------
+   Tokens (RGB channels so Tailwind-style alpha works: rgb(var(--dl-gold)/.4))
+   -------------------------------------------------------------------------- */
+.dl {
+  --dl-paper: 244 241 232;      /* limewash ground                     */
+  --dl-paper-2: 236 231 219;    /* deeper panel / room floor           */
+  --dl-poche: 8 25 24;          /* ink cut-structure                   */
+  --dl-ink: 16 31 30;           /* body text on paper                  */
+  --dl-teal: 0 105 105;         /* logo teal — primary                 */
+  --dl-teal-deep: 0 63 63;      /* cool shadow / hours not yet reached */
+  --dl-teal-bright: 29 160 150; /* lit teal                            */
+  --dl-gold: 206 160 72;        /* daylight beam core (richer)         */
+  --dl-gold-soft: 220 189 122;  /* beam wash                           */
+  --dl-stone: 97 112 108;       /* secondary text on paper (AA)        */
+  --dl-line: 24 46 44;          /* hairlines on paper                  */
+  --dl-room: 250 248 242;       /* a lit room                          */
+
+  --dl-on-poche: 237 241 238;   /* bone text on the always-dark poché (both themes) */
+
+  --dl-bg: var(--dl-paper);
+  --dl-fg: var(--dl-ink);
+
+  --dl-display: 'Archivo', var(--font-display-stack);
+  --dl-sans: 'Archivo', var(--font-sans-stack);
+
+  /* step-settle: eased start, a whisper of overshoot at the landing */
+  --dl-ease-settle: cubic-bezier(0.22, 1, 0.28, 1);
+  --dl-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --sun is written by Scene.tsx, 0 (top of page) → 1 (bottom) */
+  --sun: 0;
+
+  background-color: rgb(var(--dl-bg));
+  color: rgb(var(--dl-fg));
+  font-family: var(--dl-sans);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.dark .dl {
+  --dl-paper: 6 23 22;          /* deep ink ground, night section      */
+  --dl-paper-2: 9 30 29;
+  --dl-poche: 2 13 12;          /* deepest cut                         */
+  --dl-ink: 229 238 235;        /* bone text                           */
+  --dl-teal: 29 160 150;
+  --dl-teal-deep: 10 60 58;
+  --dl-teal-bright: 72 196 184;
+  --dl-gold: 224 187 110;
+  --dl-gold-soft: 232 205 150;
+  --dl-stone: 150 170 165;
+  --dl-line: 150 190 185;
+  --dl-room: 12 36 34;
+}
+
+/* --------------------------------------------------------------------------
+   The fixed backdrop: a drafting wall (hairline section grid + etched rising
+   bars = finance) with one gold shaft of daylight that tracks the scroll.
+   Replaces the WebGL journey. Pure CSS, GPU-cheap (one translate + opacities).
+   -------------------------------------------------------------------------- */
+.dl-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(var(--dl-paper));
+  overflow: hidden;
+  contain: strict;
+}
+/* the financial story — brand-graded finance photos that cross-fade scene to
+   scene while the whole backdrop zooms IN with the scroll. The zoom is scrubbed
+   1:1 to --sun (written by Scene on scroll), so it reacts immediately and never
+   stops. cover + scale-up guarantees no empty edges. */
+.dl-scenes {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(1 + var(--sun) * 0.5)) translate3d(0, calc(var(--sun) * -4%), 0);
+  transform-origin: 58% 44%;
+  transition: transform 0.25s linear;
+  will-change: transform;
+}
+.dl-scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0;
+  transition: opacity 1.4s var(--dl-ease);
+  will-change: opacity;
+}
+/* the active scene (set by Scene.tsx as you scroll into its chapter) fades in. */
+.dl-scene.is-active { opacity: 1; }
+/* grade every scene to the brand: a teal-to-ink wash so colour, not clutter, carries it */
+.dl-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(172deg, rgb(var(--dl-teal-deep) / 0.34) 0%, rgb(var(--dl-poche) / 0.40) 50%, rgb(var(--dl-poche) / 0.66) 100%);
+}
+/* paper veil: keeps text crisp while the scene tints and shifts through it.
+   Lighter on the right/top (where the hero image and open space sit) so the
+   story reads; denser on the left where the running text lives.
+   --dl-paper flips with the theme, so the veil is limewash in light, ink in dark. */
+.dl-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgb(var(--dl-paper) / 0.86) 0%, rgb(var(--dl-paper) / 0.66) 34%, rgb(var(--dl-paper) / 0.40) 68%, rgb(var(--dl-paper) / 0.30) 100%);
+}
+.dark .dl-veil {
+  background:
+    linear-gradient(95deg, rgb(var(--dl-paper) / 0.90) 0%, rgb(var(--dl-paper) / 0.74) 34%, rgb(var(--dl-paper) / 0.52) 68%, rgb(var(--dl-paper) / 0.42) 100%);
+}
+/* --------------------------------------------------------------------------
+   Type
+   -------------------------------------------------------------------------- */
+.dl-display {
+  font-family: var(--dl-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.dl-display--loose { letter-spacing: 0.01em; }
+.dl-serifless { font-family: var(--dl-display); }
+
+.dl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--dl-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--dl-teal));
+}
+.dl-kicker::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.8;
+}
+.dark .dl-kicker { color: rgb(var(--dl-teal-bright)); }
+
+.dl-tab {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum', 'lnum';
+  font-family: var(--dl-display);
+}
+.dl-muted { color: rgb(var(--dl-stone)); }
+.dl-lead { color: rgb(var(--dl-stone)); font-size: var(--text-lead); line-height: 1.55; }
+
+/* a ruled label with a leading time/altitude tick */
+.dl-meta-label {
+  font-family: var(--dl-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(var(--dl-stone));
+}
+
+/* --------------------------------------------------------------------------
+   Hairlines & rules
+   -------------------------------------------------------------------------- */
+.dl-rule { border: 0; border-top: 1px solid rgb(var(--dl-line) / 0.16); }
+.dl-rule-v { width: 1px; align-self: stretch; background: rgb(var(--dl-line) / 0.16); }
+.dark .dl-rule { border-top-color: rgb(var(--dl-line) / 0.14); }
+.dark .dl-rule-v { background: rgb(var(--dl-line) / 0.14); }
+
+/* --------------------------------------------------------------------------
+   Buttons — one cut corner (the poché notch), ink-on-gold primary.
+   -------------------------------------------------------------------------- */
+.dl-btn {
+  --notch: 11px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--dl-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%);
+  transition: background-color var(--dur-base) var(--dl-ease),
+              color var(--dur-base) var(--dl-ease),
+              transform var(--dur-fast) var(--dl-ease),
+              box-shadow var(--dur-base) var(--dl-ease);
+}
+.dl-btn svg { width: 1.05em; height: 1.05em; transition: transform var(--dur-base) var(--dl-ease); }
+.dl-btn:hover svg { transform: translateX(0.28rem); }
+.dl-btn:active { transform: translateY(1px); }
+.dl-btn:focus-visible { outline: 2px solid rgb(var(--dl-teal)); outline-offset: 3px; }
+
+.dl-btn--primary {
+  background: rgb(var(--dl-gold));
+  color: rgb(var(--dl-poche));
+  box-shadow: 0 10px 30px -14px rgb(var(--dl-gold) / 0.9);
+}
+.dl-btn--primary:hover { background: rgb(var(--dl-gold-soft)); }
+
+.dl-btn--ghost {
+  background: transparent;
+  color: rgb(var(--dl-fg));
+  box-shadow: inset 0 0 0 1px rgb(var(--dl-line) / 0.4);
+}
+.dl-btn--ghost:hover { box-shadow: inset 0 0 0 1px rgb(var(--dl-teal)); color: rgb(var(--dl-teal)); }
+.dark .dl-btn--ghost:hover { color: rgb(var(--dl-teal-bright)); box-shadow: inset 0 0 0 1px rgb(var(--dl-teal-bright)); }
+
+.dl-btn--onpoche {
+  background: transparent;
+  color: rgb(var(--dl-room));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.dl-btn--onpoche:hover { background: rgb(255 255 255 / 0.08); }
+
+/* a plain text link with a leader underline that draws on hover */
+.dl-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--dl-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--dl-teal));
+}
+.dark .dl-link { color: rgb(var(--dl-teal-bright)); }
+.dl-link svg { width: 1em; height: 1em; transition: transform var(--dur-base) var(--dl-ease); }
+.dl-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  height: 1px; width: 100%;
+  background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-slow) var(--dl-ease);
+}
+.dl-link:hover::after { transform: scaleX(1); }
+.dl-link:hover svg { transform: translateX(0.3rem); }
+
+/* --------------------------------------------------------------------------
+   Reveal (step-settle): content is VISIBLE by default; on first entry Scene adds
+   .is-in which plays a one-shot keyframe (rise + settle). Progressive-enhancement:
+   un-scrolled, no-JS and SEO all see real content — nothing is left hidden.
+   Stagger with inline --i (child index).
+   -------------------------------------------------------------------------- */
+.dl-reveal.is-in {
+  animation: dl-rise 0.85s var(--dl-ease-settle) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.dl-reveal--left.is-in { animation-name: dl-rise-left; }
+.dl-reveal--right.is-in { animation-name: dl-rise-right; }
+.dl-reveal--clip.is-in { animation: dl-clip 1s var(--dl-ease-settle) backwards; animation-delay: calc(var(--i, 0) * 80ms); }
+
+@keyframes dl-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes dl-rise-left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes dl-rise-right { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes dl-clip { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+.dl-float { animation: dl-float 7s var(--dl-ease) infinite; }
+@keyframes dl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-reveal.is-in, .dl-reveal--clip.is-in { animation: dl-fade 0.4s ease backwards; }
+  @keyframes dl-fade { from { opacity: 0; } to { opacity: 1; } }
+  .dl-scene { transition: opacity 0.4s ease; }
+  .dl-scenes { transform: scale(1.05); transition: none; }
+  .dl-float { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Leader-line annotation (dashed, with a node and an altitude tick)
+   -------------------------------------------------------------------------- */
+.dl-leader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--dl-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--dl-stone));
+}
+.dl-leader::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background-image: linear-gradient(90deg, rgb(var(--dl-gold)) 55%, transparent 0);
+  background-size: 6px 1px;
+}
+.dl-leader--node::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--dl-gold));
+}
+
+/* --------------------------------------------------------------------------
+   Figure flip (odometer settle) — the page's one signature number motion.
+   Animation is triggered by adding .is-in (Scene) so it fires in view.
+   -------------------------------------------------------------------------- */
+.dl-flip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+.dl-flip > span { display: inline-block; } /* visible by default */
+.is-in .dl-flip > span {
+  animation: dl-flip-in 0.7s var(--dl-ease-settle) backwards;
+  animation-delay: calc(var(--d, 0) * 55ms);
+}
+@keyframes dl-flip-in {
+  0% { transform: translateY(0.65em); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-in .dl-flip > span { animation: none; opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces
+   -------------------------------------------------------------------------- */
+.dl-room-card {
+  position: relative;
+  background: rgb(var(--dl-room));
+  box-shadow: inset 0 0 0 1px rgb(var(--dl-line) / 0.14), 0 24px 60px -36px rgb(var(--dl-poche) / 0.5);
+  overflow: hidden;
+}
+.dark .dl-room-card { box-shadow: inset 0 0 0 1px rgb(var(--dl-line) / 0.12); }
+
+/* the poché slab — a dark cut-structure panel (rooms carved into it) */
+.dl-poche {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 78% 0%, rgb(var(--dl-teal-deep) / 0.55), transparent 60%),
+    rgb(var(--dl-poche));
+  color: rgb(var(--dl-on-poche));
+  overflow: hidden;
+}
+.dl-poche::before { /* concrete tooth */
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.6; pointer-events: none;
+}
+
+/* a lit-room shaft overlay inside the poché (the gold enters the window) */
+.dl-shaft {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 30%, rgb(var(--dl-gold) / 0.22) 48%, rgb(var(--dl-gold-soft) / 0.10) 56%, transparent 70%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* chapter index roman numeral, big and ghosted into the margin */
+.dl-numeral {
+  font-family: var(--dl-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--dl-line) / 0.35);
+  text-stroke: 1px rgb(var(--dl-line) / 0.35);
+}
+.dark .dl-numeral { -webkit-text-stroke-color: rgb(var(--dl-line) / 0.28); text-stroke: 1px rgb(var(--dl-line) / 0.28); }
+
+/* --------------------------------------------------------------------------
+   The sun / chapter rail — fixed progress spine (right edge on desktop)
+   -------------------------------------------------------------------------- */
+.dl-rail {
+  position: fixed;
+  right: max(1.1rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+  pointer-events: none;
+}
+@media (min-width: 1100px) { .dl-rail { display: flex; } }
+.dl-rail a { pointer-events: auto; display: flex; align-items: center; gap: 0.6rem; }
+.dl-rail-label {
+  font-family: var(--dl-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--dl-stone));
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity var(--dur-base) var(--dl-ease), transform var(--dur-base) var(--dl-ease);
+}
+.dl-rail-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(var(--dl-stone) / 0.7);
+  transition: background-color var(--dur-base) var(--dl-ease), box-shadow var(--dur-base) var(--dl-ease), transform var(--dur-base) var(--dl-ease);
+}
+.dl-rail a:hover .dl-rail-label,
+.dl-rail a[data-active='true'] .dl-rail-label { opacity: 1; transform: none; }
+.dl-rail a[data-active='true'] .dl-rail-dot {
+  background: rgb(var(--dl-gold));
+  box-shadow: inset 0 0 0 1px rgb(var(--dl-gold)), 0 0 0 4px rgb(var(--dl-gold) / 0.18);
+  transform: scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   Section scaffolding
+   -------------------------------------------------------------------------- */
+.dl-section { position: relative; padding-block: clamp(4.5rem, 3rem + 7vw, 9rem); }
+.dl-wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+/* a small sun-altitude stat (tabular, hairline divider row) */
+.dl-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+.dl-stat-num { font-family: var(--dl-display); font-weight: 800; font-variant-numeric: tabular-nums lining-nums; font-feature-settings:'tnum','lnum'; line-height: 1; }
+.dl-stat-label { font-family: var(--dl-display); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(var(--dl-stone)); }
+
+/* accordion (FAQ) */
+.dl-acc summary { list-style: none; cursor: pointer; }
+.dl-acc summary::-webkit-details-marker { display: none; }
+.dl-acc .dl-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--dl-ease);
+}
+.dl-acc[open] .dl-acc-body { grid-template-rows: 1fr; }
+.dl-acc .dl-acc-inner { min-height: 0; overflow: hidden; }
+.dl-acc .dl-acc-sign { transition: transform var(--dur-base) var(--dl-ease); }
+.dl-acc[open] .dl-acc-sign { transform: rotate(45deg); }
+
+/* selection in-world */
+.dl ::selection { background: rgb(var(--dl-gold) / 0.35); color: rgb(var(--dl-poche)); }
+.dark .dl ::selection { color: rgb(var(--dl-room)); }

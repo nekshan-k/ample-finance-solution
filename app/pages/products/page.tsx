@@ -41,7 +41,7 @@ export default function Products() {
       description: t('healthInsurance.desc'),
       coverage: t('healthInsurance.coverage'),
       icon: Heart,
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
     },
     {
       name: t('termInsurance.name'),
@@ -55,14 +55,14 @@ export default function Products() {
       description: t('motorInsurance.desc'),
       coverage: t('motorInsurance.coverage'),
       icon: Car,
-      color: "from-primary to-success",
+      color: "from-primary to-gold-400",
     },
     {
       name: t('travelInsurance.name'),
       description: t('travelInsurance.desc'),
       coverage: t('travelInsurance.coverage'),
       icon: Plane,
-      color: "from-success to-primary/70",
+      color: "from-gold-400 to-primary/70",
     },
   ];
 
@@ -79,27 +79,27 @@ export default function Products() {
       description: t('personalLoans.desc'),
       coverage: t('personalLoans.coverage'),
       icon: DollarSign,
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
     },
     {
       name: t('businessLoans.name'),
       description: t('businessLoans.desc'),
       coverage: t('businessLoans.coverage'),
       icon: Briefcase,
-      color: "from-primary to-success",
+      color: "from-primary to-gold-400",
     },
     {
       name: t('educationLoans.name'),
       description: t('educationLoans.desc'),
       coverage: t('educationLoans.coverage'),
       icon: TrendingUp,
-      color: "from-success to-primary/70",
+      color: "from-gold-400 to-primary/70",
     },
   ];
   
   return (
     <Layout>
-      <section className="pt-32 pb-20 bg-gradient-to-b from-primary/5 to-transparent">
+      <section className="hero-bg pt-32 pb-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-6">
             {t('title')} <span className={useGradient ? "gradient-text" : "solid-text"}>{t('titleHighlight')}</span>
@@ -156,11 +156,11 @@ export default function Products() {
         </div>
       </section>
 
-      <section className="py-20 bg-secondary/50">
+      <section className="band py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div>
-              <span className="inline-block px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-2 rounded-full bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300 text-sm font-medium mb-4">
                 {t('protection')}
               </span>
               <h2 className="text-3xl font-bold">{t('insuranceProducts')}</h2>
@@ -193,7 +193,7 @@ export default function Products() {
         </div>
       </section>
 
-      <section className="py-20 bg-secondary/50">
+      <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12 gap-4">
             <div>

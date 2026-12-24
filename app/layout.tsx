@@ -8,8 +8,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#006969' },
-    { media: '(prefers-color-scheme: dark)', color: '#005454' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FBFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#021313' },
   ],
 };
 
@@ -56,6 +56,11 @@ export default function RootLayout({
   const themeBootstrapScript = `
     (() => {
       try {
+        const params = new URLSearchParams(window.location.search);
+        const override = params.get('theme');
+        if (override === 'light' || override === 'dark') {
+          try { localStorage.setItem('themePreference', override); } catch (e) {}
+        }
         const storedPreference = localStorage.getItem('themePreference');
         const legacyDarkMode = localStorage.getItem('isDarkMode');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -76,9 +81,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
       <body>

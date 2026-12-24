@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Tabs, TabsList, TabsTrigger } from '@/app/components/ui/tabs';
+import { ArrowRight } from 'lucide-react';
 import { BondsIcon, BusinessLoansIcon, CarLoansIcon, CommercialLoansIcon, DirectEquityIcon, FixedDepositIcon, HealthInsuranceIcon, HomeInsuranceIcon, HomeLoansIcon, InsuranceIcon, InvestmentsIcon, LifeInsuranceIcon, LoansIcon, MotorInsuranceIcon, MutualFundsIcon, PersonalLoanIcon, RetirementPlanningIcon, ULIPIcon } from '@/app/components/icons';
 
 type TabKey = 'loans' | 'investments' | 'insurance';
@@ -25,266 +24,119 @@ const loans = [
 ];
 
 const investments = [
-  { title: 'Mutual Funds', href: '#', icon: MutualFundsIcon },
-  { title: 'Direct Equity', href: '#', icon: DirectEquityIcon },
-  { title: 'Fixed Deposit', href: '#', icon: FixedDepositIcon },
-  { title: 'Retirement Planning (NPS)', href: '#', icon: RetirementPlanningIcon },
-  { title: 'Bonds & ETF', href: '#', icon: BondsIcon },
+  { title: 'Mutual Funds', href: '/pages/products/mutual-funds', icon: MutualFundsIcon },
+  { title: 'Direct Equity', href: '/pages/products', icon: DirectEquityIcon },
+  { title: 'Fixed Deposit', href: '/pages/products', icon: FixedDepositIcon },
+  { title: 'Retirement Planning (NPS)', href: '/pages/products', icon: RetirementPlanningIcon },
+  { title: 'Bonds & ETF', href: '/pages/products', icon: BondsIcon },
 ];
 
 const insurance = [
-  { title: 'Life Insurance', href: '#', icon: LifeInsuranceIcon },
-  { title: 'Health Insurance', href: '#', icon: HealthInsuranceIcon },
-  { title: 'ULIP', href: '#', icon: ULIPIcon },
-  { title: 'Motor Insurance', href: '#', icon: MotorInsuranceIcon },
-  { title: 'Home Insurance', href: '#', icon: HomeInsuranceIcon },
+  { title: 'Life Insurance', href: '/pages/products/insurance', icon: LifeInsuranceIcon },
+  { title: 'Health Insurance', href: '/pages/products/insurance', icon: HealthInsuranceIcon },
+  { title: 'ULIP', href: '/pages/products/insurance', icon: ULIPIcon },
+  { title: 'Motor Insurance', href: '/pages/products/insurance', icon: MotorInsuranceIcon },
+  { title: 'Home Insurance', href: '/pages/products/insurance', icon: HomeInsuranceIcon },
 ];
 
+const panels = {
+  loans: {
+    heading: 'Discover loans that work for you',
+    text: 'Select from a range of loan options, each structured to support different financial requirements and goals.',
+    items: loans,
+    image: '/HomePage/home_loan.png',
+    alt: 'A house, a credit card and cash, linked together',
+    width: 566,
+    height: 365,
+  },
+  investments: {
+    heading: 'Grow your wealth with smart investments',
+    text: 'Explore investment options designed for long-term growth.',
+    items: investments,
+    image: '/HomePage/Investment.png',
+    alt: 'A golden rupee sign beside stacks of coins',
+    width: 462,
+    height: 327,
+  },
+  insurance: {
+    heading: 'Protect what matters most',
+    text: 'Secure your future with the right insurance plans.',
+    items: insurance,
+    image: '/HomePage/Insurrance.png',
+    alt: 'An umbrella over a shield and a family',
+    width: 346,
+    height: 340,
+  },
+};
+
+/** Three panels side by side, one open at a time; the closed ones stay as coloured spines. Styles: .sol in globals.css. */
 export function UnifiedSolutionsTabsSection() {
-  const [activeTab, setActiveTab] = useState<TabKey>('loans');
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const lastSwitchAtRef = useRef(0);
-
-  const cardClassName =
-    'flex min-h-[118px] w-full flex-col items-center justify-center rounded-md border border-border bg-card px-2 py-4 text-center shadow-[0_2px_8px_rgba(15,23,42,0.12)] transition hover:border-primary/25 hover:shadow-[0_4px_12px_rgba(15,23,42,0.16)] dark:shadow-[0_2px_10px_rgba(2,6,23,0.35)] dark:hover:shadow-[0_6px_16px_rgba(2,6,23,0.42)] sm:w-[136px] sm:px-3';
-
-  useEffect(() => {
-    const handleWheel = (event: WheelEvent) => {
-      const section = sectionRef.current;
-      if (!section || Math.abs(event.deltaY) < 8) {
-        return;
-      }
-
-      const rect = section.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const isSectionFocused = rect.top <= viewportHeight * 0.35 && rect.bottom >= viewportHeight * 0.65;
-
-      if (!isSectionFocused) {
-        return;
-      }
-
-      const currentIndex = tabOrder.indexOf(activeTab);
-      const isScrollingDown = event.deltaY > 0;
-      const nextIndex = isScrollingDown ? currentIndex + 1 : currentIndex - 1;
-
-      if (nextIndex < 0 || nextIndex >= tabOrder.length) {
-        return;
-      }
-
-      const now = Date.now();
-      if (now - lastSwitchAtRef.current < 450) {
-        event.preventDefault();
-        return;
-      }
-
-      event.preventDefault();
-      lastSwitchAtRef.current = now;
-      setActiveTab(tabOrder[nextIndex]);
-    };
-
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    return () => {
-      window.removeEventListener('wheel', handleWheel);
-    };
-  }, [activeTab]);
+  const [open, setOpen] = useState<TabKey>('loans');
 
   return (
-    <section ref={sectionRef} className="bg-[#eef2f5] py-10 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] sm:py-12">
+    <section className="band py-14 sm:py-20">
       <div className="container mx-auto px-4">
-
-        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-          <h2 className="mb-3 text-2xl font-semibold text-foreground sm:text-3xl">
-            Financial solutions for <span className="text-[#0fa06f]">every need</span>
+        <div className="mb-8 grid items-end gap-4 sm:mb-12 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+          <h2 className="heading-h2 text-foreground">
+            Financial solutions for <span className="text-highlight">every need</span>
           </h2>
-          <p className="text-sm text-muted-foreground sm:text-base">
+          <p className="text-lead max-w-md lg:justify-self-end">
             Select from a range of financial solutions tailored to your needs.
           </p>
         </div>
 
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TabKey)}>
+        <div className="sol">
+          <div className="sol-row" data-open={open}>
+            {tabOrder.map((key) => {
+              const { label, icon: Icon } = tabMeta[key];
+              const panel = panels[key];
+              const isOpen = open === key;
+              return (
+                <div key={key} className="sol-panel" data-kind={key} data-state={isOpen ? 'open' : 'closed'}>
+                  <h3 className="contents">
+                    <button
+                      type="button"
+                      className="sol-spine"
+                      id={`solutions-${key}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`solutions-${key}-panel`}
+                      onClick={() => setOpen(key)}
+                    >
+                      <Icon className="sol-spine-icon" aria-hidden="true" />
+                      <span className="sol-spine-label">{label}</span>
+                    </button>
+                  </h3>
 
-          <div className="mb-8 border-b border-border/80 sm:mb-10">
-            <TabsList className="flex h-auto w-full flex-nowrap justify-center gap-6 overflow-x-auto rounded-none bg-transparent p-0 sm:gap-10 md:gap-14">
-              {Object.entries(tabMeta).map(([key, item]) => {
-                const Icon = item.icon;
-                return (
-                  <TabsTrigger
-                    key={key}
-                    value={key}
-                    className="inline-flex items-center gap-1.5 rounded-none border-b-2 border-transparent px-0 pb-3 pt-0 text-xs font-semibold text-primary/75 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none sm:text-sm"
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                    {item.label}
-                  </TabsTrigger>
-                );
-              })}
-            </TabsList>
+                  <div className="sol-clip" id={`solutions-${key}-panel`} role="region" aria-labelledby={`solutions-${key}`}>
+                    <div className="sol-body">
+                      <div className="sol-copy">
+                        <p className="sol-title">{panel.heading}</p>
+                        <p className="sol-text">{panel.text}</p>
+                        <ul className="sol-list">
+                          {panel.items.map((item, i) => {
+                            const ItemIcon = item.icon;
+                            return (
+                              <li key={item.title} style={{ '--i': i } as CSSProperties}>
+                                <Link href={item.href} className="sol-link">
+                                  <span className="sol-chip" aria-hidden="true"><ItemIcon /></span>
+                                  <span className="flex-1">{item.title}</span>
+                                  <ArrowRight className="sol-arrow" aria-hidden="true" />
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                      <div className="sol-stage">
+                        <Image src={panel.image} alt={panel.alt} width={panel.width} height={panel.height} className="sol-image" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-
-          <AnimatePresence mode="wait">
-
-            {activeTab === 'loans' && (
-              <motion.div
-                key="loans"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
-              >
-                <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
-                    Discover loans that work for you
-                  </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
-                    Select from a range of loan options, each structured to support
-                    different financial requirements and goals.
-                  </p>
-
-                  <div className="grid max-w-[452px] grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
-                    {loans.map((item, i) => {
-                      const ItemIcon = item.icon;
-                      return (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.05 }}
-                        >
-                          <Link
-                            href={item.href}
-                            className={cardClassName}
-                          >
-                            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
-                              <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
-                            </div>
-                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="hidden md:flex justify-center lg:justify-end">
-                  <Image
-                    src="/HomePage/home_loan.png"
-                    alt="loan"
-                    width={460}
-                    height={360}
-                    className="w-[320px] object-contain lg:w-[460px]"
-                  />
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === 'investments' && (
-              <motion.div
-                key="investments"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
-              >
-                <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
-                    Grow your wealth with smart investments
-                  </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
-                    Explore investment options designed for long-term growth.
-                  </p>
-
-                  <div className="grid max-w-[452px] grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
-                    {investments.map((item, i) => {
-                      const ItemIcon = item.icon;
-                      return (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.05 }}
-                        >
-                          <Link
-                            href={item.href}
-                            className={cardClassName}
-                          >
-                            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
-                              <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
-                            </div>
-                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="hidden md:flex justify-center lg:justify-end">
-                  <Image
-                    src="/HomePage/Investment.png"
-                    alt="investment"
-                    width={460}
-                    height={360}
-                    className="w-[320px] object-contain lg:w-[460px]"
-                  />
-                </div>
-              </motion.div>
-            )}
-
-            {activeTab === 'insurance' && (
-              <motion.div
-                key="insurance"
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10"
-              >
-                <div>
-                  <h3 className="mb-3 text-3xl font-semibold leading-[1.15] text-foreground sm:text-4xl lg:text-[42px]">
-                    Protect what matters most
-                  </h3>
-                  <p className="mb-6 max-w-xl text-sm leading-7 text-muted-foreground sm:mb-8 sm:text-base sm:leading-8">
-                    Secure your future with the right insurance plans.
-                  </p>
-
-                  <div className="grid max-w-[452px] grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
-                    {insurance.map((item, i) => {
-                      const ItemIcon = item.icon;
-                      return (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: i * 0.05 }}
-                        >
-                          <Link
-                            href={item.href}
-                            className={cardClassName}
-                          >
-                            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#16a34a] text-[#16a34a] sm:h-14 sm:w-14">
-                              <ItemIcon className="h-6 w-6 sm:h-7 sm:w-7" />
-                            </div>
-                            <p className="text-[13px] font-semibold leading-tight text-foreground sm:text-[14px]">{item.title}</p>
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="hidden md:flex justify-center lg:justify-end">
-                  <Image
-                    src="/HomePage/Insurrance.png"
-                    alt="insurance"
-                    width={460}
-                    height={360}
-                    className="w-[320px] object-contain lg:w-[460px]"
-                  />
-                </div>
-              </motion.div>
-            )}
-
-          </AnimatePresence>
-        </Tabs>
+        </div>
       </div>
     </section>
   );

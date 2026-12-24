@@ -9,6 +9,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import Link from "next/link";
+import { Reveal } from '@/app/components/motion/Reveal';
 import { useTheme } from '@/app/context/ThemeContext';
 
 export function FeaturesSection() {
@@ -25,7 +26,7 @@ export function FeaturesSection() {
       icon: Shield,
       title: "Risk & Protection Balance",
       desc: "Protect your wealth with the right coverage in place",
-      color: "bg-success/10 text-success",
+      color: "bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300",
     },
     {
       icon: PieChart,
@@ -37,7 +38,7 @@ export function FeaturesSection() {
       icon: CreditCard,
       title: "Goal-Based Investing",
       desc: "Investment strategies built around defined financial objectives",
-      color: "bg-success/10 text-success",
+      color: "bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300",
     },
     {
       icon: Clock,
@@ -49,16 +50,12 @@ export function FeaturesSection() {
       icon: ArrowRight,
       title: "Aligned Credit Decisions",
       desc: "Borrow in line with your overall financial strategy",
-      color: "bg-success/10 text-success",
+      color: "bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300",
     },
   ];
 
   return (
-    <section className="relative py-12 sm:py-16 bg-gradient-to-b from-secondary/60 via-background to-secondary/30 overflow-hidden">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-8 left-0 w-64 h-64 bg-primary/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-success/8 rounded-full blur-3xl" />
-      </div>
+    <section className="relative py-12 sm:py-16 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 overflow-hidden">
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-4 border border-primary/20">
@@ -72,15 +69,13 @@ export function FeaturesSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8 overflow-hidden">
-          {features.map((feature, index) => (
+        <Reveal stagger={0.1} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+          {features.map((feature) => (
+            <div key={feature.title} className="group h-full">
             <div
-              key={feature.title}
-              className="group relative bg-card/95 rounded-2xl p-6 sm:p-7 border border-border/60 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              className="gold-rule relative h-full bg-card/95 rounded-2xl p-6 sm:p-7 border border-border/60 shadow-soft hover:shadow-card transition-[transform,box-shadow,border-color] duration-base hover:border-gold-400/60 hover:-translate-y-1.5 overflow-hidden"
             >
-              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/60 via-success/40 to-primary/60 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform flex-shrink-0`}>
+              <div className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-base flex-shrink-0`}>
                 <feature.icon className="w-7 h-7 flex-shrink-0" />
               </div>
               <h3 className="heading-h3 font-semibold mb-3 text-foreground break-words overflow-hidden">
@@ -93,8 +88,9 @@ export function FeaturesSection() {
                 Learn More <ArrowRight className="w-4 h-4 flex-shrink-0" />
               </Link> */}
             </div>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -56,7 +56,7 @@ export default function Insurance() {
       featuresKey: ["health.feature1", "health.feature2", "health.feature3", "health.feature4", "health.feature5"],
       coverage: formatCurrencyByCode(10000000 * conversionRate, currency, locale, 2),
       startingAt: formatCurrencyByCode(500 * conversionRate, currency, locale, 0) + t('health.perMonth'),
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
     },
     {
       icon: Shield,
@@ -76,7 +76,7 @@ export default function Insurance() {
       featuresKey: ["motor.feature1", "motor.feature2", "motor.feature3", "motor.feature4", "motor.feature5"],
       coverage: t('motor.coverage'),
       startingAt: formatCurrencyByCode(2500 * conversionRate, currency, locale, 0) + t('motor.perYear'),
-      color: "from-primary to-success",
+      color: "from-primary to-gold-400",
     },
     {
       icon: Plane,
@@ -86,7 +86,7 @@ export default function Insurance() {
       featuresKey: ["travel.feature1", "travel.feature2", "travel.feature3", "travel.feature4", "travel.feature5"],
       coverage: t('travel.coverage'),
       startingAt: formatCurrencyByCode(300 * conversionRate, currency, locale, 0) + t('travel.perTrip'),
-      color: "from-success to-primary/70",
+      color: "from-gold-400 to-primary/70",
     },
   ];
 
@@ -126,13 +126,13 @@ export default function Insurance() {
 
   return (
     <Layout>
-      <section className="pt-32 pb-12 bg-gradient-to-b from-success/5 to-transparent overflow-hidden">
+      <section className="hero-bg pt-32 pb-12 overflow-hidden">
         <div className="container mx-auto px-4">
           <Breadcrumb />
           
           <div className="max-w-3xl overflow-hidden mt-8">
             <div className="flex items-center gap-2 mb-4">
-              <span className="inline-block px-4 py-2 rounded-full bg-success/10 text-success text-sm font-medium">
+              <span className="inline-block px-4 py-2 rounded-full bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300 text-sm font-medium">
                 {t('tag')}
               </span>
               <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
@@ -176,7 +176,7 @@ export default function Insurance() {
         </div>
       </section>
 
-      <section className="py-12 bg-secondary/20 overflow-hidden">
+      <section className="band py-12 overflow-hidden">
         <div className="container mx-auto px-4">
              <InsuranceCalculator />
         </div>
@@ -247,7 +247,7 @@ export default function Insurance() {
         </div>
       </section>
 
-      <section className="py-16 bg-secondary/50 overflow-hidden">
+      <section className="band py-16 overflow-hidden">
         <div className="container mx-auto px-4 text-center overflow-hidden">
           <p className="text-sm text-muted-foreground mb-8 break-words">
             {t('partners')}

@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback, memo, useMemo } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { ChevronDown, LogOut, Menu, Play, User, X } from "lucide-react"
+import { ChevronDown, LogOut, Menu, Moon, Play, Sun, User, X } from "lucide-react"
+import { useTheme } from "@/app/context/ThemeContext"
 import { Button } from "@/app/components/ui/button"
 import { cn } from "@/app/lib/utils"
 import { useAuth } from "@/app/context/AuthContext"
@@ -12,6 +13,7 @@ import { CurrencySwitcher } from "@/app/components/CurrencySwitcher"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/app/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/app/components/ui/dialog"
 import dynamic from "next/dynamic"
+import { AmplLogo } from "@/app/components/brand/AmplLogo"
 
 const LoginModal = dynamic(
   () => import("@/app/components/LoginModal").then((m) => ({ default: m.LoginModal })),
@@ -76,6 +78,7 @@ export const Navbar = memo(function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const { user, logout } = useAuth()
+  const { isDarkMode, toggleDarkMode } = useTheme()
 
   const prefetchedRoutes = useMemo(
     () => [
@@ -153,11 +156,11 @@ export const Navbar = memo(function Navbar() {
       "fixed top-0 w-full z-50 transition-all",
       isScrolled ? "bg-background/95 backdrop-blur-md shadow-sm py-3 supports-[backdrop-filter]:bg-background/85" : "bg-transparent py-4"
     )}>
-      <div className="max-w-[1380px] mx-auto px-4 flex items-center">
+      <div className="container-content flex items-center">
 
         <div className="flex-1 mr-6">
-          <Link href="/" className="flex items-center">
-            <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={150} height={50} />
+          <Link href="/" className="flex items-center text-brand-600 dark:text-gold-400" aria-label="AMPL Wealth Management — home">
+            <AmplLogo variant="lockup" title="" className="w-[132px] sm:w-[148px]" />
           </Link>
         </div>
 
@@ -220,10 +223,18 @@ export const Navbar = memo(function Navbar() {
 
         <div className="hidden lg:flex items-center justify-end gap-3 flex-1 ml-6">
           <CurrencySwitcher />
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground/70 transition-colors duration-fast hover:bg-accent hover:text-foreground"
+          >
+            {isDarkMode ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+          </button>
           <Button
             variant="outline"
             size="sm"
-            className="bg-background/40 backdrop-blur-sm supports-[backdrop-filter]:bg-background/30"
+            className="hidden bg-background/40 xl:inline-flex backdrop-blur-sm supports-[backdrop-filter]:bg-background/30"
             onClick={() => setIsAppModalOpen(true)}
           >
             Get App
@@ -234,7 +245,7 @@ export const Navbar = memo(function Navbar() {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-2 rounded-full border border-border/60 bg-background/50 px-3 py-1.5 backdrop-blur-sm">
                   <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                    <User className="w-4 h-4 text-white" />
+                    <User className="w-4 h-4 text-primary-foreground" />
                   </div>
                 </button>
               </DropdownMenuTrigger>
@@ -249,7 +260,15 @@ export const Navbar = memo(function Navbar() {
           )}
         </div>
 
-        <button onClick={() => setIsOpen(true)} className="lg:hidden ml-auto text-foreground" aria-expanded={isOpen} aria-label="Open navigation menu">
+        <button
+          type="button"
+          onClick={toggleDarkMode}
+          aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          className="lg:hidden ml-auto mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground/70"
+        >
+          {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </button>
+        <button onClick={() => setIsOpen(true)} className="lg:hidden text-foreground" aria-expanded={isOpen} aria-label="Open navigation menu">
           <Menu />
         </button>
       </div>
@@ -261,7 +280,7 @@ export const Navbar = memo(function Navbar() {
           <div className="absolute left-0 top-0 flex h-dvh w-[86%] max-w-sm flex-col bg-background shadow-2xl">
 
             <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-background px-5 py-4">
-              <Image src="/AmplLogo/AMPLLogo.png" alt="AMPL logo" width={140} height={50} />
+              <AmplLogo variant="lockup" className="w-[132px] text-brand-600 dark:text-gold-400" />
               <button onClick={() => setIsOpen(false)} className="text-foreground outline-none" aria-label="Close navigation menu">
                 <X />
               </button>
@@ -401,7 +420,7 @@ export const Navbar = memo(function Navbar() {
 
       <div className="relative hidden md:flex ml-[-182px] items-center justify-center">
 
-        <div className="absolute right-0 top-0 h-full w-[56%] bg-[linear-gradient(180deg,#119b97_0%,#0e847f_100%)] rounded-l-[26px]" />
+        <div className="absolute right-0 top-0 h-full w-[56%] bg-gradient-to-b from-brand-600 to-brand-800 rounded-l-[26px]" />
 
         <div className="relative z-10 h-[440px] w-[440px]">
           <Image

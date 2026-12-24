@@ -59,7 +59,7 @@ export function TrustSection() {
   const marqueePartners = [...partners, ...partners];
 
   return (
-    <section className="py-24 bg-secondary/50 overflow-hidden">
+    <section className="py-24 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 overflow-hidden">
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
@@ -95,8 +95,8 @@ export function TrustSection() {
           </p>
 
           <div className="partners-marquee relative overflow-hidden opacity-70">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-secondary/50 to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-secondary/50 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-background to-transparent" />
 
             <div className="partners-track flex items-center gap-4 sm:gap-6 lg:gap-8 w-max">
               {marqueePartners.map((partner, index) => (

@@ -32,8 +32,7 @@ export function NRISolutionsSection() {
   const { useGradient } = useTheme();
 
   return (
-    <section id="nri-solutions-overview" className="relative overflow-hidden py-20 sm:py-24">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_left,_rgba(13,148,136,0.08),_transparent_34%),radial-gradient(circle_at_right,_rgba(34,197,94,0.08),_transparent_28%)]" />
+    <section id="nri-solutions-overview" className="band relative overflow-hidden py-20 sm:py-24">
 
       <div className="container mx-auto px-4">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
@@ -75,7 +74,7 @@ export function NRISolutionsSection() {
                 className="group flex items-center gap-4 rounded-[1.5rem] border border-border/60 bg-card/90 px-5 py-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card sm:px-6"
                 style={{ animationDelay: `${index * 0.08}s` }}
               >
-                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${index % 2 === 0 ? 'bg-primary/10 text-primary' : 'bg-success/10 text-success'}`}>
+                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${index % 2 === 0 ? 'bg-primary/10 text-primary' : 'bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300'}`}>
                   <point.icon className="h-5 w-5" />
                 </div>
                 <div className="flex-1">

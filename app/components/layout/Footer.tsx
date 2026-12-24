@@ -6,7 +6,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-primary to-primary/90 text-white">
+    <footer className="bg-brand-700 text-white">
       <div className="container mx-auto px-4 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10 ">
           <div >
@@ -14,7 +14,7 @@ export function Footer() {
 <div>
             <h3 className="font-semibold text-lg mb-6 relative inline-block">
               Contact Us
-              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-primary"></span>
+              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-gold-400"></span>
             </h3>
 </div>
             <div className="space-y-5 text-sm">
@@ -43,46 +43,46 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-lg mb-6 relative inline-block">
               Company
-              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-primary"></span>
+              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-gold-400"></span>
             </h3>
 
             <ul className="space-y-3 text-sm">
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/pages/about">About Us</Link></li>
-              <li><Link href="/pages/contact">Contact</Link></li>
-              <li><Link href="#">Resources</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/">Home</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/about">About Us</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/contact">Contact</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="#">Resources</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold text-lg mb-6 relative inline-block">
               Products
-              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-primary"></span>
+              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-gold-400"></span>
             </h3>
 
             <ul className="space-y-3 text-sm">
-              <li><Link href="#">NRI Solutions</Link></li>
-              <li><Link href="/pages/products/insurance">Life Insurance</Link></li>
-              <li><Link href="/pages/products/insurance">Health Insurance</Link></li>
-              <li><Link href="/pages/loans">Personal Loan</Link></li>
-              <li><Link href="/pages/loans">Home Loan</Link></li>
-              <li><Link href="/pages/loans">Motor Vehicle Loan</Link></li>
-              <li><Link href="/pages/products/mutual-funds">Mutual Funds</Link></li>
-              <li><Link href="/pages/products">Investments</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="#">NRI Solutions</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/products/insurance">Life Insurance</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/products/insurance">Health Insurance</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/loans">Personal Loan</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/loans">Home Loan</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/loans">Motor Vehicle Loan</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/products/mutual-funds">Mutual Funds</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/products">Investments</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-semibold text-lg mb-6 relative inline-block">
               Legal
-              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-primary"></span>
+              <span className="absolute left-0 -bottom-2 w-10 h-[2px] bg-gold-400"></span>
             </h3>
 
             <ul className="space-y-3 text-sm">
-              <li><Link href="#">Terms of Service</Link></li>
-              <li><Link href="/pages/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="#">Disclaimer</Link></li>
-              <li><Link href="#">Regulatory</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="#">Terms of Service</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="/pages/privacy-policy">Privacy Policy</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="#">Disclaimer</Link></li>
+              <li><Link className="transition-colors duration-base hover:text-gold-300" href="#">Regulatory</Link></li>
             </ul>
           </div>
         </div>

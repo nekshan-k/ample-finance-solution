@@ -26,7 +26,7 @@ export function OfficeLocationMap() {
             href={officeMapsLink}
             target="_blank"
             rel="noreferrer"
-            className="pointer-events-auto text-xs font-medium text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+            className="pointer-events-auto text-xs font-medium text-brand-600 transition-colors hover:text-brand-800"
           >
             Directions
           </a>
@@ -42,7 +42,7 @@ export function OfficeLocationMap() {
           href={officeMapsLink}
           target="_blank"
           rel="noreferrer"
-          className="pointer-events-auto mt-3 inline-flex text-xs font-medium text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+          className="pointer-events-auto mt-3 inline-flex text-xs font-medium text-brand-600 transition-colors hover:text-brand-800"
         >
           View larger map
         </a>

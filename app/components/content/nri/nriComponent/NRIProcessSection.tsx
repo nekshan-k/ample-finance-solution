@@ -34,12 +34,7 @@ export function NRIProcessSection() {
   const { useGradient } = useTheme();
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-background via-secondary/45 to-background py-20 sm:py-24">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute left-12 top-12 h-64 w-64 rounded-full bg-primary/6 blur-3xl" />
-        <div className="absolute bottom-0 right-12 h-72 w-72 rounded-full bg-success/8 blur-3xl" />
-      </div>
-
+    <section className="relative overflow-hidden py-20 sm:py-24">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">

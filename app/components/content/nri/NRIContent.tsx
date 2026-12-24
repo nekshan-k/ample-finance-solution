@@ -27,10 +27,10 @@ export function NRIContent() {
   const solutionsRef = useRef<HTMLDivElement>(null);
   const processRef = useRef<HTMLDivElement>(null);
 
-  useScrollReveal(heroRef, { triggerOnce: false, threshold: 0.12 });
-  useScrollReveal(platformRef, { triggerOnce: false, threshold: 0.12 });
-  useScrollReveal(solutionsRef, { triggerOnce: false, threshold: 0.12 });
-  useScrollReveal(processRef, { triggerOnce: false, threshold: 0.12 });
+  useScrollReveal(heroRef, { triggerOnce: true, threshold: 0.12 });
+  useScrollReveal(platformRef, { triggerOnce: true, threshold: 0.12 });
+  useScrollReveal(solutionsRef, { triggerOnce: true, threshold: 0.12 });
+  useScrollReveal(processRef, { triggerOnce: true, threshold: 0.12 });
 
   return (
     <Layout>

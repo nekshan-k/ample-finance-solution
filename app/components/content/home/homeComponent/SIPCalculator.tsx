@@ -94,7 +94,7 @@ export const SIPCalculator = memo(function SIPCalculator() {
   }, []);
 
   return (
-    <section className={`py-20 overflow-x-hidden ${useGradient ? 'bg-gradient-to-b from-primary/5 to-transparent' : 'bg-primary/5'}`}>
+    <section className="py-20 overflow-x-hidden">
       <div className="container mx-auto px-3 sm:px-4 w-full">
           <motion.div
           className="text-center max-w-3xl mx-auto mb-16"

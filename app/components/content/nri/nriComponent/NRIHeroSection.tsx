@@ -57,7 +57,7 @@ function NRIGlobalMap({ isDarkMode }: { isDarkMode: boolean }) {
     <motion.div
       initial={{ opacity: 0, scale: 0.96, y: 24 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, ease: [0.45, 0, 0.15, 1] }}
       className="relative mx-auto w-full max-w-[760px] lg:h-full lg:min-h-[640px] lg:max-w-none"
       onWheel={handleWheelZoom}
     >
@@ -213,10 +213,7 @@ export function NRIHeroSection() {
   const { isDarkMode } = useTheme();
 
   return (
-    <section className="relative overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28 md:pb-20 md:pt-32 lg:min-h-screen lg:pt-24">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(13,148,136,0.12),_transparent_34%),radial-gradient(circle_at_top_right,_rgba(34,197,94,0.1),_transparent_32%),linear-gradient(180deg,rgba(240,253,250,0.8),rgba(248,250,252,0.92))] dark:bg-[radial-gradient(circle_at_top_left,_rgba(13,148,136,0.18),_transparent_34%),radial-gradient(circle_at_top_right,_rgba(34,197,94,0.16),_transparent_32%),linear-gradient(180deg,rgba(2,6,23,0.96),rgba(15,23,42,0.98))]" />
-      <div className="absolute -left-24 top-20 -z-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-float" />
-      <div className="absolute -right-20 bottom-10 -z-10 h-80 w-80 rounded-full bg-success/10 blur-3xl animate-float-delayed" />
+    <section className="hero-bg relative overflow-hidden pb-14 pt-24 sm:pb-16 sm:pt-28 md:pb-20 md:pt-32 lg:min-h-screen lg:pt-24">
 
       <div className="container mx-auto px-4">
         <div className="grid gap-8 md:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-10">

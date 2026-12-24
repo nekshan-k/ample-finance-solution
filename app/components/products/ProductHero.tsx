@@ -33,7 +33,7 @@ export function ProductHero({
   trustBadges = [],
 }: ProductHeroProps) {
   return (
-    <section className="pt-32 pb-12 bg-gradient-to-b from-primary/5 to-transparent">
+    <section className="hero-bg pt-32 pb-12">
       <div className="container mx-auto px-4">
         <Breadcrumb />
         
@@ -43,7 +43,7 @@ export function ProductHero({
               {badge}
             </span>
             {secondaryBadge && (
-              <span className="inline-block px-3 py-1.5 rounded-full bg-success/10 text-success text-xs font-medium">
+              <span className="inline-block px-3 py-1.5 rounded-full bg-gold-100 text-gold-700 dark:bg-gold-400/15 dark:text-gold-300 text-xs font-medium">
                 {secondaryBadge}
               </span>
             )}

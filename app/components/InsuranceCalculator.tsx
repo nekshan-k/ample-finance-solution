@@ -193,7 +193,7 @@ export function InsuranceCalculator() {
                         </CardContent>
                       </Card>
                       
-                       <Button size="lg" className="w-full text-white">
+                       <Button size="lg" className="w-full">
                         {t('getQuotes')}
                       </Button>
                     </>
@@ -207,7 +207,7 @@ export function InsuranceCalculator() {
                 {/* Inputs */}
                 <Card className="bg-muted/30">
                   <CardHeader className="pb-4">
-                    <CardTitle className="text-lg md:text-xl text-success">
+                    <CardTitle className="text-lg md:text-xl text-primary">
                       {t('familyDetails')}
                     </CardTitle>
                   </CardHeader>
@@ -254,7 +254,7 @@ export function InsuranceCalculator() {
                     <>
                       <Card className="bg-muted/30">
                         <CardHeader className="pb-4">
-                          <CardTitle className="text-lg md:text-xl text-success">
+                          <CardTitle className="text-lg md:text-xl text-primary">
                             {t('planSummary')}
                           </CardTitle>
                         </CardHeader>
@@ -270,20 +270,20 @@ export function InsuranceCalculator() {
                         </CardContent>
                       </Card>
 
-                      <Card className="bg-success/5 border-success/20">
+                      <Card className="bg-primary/5 border-primary/20">
                         <CardContent className="pt-6">
                           <div className="text-center space-y-2">
                             <p className="text-sm md:text-base font-medium text-muted-foreground">
                               {t('recommendedHealthCover')}:
                             </p>
-                            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-success">
+                            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary">
                               {formatCurrencyByCode(result.recommendedCover, currency, locale, 0)}
                             </p>
                           </div>
                         </CardContent>
                       </Card>
                       
-                       <Button size="lg" className="w-full bg-success hover:bg-success/90 text-white">
+                       <Button size="lg" className="w-full">
                         {t('getHealthQuotes')}
                       </Button>
                     </>

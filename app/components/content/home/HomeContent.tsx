@@ -1,64 +1,34 @@
 'use client';
 
-import dynamic from "next/dynamic";
-import { useRef } from "react";
-import { Layout } from "@/app/components/layout/Layout";
-import { HeroSection } from "./homeComponent/HeroSection";
-import { useScrollReveal } from "@/app/hooks/useScrollReveal";
+import { Layout } from '@/app/components/layout/Layout';
+import { Background } from './daylight/Background';
+import { Scene } from './daylight/Scene';
+import { Rail } from './daylight/Rail';
+import { Hero } from './daylight/Hero';
+import { Protect, Grow, Achieve } from './daylight/ChaptersTop';
+import { Prove, Process, Faq, Act } from './daylight/ChaptersBottom';
 
-const FeaturesSection = dynamic(() => import("./homeComponent/FeaturesSection").then(mod => ({ default: mod.FeaturesSection })), {
-  loading: () => <div className="py-20 animate-pulse" />,
-});
-
-const UnifiedSolutionsTabsSection = dynamic(() => import("./homeComponent/UnifiedSolutionsTabsSection").then(mod => ({ default: mod.UnifiedSolutionsTabsSection })), {
-  loading: () => <div className="py-20 animate-pulse" />,
-});
-
-const CalculatorsSection = dynamic(() => import("./homeComponent/CalculatorsSection").then(mod => ({ default: mod.CalculatorsSection })), {
-  loading: () => <div className="py-20 animate-pulse" />,
-});
-
-const TestimonialsSection = dynamic(() => import("./homeComponent/TestimonialsSection").then(mod => ({ default: mod.TestimonialsSection })), {
-  loading: () => <div className="py-20 animate-pulse" />,
-});
-
-const AppDownloadSection = dynamic(() => import("./homeComponent/AppDownloadSection").then(mod => ({ default: mod.AppDownloadSection })), {
-  loading: () => <div className="py-20 animate-pulse" />,
-});
-
+/**
+ * AMPL Wealth home — the "Daylight Section" long-scroll.
+ * A cross-section of the financial house a household builds over a lifetime; a
+ * shaft of gold daylight travels down it as you scroll, lighting one chapter at
+ * a time: Protect → Grow → Achieve → Prove → Act. CSS-first motion (Scene).
+ */
 export function HomeContent() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const featuresRef = useRef<HTMLDivElement>(null);
-  const unifiedSectionRef = useRef<HTMLDivElement>(null);
-  const calculatorsRef = useRef<HTMLDivElement>(null);
-  const testimonialsRef = useRef<HTMLDivElement>(null);
-  const appDownloadRef = useRef<HTMLDivElement>(null);
-
-  useScrollReveal(heroRef, { triggerOnce: false, threshold: 0.2 });
-  useScrollReveal(unifiedSectionRef, { triggerOnce: false, threshold: 0.15 });
-  useScrollReveal(calculatorsRef, { triggerOnce: false, threshold: 0.15 });
-  useScrollReveal(appDownloadRef, { triggerOnce: false, threshold: 0.15 });
-  useScrollReveal([featuresRef, testimonialsRef]);
-
   return (
     <Layout>
-      <div ref={heroRef} className="scroll-reveal">
-        <HeroSection />
-      </div>
-      <div ref={featuresRef} className="scroll-reveal">
-        <FeaturesSection />
-      </div>
-      <div ref={unifiedSectionRef} className="scroll-reveal-scale">
-        <UnifiedSolutionsTabsSection />
-      </div>
-      <div ref={calculatorsRef} className="scroll-reveal">
-        <CalculatorsSection />
-      </div>
-      <div ref={testimonialsRef} className="scroll-reveal-right">
-        <TestimonialsSection />
-      </div>
-      <div ref={appDownloadRef} className="scroll-reveal-scale">
-        <AppDownloadSection />
+      <div className="dl">
+        <Background />
+        <Rail />
+        <Scene />
+        <Hero />
+        <Protect />
+        <Grow />
+        <Achieve />
+        <Prove />
+        <Process />
+        <Faq />
+        <Act />
       </div>
     </Layout>
   );

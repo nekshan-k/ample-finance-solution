@@ -1,0 +1,168 @@
+/* Logo cut-out intro — see app/components/intro/IntroLoader.tsx */
+
+.ampl-intro {
+  --intro-k: 1;                       /* time scale (0.8 on mobile) */
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  pointer-events: none;               /* never blocks interaction */
+  overflow: hidden;
+  contain: strict;
+  animation: ai-hide 1ms linear calc(1.75s * var(--intro-k)) forwards;
+}
+@media (max-width: 767px) {
+  .ampl-intro { --intro-k: 0.8; }
+}
+.ampl-intro__stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Original logo colours */
+.ai-fill--teal { fill: rgb(var(--logo-teal)); }
+.ai-fill--gold { fill: url(#ai-gold); }
+.ai-fill--deep { fill: rgb(var(--logo-deep)); }
+.ai-stop-1 { stop-color: rgb(var(--gold-300)); }
+.ai-stop-2 { stop-color: rgb(var(--gold-400)); }
+.ai-stop-3 { stop-color: rgb(var(--gold-600)); }
+
+/* 1 — gold lockup draws, then fills */
+.ai-logo path {
+  fill: url(#ai-gold);
+  fill-opacity: 0;
+  stroke: url(#ai-gold);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    ai-draw calc(0.6s * var(--intro-k)) cubic-bezier(0.65, 0, 0.35, 1) both,
+    ai-fill calc(0.35s * var(--intro-k)) ease-out both;
+}
+.ai-tagline {
+  fill: none;
+  stroke: url(#ai-gold);
+  stroke-width: 8.6;
+  stroke-miterlimit: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    ai-draw calc(0.45s * var(--intro-k)) cubic-bezier(0.65, 0, 0.35, 1) calc(0.15s * var(--intro-k)) both,
+    ai-out calc(0.15s * var(--intro-k)) ease-in calc(0.62s * var(--intro-k)) both;
+}
+
+/* 2 — the solid panel goes; identical-looking cut-out layers take over underneath */
+.ai-stage { animation: ai-hide 1ms linear calc(0.8s * var(--intro-k)) forwards; }
+
+/* 3 — 3-colour split dive into the "L": teal, gold and deep-teal windows zoom together,
+       each lower one a little smaller, so every letter opens with a gold then deep rim. */
+.ai-layer {
+  transform-box: view-box;
+  transform-origin: 2599.5px 1090px;   /* centre of the "L" stem */
+  animation: ai-dive-teal calc(0.85s * var(--intro-k)) linear calc(0.8s * var(--intro-k)) both;
+  will-change: transform;
+}
+.ai-layer--gold { animation-name: ai-dive-gold; }
+.ai-layer--deep { animation-name: ai-dive-deep; }
+.ai-logo { animation: ai-out calc(0.18s * var(--intro-k)) ease-in calc(0.8s * var(--intro-k)) both; }
+
+@keyframes ai-draw { to { stroke-dashoffset: 0; } }
+@keyframes ai-fill { to { fill-opacity: 1; } }
+@keyframes ai-out { to { opacity: 0; } }
+@keyframes ai-in { to { opacity: 1; } }
+@keyframes ai-hide { to { visibility: hidden; } }
+
+/* Geometric zoom (constant perceived speed) on an ease-in-out-cubic clock — generated.
+   All layers share one clock; gold and deep ease down to 93% / 86% of the teal scale in the first
+   30%, so they show as thin rims that grow with the letters instead of lagging slabs. */
+@keyframes ai-dive-teal {
+  0.00% { transform: scale(1.0000); }
+  25.00% { transform: scale(1.4475); }
+  31.50% { transform: scale(2.0952); }
+  36.06% { transform: scale(3.0329); }
+  39.69% { transform: scale(4.3900); }
+  42.75% { transform: scale(6.3546); }
+  45.43% { transform: scale(9.1982); }
+  47.82% { transform: scale(13.3144); }
+  50.00% { transform: scale(19.2725); }
+  52.18% { transform: scale(27.8968); }
+  54.57% { transform: scale(40.3805); }
+  57.25% { transform: scale(58.4506); }
+  60.31% { transform: scale(84.6070); }
+  63.94% { transform: scale(122.4683); }
+  68.50% { transform: scale(177.2723); }
+  75.00% { transform: scale(256.6009); }
+  100.00% { transform: scale(371.4286); }
+}
+@keyframes ai-dive-gold {
+  0.00% { transform: scale(1.0000); }
+  25.00% { transform: scale(1.4361); }
+  31.50% { transform: scale(2.0401); }
+  36.06% { transform: scale(2.8877); }
+  39.69% { transform: scale(4.1055); }
+  42.75% { transform: scale(5.9097); }
+  45.43% { transform: scale(8.5543); }
+  47.82% { transform: scale(12.3824); }
+  50.00% { transform: scale(17.9234); }
+  52.18% { transform: scale(25.9441); }
+  54.57% { transform: scale(37.5539); }
+  57.25% { transform: scale(54.3591); }
+  60.31% { transform: scale(78.6845); }
+  63.94% { transform: scale(113.8955); }
+  68.50% { transform: scale(164.8632); }
+  75.00% { transform: scale(238.6388); }
+  100.00% { transform: scale(345.4286); }
+}
+@keyframes ai-dive-deep {
+  0.00% { transform: scale(1.0000); }
+  25.00% { transform: scale(1.4248); }
+  31.50% { transform: scale(1.9849); }
+  36.06% { transform: scale(2.7426); }
+  39.69% { transform: scale(3.8210); }
+  42.75% { transform: scale(5.4649); }
+  45.43% { transform: scale(7.9105); }
+  47.82% { transform: scale(11.4504); }
+  50.00% { transform: scale(16.5743); }
+  52.18% { transform: scale(23.9913); }
+  54.57% { transform: scale(34.7273); }
+  57.25% { transform: scale(50.2676); }
+  60.31% { transform: scale(72.7621); }
+  63.94% { transform: scale(105.3227); }
+  68.50% { transform: scale(152.4542); }
+  75.00% { transform: scale(220.6767); }
+  100.00% { transform: scale(319.4286); }
+}
+
+/* Once the inline timer says we are done, drop it from rendering entirely. */
+html[data-intro='done'] .ampl-intro { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ampl-intro { display: none; }
+}
+
+/* ---- Hero accents ------------------------------------------------------ */
+
+/* Slow light sweep across "AMPL-ify" (tiny element, so the repaint cost is negligible). */
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    hsl(var(--highlight)) 0%,
+    hsl(var(--highlight)) 38%,
+    rgb(var(--gold-400)) 50%,
+    hsl(var(--highlight)) 62%,
+    hsl(var(--highlight)) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 5s var(--ease-in-out) 1.6s infinite;
+}
+@keyframes shimmer-sweep {
+  0% { background-position: 100% 0; }
+  45%, 100% { background-position: 0% 0; }
+}
+
+.scroll-cue-dot { animation: scroll-cue 1.8s var(--ease-in-out) infinite; }
+@keyframes scroll-cue {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}

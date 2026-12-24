@@ -4,135 +4,115 @@ import { ArrowRight, Shield, TrendingUp, Home } from "lucide-react";
 import { Button } from "@/app/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { useTranslations, useLocale } from 'next-intl';
-import { useCurrency } from '@/app/context/CurrencyContext';
-import { useTheme } from '@/app/context/ThemeContext';
-import { convertCurrency, formatCurrencyByCode, localeToCurrency } from "@/app/lib/currency";
-import { useState, useEffect } from "react";
+import { Reveal } from "@/app/components/motion/Reveal";
+import { SplitTextReveal } from "@/app/components/motion/SplitTextReveal";
+import { Parallax } from "@/app/components/motion/Parallax";
+import { TiltCard } from "@/app/components/motion/TiltCard";
 
+const products = [
+  {
+    name: "Loans",
+    icon: Home,
+    href: "/pages/loans",
+    color: "from-brand-700 to-brand-500",
+  },
+  {
+    name: "Investments",
+    icon: TrendingUp,
+    href: "/pages/products/mutual-funds",
+    color: "from-gold-600 to-gold-400",
+  },
+  {
+    name: "Insurance",
+    icon: Shield,
+    href: "/pages/products/insurance",
+    color: "from-ink-900 to-ink-700 dark:from-ink-700 dark:to-ink-800 dark:ring-1 dark:ring-gold-400/40",
+  },
+];
+
+/**
+ * Hero. All text is server-rendered and visible without JS. On a full load the intro covers the
+ * page, so the headline/cards are hidden on hydration and choreographed in as the intro reveals.
+ */
 export function HeroSection() {
-  const t = useTranslations('hero');
-  const locale = useLocale();
-  const { currency } = useCurrency();
-  const { useGradient } = useTheme();
-  const [conversionRates, setConversionRates] = useState<Record<string, number>>({});
-  
-  useEffect(() => {
-    const loadRates = async () => {
-      try {
-        const rates: Record<string, number> = { INR: 1 };
-        for (const localeKey of Object.keys(localeToCurrency)) {
-          const currCode = localeToCurrency[localeKey].code;
-          if (currCode !== 'INR') {
-            rates[currCode] = await convertCurrency(1, 'INR', currCode);
-          }
-        }
-        setConversionRates(rates);
-      } catch (err) {
-        console.warn('Failed to load exchange rates:', err);
-      }
-    };
-    loadRates();
-  }, [currency]);
-
-  const conversionRate = conversionRates[currency] ?? 1;
-  
-  const products = [
-    { 
-      name: "Loans", 
-      icon: Home, 
-      href: "/pages/loans",
-      color: "from-primary to-success"
-    },
-    { 
-      name: "Investments", 
-      icon: TrendingUp, 
-      href: "/pages/products/mutual-funds",
-      color: "from-primary to-primary/70"
-    },
-    { 
-      name: "Insurance", 
-      icon: Shield, 
-      href: "/pages/products/insurance",
-      color: "from-success to-success/70"
-    },
-  ];
-
   return (
-    <section className="relative flex items-start lg:items-center overflow-x-hidden pt-32 sm:pt-24 md:pt-16 lg:pt-16 pb-10 sm:pb-12 md:pb-14 lg:pb-8 min-h-[auto]  lg:min-h-screen">
-      <div className="absolute inset-0 -z-10 overflow-hidden sm:pt-8 ">
-        <div className="absolute top-20 -left-40 sm:left-10 w-72 h-72 bg-primary/6 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-20 -right-40 sm:right-10 w-96 h-96 bg-success/6 rounded-full blur-3xl animate-float-delayed" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[800px] h-[400px] sm:h-[800px] bg-gradient-to-r from-primary/3 to-success/3 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-3 sm:px-4 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 md:gap-12 items-start lg:items-center">
+    <section className="hero-bg hero-bg--home flex items-start overflow-hidden pt-28 pb-16 sm:pt-32 lg:min-h-[100svh] lg:items-center lg:pb-24">
+      <div className="container-content">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium mb-4 sm:mb-6 animate-fade-in">
-              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              AMPL-ify your financial trajectory
-            </div>
-            
-            <h1 className="heading-h1 mb-4 sm:mb-6 animate-slide-up px-2 sm:px-0">
-              One platform for your{" "}
-              <span className={useGradient ? 'gradient-text' : 'solid-text'}>
-                savings, investments
-              </span>{" "}
-              and{" "}
-              <span className={useGradient ? 'gradient-text' : 'solid-text'}>
-                protection
-              </span>
-            </h1>
-            
-            <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-6 sm:mb-8 animate-slide-up px-2 sm:px-0">
-              Structure, allocate, and optimise your money through a unified financial system designed for long-term growth and stability.
-            </p>
+            <Reveal effect="fade" delay={0.05}>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-4 py-2 text-xs font-medium text-highlight sm:text-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-400 opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-600" />
+                </span>
+                <span>
+                  <span className="shimmer-text font-semibold">AMPL-ify</span> your financial trajectory
+                </span>
+              </div>
+            </Reveal>
 
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-7 md:mb-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.2s" }}>
+            <SplitTextReveal as="h1" className="heading-h1 mb-6" delay={0.1}>
+              One platform for your{" "}
+              <span className="gradient-text">savings, investments</span>{" "}
+              and{" "}
+              <span className="gradient-text">protection</span>
+            </SplitTextReveal>
+
+            <Reveal effect="rise" delay={0.45} distance={20}>
+              <p className="text-lead mx-auto mb-8 max-w-xl lg:mx-0">
+                Structure, allocate, and optimise your money through a unified financial system designed for long-term growth and stability.
+              </p>
+            </Reveal>
+
+            <Reveal stagger={0.08} delay={0.55} distance={28} className="mb-8 grid grid-cols-3 gap-3 sm:gap-4">
               {products.map((product) => (
-                <Link key={product.name} href={product.href} className="group">
-                  <div className="bg-card rounded-xl p-4 sm:p-6 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1 text-center">
-                    <div className={`w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-xl bg-gradient-to-br ${product.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
-                      <product.icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+                <Link key={product.name} href={product.href} className="group block rounded-token-md focus-visible:outline-offset-4">
+                  <TiltCard max={7} glare className="surface-card h-full overflow-hidden p-4 text-center transition-shadow duration-base hover:shadow-token-float sm:p-6">
+                    <div className={`mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-token-sm bg-gradient-to-br ${product.color} shadow-token-sm transition-transform duration-slow ease-in-out-smooth group-hover:-translate-y-1 group-hover:rotate-[-6deg] sm:h-14 sm:w-14`}>
+                      <product.icon className="h-6 w-6 text-white sm:h-7 sm:w-7" />
                     </div>
-                    <h3 className="heading-h4 font-semibold text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="heading-h4 text-sm font-semibold text-foreground transition-colors group-hover:text-highlight sm:text-lg">
                       {product.name}
                     </h3>
-                  </div>
+                  </TiltCard>
                 </Link>
               ))}
-            </div>
+            </Reveal>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start mb-6 sm:mb-7 md:mb-8 animate-slide-up px-2 sm:px-0" style={{ animationDelay: "0.3s" }}>
-              <Button variant="hero" size="sm" className="text-sm sm:text-base sm:h-12 sm:px-8" asChild>
+            <Reveal effect="rise" delay={0.75} distance={16} className="flex justify-center lg:justify-start">
+              <Button variant="hero" size="lg" asChild>
                 <Link href="/pages/products">
-                  Explore all Products <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  Explore all Products <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
-            </div>
+            </Reveal>
           </div>
 
-          <div className="relative animate-scale-in mt-1 sm:mt-3 md:mt-4 lg:mt-0">
-            <div className="relative z-10 mx-auto max-w-[680px] p-3 sm:p-4">
-              <Image
-                src="/HomePage/Gradient_Blur.png"
-                alt="gradient blur"
-                fill
-                className="object-cover -z-10 opacity-80"
-                priority
-              />
-              <Image
-                src="/HomePage/Hero image.png"
-                alt="AMPL hero image"
-                width={1280}
-                height={960}
-                priority
-                className="w-full h-auto object-contain"
-              />
-            </div>
-          </div>
+          <Reveal effect="scale" delay={0.3} duration={1.2} distance={48} className="relative">
+            <Parallax speed={-40} mouse={14}>
+              <TiltCard max={5} className="relative mx-auto max-w-[640px]">
+                <Image
+                  src="/HomePage/Hero image.png"
+                  alt="AMPL hero image"
+                  width={1280}
+                  height={960}
+                  priority
+                  sizes="(min-width: 1024px) 640px, 92vw"
+                  className="h-auto w-full object-contain drop-shadow-[0_30px_40px_rgba(2,19,19,0.18)]"
+                />
+              </TiltCard>
+            </Parallax>
+          </Reveal>
         </div>
+      </div>
+
+      {/* Scroll cue (decorative) */}
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
+        <span className="text-caption uppercase tracking-[0.2em] text-muted-foreground">Scroll</span>
+        <span className="relative h-10 w-px overflow-hidden bg-foreground/15">
+          <span className="scroll-cue-dot absolute inset-x-0 top-0 h-1/2 bg-highlight" />
+        </span>
       </div>
     </section>
   );

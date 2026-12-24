@@ -114,10 +114,10 @@ export function ContactContent() {
 
   return (
     <Layout>
-      <section ref={heroRef} className="bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(245,248,252,0.94))] pt-24 dark:bg-[linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.94))] sm:pt-28 lg:pt-32">
+      <section ref={heroRef} className="hero-bg pt-24 sm:pt-28 lg:pt-32">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <span className="inline-flex rounded-full bg-[#e8f8fb] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#35b9cf]">
+            <span className="inline-flex rounded-full bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-highlight">
               Get In Touch
             </span>
             <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
@@ -130,7 +130,7 @@ export function ContactContent() {
         </div>
       </section>
 
-      <section ref={formRef} className="bg-[linear-gradient(180deg,rgba(245,248,252,0.94),rgba(255,255,255,1))] py-10 dark:bg-[linear-gradient(180deg,rgba(15,23,42,0.94),rgba(2,6,23,1))] sm:py-12 lg:pb-20">
+      <section ref={formRef} className="py-10 sm:py-12 lg:pb-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
 
@@ -164,7 +164,7 @@ export function ContactContent() {
 
                 <textarea name="message" value={formData.message} onChange={handleChange} rows={5} placeholder="Message" className="w-full rounded-2xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground" />
 
-                <Button type="submit" className="w-full bg-[#35b9cf] text-white">
+                <Button type="submit" className="w-full">
                   {isSubmitting ? "Sending..." : "Send Message"}
                   <Send className="ml-2 w-4 h-4" />
                 </Button>
@@ -176,10 +176,10 @@ export function ContactContent() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {supportTiles.map((tile) => (
                   <a key={tile.title} href={tile.link} className="rounded-[24px] border border-border bg-card p-5 transition-colors hover:border-primary/25">
-                    <tile.icon className="h-5 w-5 text-[#35b9cf]" />
+                    <tile.icon className="h-5 w-5 text-highlight" />
                     <p className="mt-4 font-semibold text-foreground">{tile.title}</p>
                     <p className="text-sm text-muted-foreground">{tile.description}</p>
-                    <p className="text-sm text-[#35b9cf]">{tile.value}</p>
+                    <p className="text-sm text-highlight">{tile.value}</p>
                   </a>
                 ))}
               </div>
@@ -206,8 +206,8 @@ export function ContactContent() {
           <div className="flex items-start gap-3">
 
             <div className="relative mt-1 flex h-3.5 w-3.5 shrink-0 lg:h-4 lg:w-4">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#35b9cf]/40 animate-ping"></span>
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#35b9cf] lg:h-3 lg:w-3"></span>
+              <span className="absolute inline-flex h-full w-full rounded-full bg-gold-400/40 animate-ping"></span>
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold-400 lg:h-3 lg:w-3"></span>
             </div>
 
             <div className="flex-1">
@@ -226,7 +226,7 @@ export function ContactContent() {
                 href={exactLocationLink}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-[#35b9cf] sm:mt-3 sm:text-sm"
+                className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-highlight sm:mt-3 sm:text-sm"
               >
                 <MapPin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 View on Google Maps

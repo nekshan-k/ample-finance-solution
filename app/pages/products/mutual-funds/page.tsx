@@ -13,7 +13,7 @@ import { useTheme } from "@/app/context/ThemeContext";
 import dynamic from "next/dynamic";
 
 const SIPCalculator = dynamic(() => import("@/app/components/content/home/homeComponent/SIPCalculator").then(mod => ({ default: mod.SIPCalculator })), {
-  loading: () => <div className="py-20 animate-pulse bg-gradient-to-b from-primary/5 to-transparent" />,
+  loading: () => <div className="py-20 animate-pulse" />,
 });
 
 const categories = ["All", "Equity", "Debt", "Hybrid", "Tax Saver", "Index"];
@@ -129,27 +129,27 @@ export default function MutualFunds() {
       name: "ELSS Tax Saving",
       description: "Save tax under Section 80C up to ₹1.5 Lakh",
       minAmount: formatCurrencyByCode(500 * conversionRate, currency, locale, 0),
-      color: "from-success to-success/70",
+      color: "from-gold-400 to-gold-400/70",
     },
     {
       icon: TrendingUp,
       name: "Smart Combos",
       description: "Multi-asset allocation for balanced returns",
       minAmount: formatCurrencyByCode(1000 * conversionRate, currency, locale, 0),
-      color: "from-primary to-success",
+      color: "from-primary to-gold-400",
     },
     {
       icon: PieChart,
       name: "Asset Allocation",
       description: "Fixed asset allocation for long-term wealth",
       minAmount: formatCurrencyByCode(1000 * conversionRate, currency, locale, 0),
-      color: "from-success to-primary/70",
+      color: "from-gold-400 to-primary/70",
     },
   ];
 
   return (
     <Layout>
-      <section className="pt-32 pb-12 bg-gradient-to-b from-primary/5 to-transparent">
+      <section className="hero-bg pt-32 pb-12">
         <div className="container mx-auto px-4">
           <Breadcrumb />
           
@@ -190,7 +190,7 @@ export default function MutualFunds() {
         </div>
       </section>
 
-      <section className="py-20 bg-secondary/50">
+      <section className="band py-20">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-4">

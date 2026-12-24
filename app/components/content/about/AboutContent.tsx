@@ -70,7 +70,7 @@ export function AboutContent() {
   
   return (
     <Layout>
-      <section className="pt-32 pb-20 bg-gradient-to-b from-primary/5 to-transparent">
+      <section className="hero-bg pt-32 pb-20">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
@@ -137,7 +137,7 @@ export function AboutContent() {
         </div>
       </section>
 
-      <section ref={missionRef} className="py-20 bg-secondary/50 scroll-reveal-scale">
+      <section ref={missionRef} className="band py-20 scroll-reveal-scale">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-card rounded-3xl p-10 shadow-soft">
@@ -150,7 +150,7 @@ export function AboutContent() {
               </p>
             </div>
             <div className="bg-card rounded-3xl p-10 shadow-soft">
-              <div className="w-14 h-14 rounded-2xl bg-success/10 flex items-center justify-center mb-6">
+              <div className="w-14 h-14 rounded-2xl bg-gold-400/15 flex items-center justify-center mb-6">
                 <Eye className="w-7 h-7 text-success" />
               </div>
               <h3 className="text-2xl font-bold mb-4">{t('vision.title')}</h3>
@@ -190,7 +190,7 @@ export function AboutContent() {
         </div>
       </section>
 
-      <section ref={teamRef} className="py-20 bg-secondary/50 scroll-reveal-left">
+      <section ref={teamRef} className="band py-20 scroll-reveal-left">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-4">

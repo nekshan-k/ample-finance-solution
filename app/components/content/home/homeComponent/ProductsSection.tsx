@@ -29,7 +29,7 @@ const products = [
       { labelKey: "networkHospitals", valueInr: "10000+", isNumber: false, showPerMonth: false },
       { labelKey: "claimsSettled", valueInr: "98%", isNumber: false, showPerMonth: false },
     ],
-    color: "from-success to-success/70",
+    color: "from-gold-400 to-gold-400/70",
     link: "/products/insurance",
   },
   {
@@ -40,7 +40,7 @@ const products = [
       { labelKey: "coverageUpto", valueInr: 20000000, isNumber: true, showPerMonth: false }, // ₹2Cr
       { labelKey: "startingAt", valueInr: 490, isNumber: true, showPerMonth: true }, // ₹490/m
     ],
-    color: "from-primary to-success",
+    color: "from-primary to-gold-400",
     link: "/products/insurance",
   },
   {
@@ -51,7 +51,7 @@ const products = [
       { labelKey: "cashlessGarages", valueInr: "5000+", isNumber: false, showPerMonth: false },
       { labelKey: "claimSupport", valueInr: "24/7", isNumber: false, showPerMonth: false },
     ],
-    color: "from-success to-primary/70",
+    color: "from-gold-400 to-primary/70",
     link: "/products/insurance",
   },
 ];

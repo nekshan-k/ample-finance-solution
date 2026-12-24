@@ -1,6 +1,7 @@
 'use client';
 
 import { Star, Quote } from "lucide-react";
+import { Reveal } from '@/app/components/motion/Reveal';
 import { useTheme } from '@/app/context/ThemeContext';
 
 export function TestimonialsSection() {
@@ -31,11 +32,7 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-b from-background via-secondary/10 to-background">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-6 left-8 w-56 h-56 bg-primary/10 blur-3xl rounded-full" />
-        <div className="absolute bottom-0 right-8 w-56 h-56 bg-secondary/60 blur-3xl rounded-full" />
-      </div>
+    <section className="band relative py-12 sm:py-16 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 overflow-hidden">
           <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide mb-4 border border-primary/20">
@@ -50,17 +47,17 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5 sm:gap-6 overflow-hidden">
+        <Reveal stagger={0.12} className="grid md:grid-cols-3 gap-5 sm:gap-6">
           {testimonials.map((testimonial) => (
+            <div key={testimonial.avatar} className="group h-full">
             <div
-              key={testimonial.avatar}
-              className="group relative bg-card/95 rounded-3xl p-6 sm:p-8 shadow-soft border border-border/50 hover:shadow-card hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              className="gold-rule relative h-full bg-card/95 rounded-3xl p-6 sm:p-8 shadow-soft border border-border/50 hover:shadow-card transition-[transform,box-shadow,border-color] duration-base hover:border-gold-400/60 hover:-translate-y-1.5 overflow-hidden"
             >
-              <Quote className="absolute top-6 right-6 w-10 h-10 text-primary/10 flex-shrink-0" />
+              <Quote className="absolute top-6 right-6 w-10 h-10 text-gold-400/30 flex-shrink-0" />
               
               <div className="flex gap-1 mb-6 flex-shrink-0">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-primary fill-primary flex-shrink-0" />
+                  <Star key={i} className="w-5 h-5 text-gold-400 fill-gold-400 flex-shrink-0" />
                 ))}
               </div>
               
@@ -78,8 +75,9 @@ export function TestimonialsSection() {
                 </div>
               </div>
             </div>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -38,7 +38,7 @@ export default function LoansPage() {
         t('home.feature4'),
         t('home.feature5'),
       ],
-      gradient: 'from-blue-500 to-cyan-500',
+      gradient: 'from-brand-700 to-brand-500',
     },
     {
       icon: User,
@@ -52,7 +52,7 @@ export default function LoansPage() {
         t('personal.feature4'),
         t('personal.feature5'),
       ],
-      gradient: 'from-purple-500 to-pink-500',
+      gradient: 'from-gold-600 to-gold-400',
     },
     {
       icon: Briefcase,
@@ -66,7 +66,7 @@ export default function LoansPage() {
         t('business.feature4'),
         t('business.feature5'),
       ],
-      gradient: 'from-orange-500 to-red-500',
+      gradient: 'from-ink-900 to-ink-700',
     },
     {
       icon: GraduationCap,
@@ -80,7 +80,7 @@ export default function LoansPage() {
         t('education.feature4'),
         t('education.feature5'),
       ],
-      gradient: 'from-green-500 to-emerald-500',
+      gradient: 'from-brand-800 to-brand-600',
     },
   ];
 
@@ -126,8 +126,7 @@ export default function LoansPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/5" />
+      <section className="hero-bg relative py-20 md:py-32 overflow-hidden">
         <div className="container relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <span className="inline-flex items-center justify-center px-4 py-1 mb-6 text-sm font-medium text-primary bg-primary/10 rounded-full">
@@ -153,7 +152,7 @@ export default function LoansPage() {
       </section>
 
       {/* Loan Calculator Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      <section className="band py-16 md:py-24">
         <div className="container">
           <LoanCalculator />
         </div>
@@ -207,7 +206,7 @@ export default function LoansPage() {
       </section>
 
       {/* Why Choose Us Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
+      <section className="band py-16 md:py-24">
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {whyChooseUs.map((item, index) => {
@@ -281,7 +280,7 @@ export default function LoansPage() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-16 bg-muted/30">
+      <section className="band py-16">
         <div className="container text-center">
           <p className="text-lg font-medium text-muted-foreground mb-8">
             {t('partners')}
@@ -302,7 +301,7 @@ export default function LoansPage() {
       {/* App Download CTA */}
       <section className="py-16 md:py-24">
         <div className="container">
-          <Card className="bg-gradient-to-r from-primary to-primary/80 text-white border-0">
+          <Card className="bg-brand-700 text-white border-0">
             <CardContent className="py-12">
               <div className="flex flex-col md:flex-row items-center justify-between gap-8">
                 <div className="flex-1 text-center md:text-left">
@@ -313,7 +312,7 @@ export default function LoansPage() {
                   <p className="text-lg text-white/90 mb-6">
                     {t('appDesc')}
                   </p>
-                  <Button size="lg" variant="secondary" className="text-lg px-8">
+                  <Button size="lg" className="bg-gold-400 px-8 text-lg text-ink-950 hover:bg-gold-300">
                     {t('downloadApp')}
                   </Button>
                 </div>

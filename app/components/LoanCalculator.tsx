@@ -108,7 +108,7 @@ export function LoanCalculator() {
                 {/* Left Section: Current Loan Details */}
                 <Card className="bg-muted/30">
                   <CardHeader className="pb-4">
-                    <CardTitle className="text-lg md:text-xl text-destructive">
+                    <CardTitle className="text-lg md:text-xl text-primary">
                       {t('currentLoanDetails')}
                     </CardTitle>
                   </CardHeader>
@@ -196,7 +196,7 @@ export function LoanCalculator() {
                   {/* New ROI Input */}
                   <Card className="bg-muted/30">
                     <CardHeader className="pb-4">
-                      <CardTitle className="text-lg md:text-xl text-destructive">
+                      <CardTitle className="text-lg md:text-xl text-primary">
                         {t('balanceTransferOptions')}
                       </CardTitle>
                     </CardHeader>
@@ -278,13 +278,13 @@ export function LoanCalculator() {
                       </div>
 
                       {/* Total Interest Saved - Highlighted */}
-                      <Card className="bg-destructive/5 border-destructive/20">
+                      <Card className="bg-primary/5 border-primary/20">
                         <CardContent className="pt-6">
                           <div className="text-center space-y-2">
                             <p className="text-sm md:text-base font-medium text-muted-foreground">
                               {t('totalInterestSaved')}:
                             </p>
-                            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-destructive">
+                            <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-primary">
                               {formatCurrencyByCode(result.totalInterestSaved, currency, locale, 2)}
                             </p>
                           </div>
@@ -292,7 +292,7 @@ export function LoanCalculator() {
                       </Card>
 
                       {/* Apply Now Button */}
-                      <Button size="lg" className="w-full bg-destructive hover:bg-destructive/90 text-white">
+                      <Button size="lg" className="w-full">
                         {t('applyNow')}
                       </Button>
                     </>

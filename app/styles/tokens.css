@@ -1,0 +1,130 @@
+/* ==========================================================================
+   AMPL design tokens — single source of truth.
+   Raw palette values are RGB channels so Tailwind can apply alpha:  rgb(var(--brand-700) / .5)
+   Semantic (shadcn) variables live in globals.css and are derived from these.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette: three colours, taken from the logo ---------------------
+     TEAL (brand)  primary, links, buttons
+     GOLD          accent, highlights, buttons on dark
+     INK           text and premium dark surfaces
+     Everything else is a neutral. --------------------------------------- */
+  --ink-950: 2 19 19;        /* #021313  premium dark section bg            */
+  --ink-900: 5 32 31;        /* #05201F  cards on dark                      */
+  --ink-800: 9 46 44;        /* #092E2C  raised surfaces / hairlines on dark*/
+  --ink-700: 17 66 63;       /* #11423F                                     */
+
+  --brand-800: 0 63 63;      /* #003F3F                                     */
+  --brand-700: 0 84 84;      /* #005454  BRAND ANCHOR                       */
+  --brand-600: 0 105 105;    /* #006969  logo green                         */
+  --brand-500: 10 128 122;   /* #0A807A                                     */
+  --brand-400: 29 160 150;   /* #1DA096                                     */
+
+  /* Gold — the accent. 300-500 are for fills and dark surfaces; 700 is the only text-safe gold on white. */
+  --gold-50: 251 247 236;    /* #FBF7EC  tints on light                     */
+  --gold-100: 245 235 210;   /* #F5EBD2                                     */
+  --gold-300: 232 207 138;   /* #E8CF8A                                     */
+  --gold-400: 212 179 103;   /* #D4B367  LOGO GOLD                          */
+  --gold-600: 184 150 78;    /* #B8964E                                     */
+  --gold-700: 125 94 31;     /* #7D5E1F  gold text on light (6:1)           */
+
+  /* Logo lockup (used by the intro split) */
+  --logo-teal: 1 105 106;    /* #01696A                                     */
+  --logo-deep: 1 59 59;      /* #013B3B                                     */
+
+  --paper: 255 255 255;      /* light "clarity" sections                    */
+  --mist: 243 247 246;       /* #F3F7F6  alternate light sections           */
+  --stone-600: 83 102 99;    /* #536663  secondary text on light (6.0:1)    */
+  --stone-300: 199 214 211;  /* #C7D6D3                                     */
+
+  /* ---- Typography ---------------------------------------------------- */
+  --font-display-stack: var(--font-display), 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-sans-stack: var(--font-sans), 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid scale: 360px → 1440px viewport */
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 6rem);       /* 44 → 96 */
+  --text-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);        /* 36 → 72 */
+  --text-h2: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);          /* 32 → 60 */
+  --text-h3: clamp(1.375rem, 1.15rem + 1vw, 2rem);          /* 22 → 32 */
+  --text-h4: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);   /* 18 → 22 */
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);   /* 17 → 21 */
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);     /* 16 → 17 */
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --tracking-eyebrow: 0.16em;
+  --leading-display: 0.98;
+  --leading-heading: 1.08;
+  --leading-body: 1.6;
+
+  /* ---- Spacing (8px grid) -------------------------------------------- */
+  --space-0-5: 0.25rem;  /* 4  */
+  --space-1: 0.5rem;     /* 8  */
+  --space-2: 1rem;       /* 16 */
+  --space-3: 1.5rem;     /* 24 */
+  --space-4: 2rem;       /* 32 */
+  --space-6: 3rem;       /* 48 */
+  --space-8: 4rem;       /* 64 */
+  --space-12: 6rem;      /* 96 */
+  --space-16: 8rem;      /* 128 */
+
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);   /* 80 → 160 */
+  --section-y-sm: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --content-max: 84rem;  /* 1344 incl. gutters */
+  --prose-max: 40rem;
+
+  /* ---- Radii --------------------------------------------------------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;     /* inputs, chips      */
+  --radius-md: 20px;     /* cards              */
+  --radius-lg: 32px;     /* feature panels     */
+  --radius-pill: 999px;
+
+  /* ---- Elevation ----------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgb(var(--ink-950) / 0.06), 0 1px 1px rgb(var(--ink-950) / 0.04);
+  --shadow-card: 0 1px 2px rgb(var(--ink-950) / 0.05), 0 8px 24px -8px rgb(var(--ink-950) / 0.12);
+  --shadow-float: 0 2px 4px rgb(var(--ink-950) / 0.06), 0 24px 48px -16px rgb(var(--ink-950) / 0.22);
+  --shadow-glow: 0 0 0 1px rgb(var(--gold-400) / 0.3), 0 12px 40px -8px rgb(var(--gold-400) / 0.4);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);     /* default: UI, wipes  */
+  --ease-in-out-soft: cubic-bezier(0.45, 0, 0.15, 1);/* entrances: eased start, long settle */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);    /* pointer-driven only */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);   /* pointer-driven only */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* tiny overshoot     */
+
+  --dur-instant: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 600ms;
+  --dur-slower: 900ms;
+  --dur-slowest: 1200ms;
+
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-intro: 100;
+}
+
+/* Lighter, shorter motion on small screens */
+@media (max-width: 767px) {
+  :root {
+    --dur-slow: 450ms;
+    --dur-slower: 650ms;
+    --dur-slowest: 850ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* keep short fades; transforms are dropped by the motion primitives */
+    --dur-fast: 100ms;
+    --dur-base: 150ms;
+    --dur-slow: 200ms;
+    --dur-slower: 200ms;
+    --dur-slowest: 200ms;
+  }
+}
