@@ -5,21 +5,23 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#5654f5",
+  "theme_color": "#005c5c",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "",
+      "src": "/apple-touch-icon.png",
       "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ],
-  "categories": ["finance", "business"],
+  "categories": [
+    "finance",
+    "business"
+  ],
   "shortcuts": [
     {
       "name": "Start Investing",
-      "url": "/products",
+      "url": "/pages/products",
       "description": "Browse investment products"
     },
     {
