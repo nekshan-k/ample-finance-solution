@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type RevealVariant = "deal" | "meet" | "stack" | "flip" | "tick" | "unfold" | "zoom";
+export type RevealVariant = "deal" | "meet" | "stack" | "flip" | "tick" | "unfold" | "zoom" | "wipe";
 
 /** Children enter with the named motion; see styles/motion.css. */
 export function Reveal({

@@ -85,11 +85,6 @@
     @apply font-semibold text-link underline decoration-link/40 decoration-2 underline-offset-4 hover:decoration-link;
   }
 
-  .defer-sections > section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
-  }
-
   input[type="range"].range {
     @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
   }

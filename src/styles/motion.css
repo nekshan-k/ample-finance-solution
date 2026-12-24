@@ -1,6 +1,11 @@
 /* Entrances. Each section type has its own; only transform and opacity move.
    Elements are hidden by RevealObserver only when they start below the fold,
    so server HTML is never invisible. */
+/* side entrances start off-screen; clip them so phones never gain a sideways scroll
+   (clip, not hidden: sticky children keep working) */
+#main {
+  overflow-x: clip;
+}
 [data-reveal][data-state="hidden"] > * {
   opacity: 0;
 }
@@ -8,7 +13,7 @@
   transition:
     opacity var(--dur-base) var(--ease-out),
     transform var(--dur-slow) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transition-delay: calc(var(--i, 0) * 110ms);
 }
 [data-reveal] > :nth-child(2) { --i: 1; }
 [data-reveal] > :nth-child(3) { --i: 2; }
@@ -16,23 +21,26 @@
 [data-reveal] > :nth-child(5) { --i: 4; }
 [data-reveal] > :nth-child(n + 6) { --i: 5; }
 
+/* section headings slide in from opposite sides */
+[data-reveal="wipe"][data-state="hidden"] > :nth-child(odd) { transform: translate3d(-4rem, 0, 0); }
+[data-reveal="wipe"][data-state="hidden"] > :nth-child(even) { transform: translate3d(4rem, 0, 0); }
 /* product cards are dealt onto the table */
-[data-reveal="deal"][data-state="hidden"] > * { transform: translate3d(-2rem, 2.5rem, 0) rotate(-6deg) scale(0.94); }
+[data-reveal="deal"][data-state="hidden"] > * { transform: translate3d(-3rem, 4rem, 0) rotate(-9deg) scale(0.9); }
 /* calculators close in from both sides */
 [data-reveal="meet"][data-state="hidden"] > :nth-child(odd) { transform: translate3d(-3rem, 0, 0); }
 [data-reveal="meet"][data-state="hidden"] > :nth-child(even) { transform: translate3d(3rem, 0, 0); }
 /* tips stack up like coins */
-[data-reveal="stack"][data-state="hidden"] > * { transform: translate3d(0, -2rem, 0) scaleY(0.85); }
+[data-reveal="stack"][data-state="hidden"] > * { transform: translate3d(0, -4rem, 0) scaleY(0.7); }
 /* steps flip over in order */
 [data-reveal="flip"] { perspective: 900px; }
 [data-reveal="flip"][data-state="hidden"] > * { transform: rotateX(-70deg); }
 [data-reveal="flip"] > * { transform-origin: top; }
 /* lists tick in from the left */
-[data-reveal="tick"][data-state="hidden"] > * { transform: translate3d(-1.25rem, 0, 0); }
+[data-reveal="tick"][data-state="hidden"] > * { transform: translate3d(-4rem, 0, 0); }
 /* questions unfold */
 [data-reveal="unfold"][data-state="hidden"] > * { transform: scaleX(0.92); }
 /* closing panels settle from depth */
-[data-reveal="zoom"][data-state="hidden"] > * { transform: scale(0.9); }
+[data-reveal="zoom"][data-state="hidden"] > * { transform: scale(0.75); }
 
 /* page headline rises out of a mask */
 .headline-mask {

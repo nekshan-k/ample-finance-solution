@@ -102,7 +102,7 @@ function World({ progress, paused, onReady, onTooSlow }: Omit<Props, "active">) 
   useLayoutEffect(() => {
     const perspective = camera as THREE.PerspectiveCamera;
     const half = Math.tan(THREE.MathUtils.degToRad(perspective.fov / 2));
-    const distance = Math.max(1.95 / half, 2.25 / (half * (size.width / size.height)));
+    const distance = Math.max(2 / half, 2.4 / (half * (size.width / size.height)));
     perspective.position.set(0, distance * 0.14, distance);
     perspective.lookAt(0, -0.05, 0);
   }, [camera, size]);
@@ -111,7 +111,9 @@ function World({ progress, paused, onReady, onTooSlow }: Omit<Props, "active">) 
     const s = state.current;
     const dt = Math.min(delta, 0.05);
     if (!paused) s.time += dt;
-    s.progress = damp(s.progress, progress.current, 6, dt);
+    s.progress = damp(s.progress, progress.current, 7, dt);
+    /** Raw scroll position in chapters (0..4): keeps things turning even while a scene holds. */
+    const scroll = s.progress * 4;
     const stage = stageAt(s.progress);
     const finale = clamp(stage - 3);
     const t = s.time;
@@ -143,6 +145,7 @@ function World({ progress, paused, onReady, onTooSlow }: Omit<Props, "active">) 
         group.position.lerp(orbit, finale);
       }
       group.scale.setScalar(Math.max(scale, 0.0001));
+      group.rotation.y = (scroll - k) * 0.7 * (1 - finale);
       group.visible = scale > 0.001;
       return finale > 0 ? 1 : build;
     };
@@ -202,17 +205,17 @@ function World({ progress, paused, onReady, onTooSlow }: Omit<Props, "active">) 
     }
     const centre = Math.max(clamp(1 - stage), finale);
     if (spin.current) {
-      // Spins at the start and the finale; settles to face the viewer in between.
+      // Idles at the start and the finale, and flips once on every move between scenes.
       if (centre > 0.5) s.angle += (paused ? 0 : dt) * 0.9 * centre;
       else s.angle = damp(s.angle, Math.round(s.angle / (Math.PI * 2)) * Math.PI * 2, 5, dt);
-      spin.current.rotation.y = s.angle + Math.sin(t * 1.1) * 0.25 * (1 - centre);
+      spin.current.rotation.y = s.angle + stage * Math.PI * 2 + Math.sin(t * 1.1) * 0.25 * (1 - centre);
     }
 
     const ring = orbiters.current;
     if (ring) {
       ring.visible = centre > 0.01;
       for (let n = 0; n < ORBITERS; n++) {
-        const a = (n / ORBITERS) * Math.PI * 2 + t * 0.35;
+        const a = (n / ORBITERS) * Math.PI * 2 + t * 0.35 + scroll * 1.6;
         const radius = 1.75 + (n % 3) * 0.16;
         const o = scratch.object;
         o.position.set(Math.cos(a) * radius, Math.sin(a) * radius * 0.34 + Math.cos(a) * 0.28, Math.sin(a) * radius * 0.7);

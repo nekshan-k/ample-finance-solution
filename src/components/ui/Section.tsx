@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Reveal } from "./Reveal";
 
 export function Section({
   id,
@@ -21,11 +22,11 @@ export function Section({
     <section id={id} className={cn("py-section", className)}>
       <div className="container-page">
         {title && (
-          <header className="mb-10 max-w-2xl">
+          <Reveal variant="wipe" className="mb-10 max-w-2xl">
             <h2>{title}</h2>
             {lead && <p className="mt-4 text-lead text-muted">{lead}</p>}
             {draft && <Draft className="mt-4" />}
-          </header>
+          </Reveal>
         )}
         {children}
       </div>

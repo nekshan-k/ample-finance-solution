@@ -24,6 +24,7 @@ export function Header() {
           <MobileNav />
         </div>
       </div>
+      <div aria-hidden="true" className="scroll-line" />
     </header>
   );
 }
