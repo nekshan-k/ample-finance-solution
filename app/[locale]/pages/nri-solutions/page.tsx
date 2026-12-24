@@ -1,11 +1,12 @@
 import { Building2, CircleDollarSign, FileCheck2, Globe, LayoutPanelTop, LineChart, LockKeyhole, ShieldPlus } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Steps } from "@/components/ui/blocks";
+import { nriSolutions } from "@/content/nri";
+import { NriPlanner } from "@/features/nri/NriPlanner";
 
 export const metadata: Metadata = {
   title: "AMPL Wealth | Loans, Investments & Insurance in One Place",
@@ -18,13 +19,8 @@ const capabilities = [
   { icon: LockKeyhole, title: "Secure and reliable platform", text: "Built with strong data protection and trusted financial partnerships" },
 ];
 
-const solutions = [
-  { icon: Building2, label: "Buy property in India with structured financing options" },
-  { icon: LineChart, label: "Invest in India from abroad with compliant instruments" },
-  { icon: ShieldPlus, label: "Secure your family with the right insurance solutions" },
-  { icon: LayoutPanelTop, label: "Manage multiple financial products in one place" },
-  { icon: CircleDollarSign, label: "Plan long-term wealth with a balanced approach" },
-];
+const solutionIcons = [Building2, LineChart, ShieldPlus, LayoutPanelTop, CircleDollarSign];
+const solutions = nriSolutions.map((label, i) => ({ label, icon: solutionIcons[i] }));
 
 const steps = [
   { title: "Share your requirements", text: "Tell us your financial needs, goals, and preferences" },
@@ -41,7 +37,11 @@ export default function NriPage() {
         lead="Access loans, investments, and insurance in India through a unified platform designed for global users."
         crumbs={[{ label: "NRI Solutions" }]}
         actions={<ButtonLink href="#nri-solutions-overview">Explore NRI solutions</ButtonLink>}
-        aside={<Image src="/maps/nri-routes.svg" alt="World map with routes from London, Toronto, Dubai, Singapore, Sydney and other cities to Mumbai" width={920} height={500} priority unoptimized className="h-auto w-full" />}
+        aside={
+          <div className="on-world nri-sea min-w-0 rounded-lg p-4 sm:p-5">
+            <NriPlanner />
+          </div>
+        }
       />
 
       <Section title="Built for NRIs managing finances in India" lead="Access and manage your financial commitments in India through a structured platform designed for clarity, compliance, and control.">

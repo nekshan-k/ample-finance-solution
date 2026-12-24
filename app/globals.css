@@ -1,6 +1,7 @@
 @import "../src/styles/tokens.css";
 @import "../src/styles/motion.css";
 @import "../src/styles/story.css";
+@import "../src/styles/nri.css";
 
 @tailwind base;
 @tailwind components;

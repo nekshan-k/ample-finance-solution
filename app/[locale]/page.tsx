@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink } from "@/components/ui/Button";
@@ -8,12 +7,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Draft, Section } from "@/components/ui/Section";
 import { CtaBand, Tips } from "@/components/ui/blocks";
 import { faqs, services, steps, tips } from "@/content/home";
+import { nriSolutions } from "@/content/nri";
 import { GetAppButton } from "@/features/app-download/GetAppButton";
 import { EmiCalculator } from "@/features/calculators/EmiCalculator";
 import { SipCalculator } from "@/features/calculators/SipCalculator";
 import { ContactDetails } from "@/features/contact/ContactDetails";
 import { ContactForm } from "@/features/contact/ContactForm";
 import { beatNames, storyBeats } from "@/features/home/beats";
+import { NriPlanner } from "@/features/nri/NriPlanner";
 import { Story } from "@/features/home/Story";
 import { getDictionary, type PageProps } from "@/lib/i18n";
 
@@ -79,17 +80,29 @@ export default async function HomePage({ params }: PageProps) {
         </Suspense>
       </Section>
 
-      <section className="py-section">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-2">
-          <Reveal variant="wipe">
-            <h2>Living abroad, planning in India?</h2>
-            <p className="mt-4 max-w-md text-lead text-muted">Loans, investments and insurance for non-resident Indians, from wherever you are.</p>
-            <ButtonLink href="/pages/nri-solutions" variant="secondary" className="mt-6">
-              NRI Solutions
-            </ButtonLink>
+      <section className="on-world nri-sea py-section">
+        <div className="container-page">
+          <Reveal variant="wipe" className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+            <div>
+              <h2>Living abroad, planning in India?</h2>
+              <p className="mt-4 max-w-xl text-lead text-muted">Loans, investments and insurance for non-resident Indians, from wherever you are.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/pages/contact">Speak to an NRI Advisor</ButtonLink>
+              <ButtonLink href="/pages/nri-solutions" variant="secondary">
+                NRI Solutions
+              </ButtonLink>
+            </div>
           </Reveal>
-          <Reveal variant="zoom">
-            <Image src="/maps/nri-routes.svg" alt="World map with routes from major cities abroad to India" width={920} height={500} unoptimized className="h-auto w-full" />
+          <div className="mt-10">
+            <NriPlanner />
+          </div>
+          <Reveal as="ul" variant="stack" className="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+            {nriSolutions.map((label) => (
+              <li key={label} className="border-t border-line/30 pt-4 font-semibold">
+                {label}
+              </li>
+            ))}
           </Reveal>
         </div>
       </section>
