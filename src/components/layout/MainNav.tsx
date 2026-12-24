@@ -10,7 +10,7 @@ import { GetAppButton } from "@/features/app-download/GetAppButton";
 import { AccountButton } from "@/features/auth/AccountButton";
 import { cn } from "@/lib/cn";
 import { stripLocale } from "@/lib/i18n";
-import { CurrencySelect } from "./CurrencySelect";
+import { CurrencyChoice } from "./CurrencySelect";
 
 const isActive = (item: NavItem, path: string) => item.href === path || item.items?.some((i) => i.href === path);
 
@@ -96,7 +96,7 @@ export function MobileNav() {
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b px-5 py-3">
-            <AmplLogo variant="lockup" title="AMPL Wealth Management" className="w-32 text-teal dark:text-gold" />
+            <AmplLogo variant="lockup" title="AMPL Wealth Management" className="w-32 text-link" />
             <button type="button" onClick={close} aria-label="Close navigation menu" className="grid h-11 w-11 place-items-center rounded-full">
               <X aria-hidden="true" />
             </button>
@@ -133,7 +133,7 @@ export function MobileNav() {
             )}
           </nav>
           <div className="grid gap-3 border-t p-5">
-            <CurrencySelect className="w-full" />
+            <CurrencyChoice />
             {/* The app and login dialogs open above this one. */}
             <GetAppButton variant="secondary">Get App</GetAppButton>
             <AccountButton />
