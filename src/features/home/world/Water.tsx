@@ -15,6 +15,7 @@ void main() {
 const fragment = /* glsl */ `
 uniform vec3 uTop, uHorizon, uDeep, uSunColor, uSunDir;
 uniform float uTime, uStorm, uFlash, uRipple, uLand, uNight;
+uniform vec3 uWake[8];
 varying vec3 vWorld;
 
 vec2 wave(vec2 p, vec2 dir, float freq, float speed, float amp) {
@@ -41,6 +42,17 @@ void main() {
     g += normalize(p + 0.0001) * rings * 0.55;
   }
 
+  // ripples left by the liquid cursor
+  float wake = 0.0;
+  for (int i = 0; i < 8; i++) {
+    float age = uTime - uWake[i].z;
+    if (age <= 0.0 || age >= 2.4) continue;
+    vec2 from = p - uWake[i].xy;
+    float ring = exp(-pow((length(from) - age * 2.6) * 3.2, 2.0)) * (1.0 - age / 2.4);
+    g += normalize(from + 0.0001) * ring * 0.55;
+    wake += ring;
+  }
+
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   vec3 v = normalize(cameraPosition - vWorld);
   vec3 refl = reflect(-v, n);
@@ -49,7 +61,7 @@ void main() {
   vec3 sky = mix(uHorizon, uTop, pow(refl.y, 0.42));
   vec3 col = mix(uDeep, sky, clamp(fresnel + 0.06, 0.0, 1.0));
   col += uSunColor * (pow(max(dot(refl, uSunDir), 0.0), 320.0) * 2.0 + pow(max(dot(refl, uSunDir), 0.0), 40.0) * 0.16) * (1.0 - uStorm * 0.6);
-  col += uSunColor * rings * 0.35;
+  col += uSunColor * (rings * 0.35 + wake * 0.22);
 
   if (uLand > 0.0) {
     float a = atan(p.y, p.x);

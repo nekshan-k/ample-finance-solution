@@ -46,12 +46,16 @@ function Rig({ clock, atmosphere, progress, paused, onTooSlow }: { clock: Clock;
   const sun = useRef<THREE.DirectionalLight>(null);
   const hemisphere = useRef<THREE.HemisphereLight>(null);
   const pointer = useRef(0);
+  const touch = useRef({ x: 0, y: 0, moved: false, slot: 0 });
+  const water = useMemo(() => ({ ray: new THREE.Raycaster(), plane: new THREE.Plane(UP, 0), ndc: new THREE.Vector2(), hit: new THREE.Vector3(), last: new THREE.Vector3() }), []);
   const health = useRef({ frames: 0, slow: 0, dpr: Math.min(window.devicePixelRatio, MAX_DPR) });
   const scratch = useMemo(() => ({ eye: new THREE.Vector3(), look: new THREE.Vector3(), yaw: 0 }), []);
 
   useEffect(() => {
     const move = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") pointer.current = e.clientX / window.innerWidth - 0.5;
+      if (e.pointerType !== "mouse") return;
+      pointer.current = e.clientX / window.innerWidth - 0.5;
+      Object.assign(touch.current, { x: e.clientX, y: e.clientY, moved: true });
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
@@ -107,6 +111,19 @@ function Rig({ clock, atmosphere, progress, paused, onTooSlow }: { clock: Clock;
     scratch.eye.applyAxisAngle(UP, scratch.yaw);
     camera.position.copy(scratch.look).add(scratch.eye);
     camera.lookAt(scratch.look);
+
+    // drop a ripple where the mouse crosses the water
+    const m = touch.current;
+    if (m.moved && !paused) {
+      m.moved = false;
+      camera.updateMatrixWorld();
+      water.ray.setFromCamera(water.ndc.set((m.x / size.width) * 2 - 1, 1 - (m.y / size.height) * 2), camera);
+      if (water.ray.ray.intersectPlane(water.plane, water.hit) && water.hit.distanceTo(water.last) > 0.7) {
+        water.last.copy(water.hit);
+        atmosphere.uWake.value[m.slot].set(water.hit.x, water.hit.z, clock.t);
+        m.slot = (m.slot + 1) % atmosphere.uWake.value.length;
+      }
+    }
 
     // lower the resolution if frames are consistently slow; if that is not enough, keep the stills
     const h = health.current;

@@ -34,6 +34,8 @@ export function createAtmosphere() {
     uLand: { value: 0 },
     uLight: { value: 1 },
     uSkylight: { value: 1 },
+    /** where the mouse has touched the water: x, z, and when */
+    uWake: { value: Array.from({ length: 8 }, () => new THREE.Vector3(0, 0, -100)) },
   };
 }
 
