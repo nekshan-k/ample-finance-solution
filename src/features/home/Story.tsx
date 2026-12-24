@@ -50,8 +50,8 @@ export function Story({ beats, names }: { beats: ReactNode[]; names: string[] })
       copies.forEach((copy, n) => {
         const offset = (centres[n] - y - focus) / height;
         // on small screens they fade before rising over the world
-        const reach = narrow && offset < 0 ? 0.04 : 0.24;
-        const opacity = n === copies.length - 1 && offset < 0 ? 1 : 1 - clamp((Math.abs(offset) - reach) / (narrow ? 0.18 : 0.3));
+        const reach = narrow && offset < 0 ? 0.04 : 0.14;
+        const opacity = n === copies.length - 1 && offset < 0 ? 1 : 1 - clamp((Math.abs(offset) - reach) / (narrow ? 0.18 : 0.22));
         copy.style.opacity = opacity.toFixed(3);
         items[n].toggleAttribute("data-on", opacity > 0.35 || items[n].hasAttribute("data-on"));
       });

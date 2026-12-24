@@ -17,7 +17,7 @@ html:has(.story):not([data-past-story]) header {
   color: rgb(var(--text));
 }
 html:has(.story):not([data-past-story]) header {
-  background: linear-gradient(rgb(2 14 16 / 0.6), transparent) no-repeat border-box;
+  background: linear-gradient(rgb(2 14 16 / 0.82), rgb(2 14 16 / 0.42)) no-repeat border-box;
   border-color: transparent;
   backdrop-filter: none;
 }
@@ -63,6 +63,10 @@ html:has(.story):not([data-past-story]) header a[translate="no"] { color: rgb(va
   background: linear-gradient(0deg, rgb(2 14 16 / 0.82) 0%, rgb(2 14 16 / 0.45) 32%, transparent 52%);
 }
 
+/* the sunset is bright: a little more shade behind its words */
+.story[data-beat="0"] .story-scrim,
+.story[data-beat="4"] .story-scrim { box-shadow: inset 0 0 0 100vmax rgb(2 14 16 / 0.16); }
+
 .story-beats {
   position: relative;
   margin-top: -100svh;
@@ -71,7 +75,7 @@ html:has(.story):not([data-past-story]) header a[translate="no"] { color: rgb(va
 .beat {
   display: flex;
   align-items: flex-end;
-  height: 125svh;
+  height: 65svh;
   padding: 0 var(--gutter) 9svh;
 }
 .beat:first-child,
@@ -151,7 +155,7 @@ html:has(.story):not([data-past-story]) header a[translate="no"] { color: rgb(va
 
 @media (min-width: 1024px) {
   .story-scrim {
-    background: linear-gradient(90deg, rgb(2 14 16 / 0.72) 0%, rgb(2 14 16 / 0.42) 34%, transparent 58%);
+    background: linear-gradient(90deg, rgb(2 14 16 / 0.6) 0%, rgb(2 14 16 / 0.3) 30%, transparent 50%);
   }
   .beat {
     align-items: center;

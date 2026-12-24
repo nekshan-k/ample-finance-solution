@@ -114,6 +114,19 @@ export default async function HomePage({ params }: PageProps) {
           <ContactDetails />
         </div>
       </Section>
+
+      {/* required by the licence of the photo the silhouette in the story was cut from */}
+      <p className="px-4 py-6 text-center text-xs text-muted">
+        Story silhouette adapted from{" "}
+        <a href="https://commons.wikimedia.org/wiki/File:Rain_Above_the_City_-_Flickr_-_skylerorking.jpg" className="underline" rel="noopener noreferrer" target="_blank">
+          Rain Above the City
+        </a>{" "}
+        by Skyler King,{" "}
+        <a href="https://creativecommons.org/licenses/by/2.0/" className="underline" rel="license noopener noreferrer" target="_blank">
+          CC BY 2.0
+        </a>
+        .
+      </p>
     </>
   );
 }
