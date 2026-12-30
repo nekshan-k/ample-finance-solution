@@ -1,4 +1,4 @@
-# 💰 Ample Finance - Wealth Management Platform
+# 💰 AMPL Finance - Wealth Management Platform
 
 <div align="center">
 
@@ -32,7 +32,7 @@
 
 ## 🌟 Overview
 
-**Ample Finance** is a comprehensive wealth management platform built with cutting-edge web technologies. It provides users with tools to manage investments, calculate SIP returns, explore financial products, and make informed investment decisions.
+**AMPL Finance** is a comprehensive wealth management platform built with cutting-edge web technologies. It provides users with tools to manage investments, calculate SIP returns, explore financial products, and make informed investment decisions.
 
 ### 🎯 Purpose
 
@@ -502,8 +502,8 @@ npm run start
 Create `.env.local` for environment-specific variables:
 
 ```env
-NEXT_PUBLIC_API_URL=https://api.example.com
-NEXT_PUBLIC_SITE_URL=https://amplefinance.com
+NEXT_PUBLIC_API_URL=https://api.exAMPL.com
+NEXT_PUBLIC_SITE_URL=https://AMPLfinance.com
 ```
 
 ---
@@ -573,7 +573,7 @@ test: Add tests for calculator component
 
 Having issues? Here's how to get help:
 
-- 📧 **Email**: support@amplefinance.com
+- 📧 **Email**: support@AMPLfinance.com
 - 💬 **Discord**: [Join our community](#)
 - 🐛 **Issues**: [GitHub Issues](https://github.com/yourusername/grow-wealth-hub/issues)
 - 📖 **Docs**: [Full Documentation](#)
@@ -600,8 +600,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### ⭐ Star this repository if you find it helpful!
 
-Made with ❤️ by the Ample Finance Team
+Made with ❤️ by the AMPL Finance Team
 
-[Back to Top](#-ample-finance---wealth-management-platform)
+[Back to Top](#-AMPL-finance---wealth-management-platform)
 
 </div>

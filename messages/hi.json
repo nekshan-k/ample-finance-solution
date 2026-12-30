@@ -555,7 +555,7 @@
       "name": "पूरा नाम *",
       "namePlaceholder": "राज कुमार",
       "email": "ईमेल *",
-      "emailPlaceholder": "raj@example.com",
+      "emailPlaceholder": "raj@exAMPL.com",
       "phone": "फोन",
       "phonePlaceholder": "+91 98765 43210",
       "subject": "विषय *",

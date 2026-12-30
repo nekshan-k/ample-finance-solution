@@ -14,7 +14,7 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#10b981',
+          background: '#006969',
           borderRadius: '20%',
         }}
       >

@@ -429,7 +429,7 @@
   "about": {
     "title": "Tentang Kami",
     "subtitle": "Memberdayakan Jutaan",
-    "description": "Pelajari bagaimana Ample Finance membuat penciptaan kekayaan dapat diakses oleh setiap orang India.",
+    "description": "Pelajari bagaimana AMPL Finance membuat penciptaan kekayaan dapat diakses oleh setiap orang India.",
     "stats": {
       "investors": {
         "value": "2M+",
@@ -451,7 +451,7 @@
     "story": {
       "tag": "Cerita Kami",
       "title": "Lahir dari Keyakinan Sederhana",
-      "para1": "Ample Finance didirikan pada tahun 2020 dengan visi tunggal: membuat investasi semudah memesan makanan secara online. Kami melihat jutaan orang India yang ingin meningkatkan kekayaan mereka tetapi terhalang oleh proses yang kompleks dan saran yang penuh jargon.",
+      "para1": "AMPL Finance didirikan pada tahun 2020 dengan visi tunggal: membuat investasi semudah memesan makanan secara online. Kami melihat jutaan orang India yang ingin meningkatkan kekayaan mereka tetapi terhalang oleh proses yang kompleks dan saran yang penuh jargon.",
       "para2": "Para pendiri kami, yang berasal dari latar belakang Goldman Sachs dan Google, tahu bahwa teknologi dapat menjembatani kesenjangan ini. Mereka menetapkan tujuan untuk membangun platform yang dapat digunakan siapa saja – baik Anda seorang investor pemula atau profesional berpengalaman.",
       "para3": "Hari ini, kami melayani lebih dari 2 juta investor di seluruh India, membantu mereka membangun kekayaan melalui opsi investasi yang cerdas dan dapat diakses. Dan kami baru saja memulai.",
       "established": "Didirikan 2020"
@@ -508,7 +508,7 @@
     },
     "cta": {
       "title": "Bergabunglah dengan Keluarga Kami yang Berkembang",
-      "description": "Mulai perjalanan investasi Anda dengan Ample Finance hari ini dan menjadi bagian dari komunitas investor 2M+ kami.",
+      "description": "Mulai perjalanan investasi Anda dengan AMPL Finance hari ini dan menjadi bagian dari komunitas investor 2M+ kami.",
       "startInvesting": "Mulai Investasi",
       "contactUs": "Hubungi Kami"
     }
@@ -541,7 +541,7 @@
       "name": "Nama Lengkap *",
       "namePlaceholder": "John Doe",
       "email": "Email *",
-      "emailPlaceholder": "john@example.com",
+      "emailPlaceholder": "john@exAMPL.com",
       "phone": "Telepon",
       "phonePlaceholder": "+91 98765 43210",
       "subject": "Subjek *",
@@ -625,7 +625,7 @@
       "disclaimer": "Penafian",
       "regulatory": "Regulasi"
     },
-    "copyright": "© 2024 Ample Finance. Semua hak dilindungi."
+    "copyright": "© 2024 AMPL Finance. Semua hak dilindungi."
   },
   "auth": {
     "login": "Masuk",
