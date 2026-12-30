@@ -1,0 +1,208 @@
+/* ═══════════════════════════════════════════════════
+   AMPL WEALTH — Cinematic Gold Logo Reveal (8s)
+   ═══════════════════════════════════════════════════ */
+
+.lr {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* ── Deep midnight-navy background ── */
+.lr-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, #0c1e30 0%, #071426 40%, #030a12 100%);
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lr[data-phase="hero"] .lr-bg {
+  opacity: 0;
+  transition-duration: 1.8s;
+}
+
+/* ── Canvas layer (particles, flare, beam, floor) ── */
+.lr-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Logo container ── */
+.lr-logo {
+  position: relative;
+  width: min(82vw, 720px);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lr[data-phase="emblem"] .lr-logo,
+.lr[data-phase="letters"] .lr-logo,
+.lr[data-phase="tagline"] .lr-logo {
+  opacity: 1;
+  transform: scale(1);
+}
+.lr[data-phase="hero"] .lr-logo {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 1.2s cubic-bezier(0.4, 0, 1, 1) 0.3s,
+    transform 1.8s cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ── SVG base ── */
+.lr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Stroke-drawn paths ── */
+.lr-p {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease;
+}
+
+/* Ring draws during emblem phase */
+.lr-p--ring {
+  stroke-dasharray: 1140;
+  stroke-dashoffset: 1140;
+}
+.lr-p--ring2 {
+  stroke-dasharray: 1030;
+  stroke-dashoffset: 1030;
+}
+
+.lr[data-phase="emblem"] .lr-p--ring,
+.lr[data-phase="letters"] .lr-p--ring,
+.lr[data-phase="tagline"] .lr-p--ring {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0s;
+  transition-duration: 1.4s;
+}
+.lr[data-phase="emblem"] .lr-p--ring2,
+.lr[data-phase="letters"] .lr-p--ring2,
+.lr[data-phase="tagline"] .lr-p--ring2 {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.2s;
+  transition-duration: 1.4s;
+}
+
+/* Emblem interior */
+.lr[data-phase="emblem"] .lr-p--em1,
+.lr[data-phase="letters"] .lr-p--em1,
+.lr[data-phase="tagline"] .lr-p--em1 {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.4s;
+}
+.lr[data-phase="emblem"] .lr-p--em2,
+.lr[data-phase="letters"] .lr-p--em2,
+.lr[data-phase="tagline"] .lr-p--em2 {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+.lr[data-phase="emblem"] .lr-p--em3,
+.lr[data-phase="letters"] .lr-p--em3,
+.lr[data-phase="tagline"] .lr-p--em3 {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.7s;
+}
+.lr[data-phase="emblem"] .lr-p--em4,
+.lr[data-phase="letters"] .lr-p--em4,
+.lr[data-phase="tagline"] .lr-p--em4 {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.8s;
+}
+
+/* AMPL letters draw during letters phase */
+.lr[data-phase="letters"] .lr-p--la,
+.lr[data-phase="tagline"] .lr-p--la {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0s;
+  transition-duration: 1.2s;
+}
+.lr[data-phase="letters"] .lr-p--lm,
+.lr[data-phase="tagline"] .lr-p--lm {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.2s;
+  transition-duration: 1.2s;
+}
+.lr[data-phase="letters"] .lr-p--lp,
+.lr[data-phase="tagline"] .lr-p--lp {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.4s;
+  transition-duration: 1.2s;
+}
+.lr[data-phase="letters"] .lr-p--ll,
+.lr[data-phase="tagline"] .lr-p--ll {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0.6s;
+  transition-duration: 1.2s;
+}
+
+/* Tagline draws during tagline phase */
+.lr-p--tag {
+  stroke-dasharray: 3500;
+  stroke-dashoffset: 3500;
+}
+.lr[data-phase="tagline"] .lr-p--tag {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0s;
+  transition-duration: 1.4s;
+}
+
+/* ── Solid filled version ── */
+.lr-svg--solid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stroke version fades as solid appears */
+.lr[data-phase="tagline"] .lr-svg--solid {
+  opacity: 1;
+  transition-delay: 0.8s;
+}
+.lr[data-phase="tagline"] .lr-svg--stroke {
+  opacity: 0;
+  transition: opacity 0.6s ease 1.2s;
+}
+
+/* Hero phase: solid stays visible until container fades */
+.lr[data-phase="hero"] .lr-svg--solid {
+  opacity: 1;
+}
+.lr[data-phase="hero"] .lr-svg--stroke {
+  opacity: 0;
+}
+
+/* ── Full overlay exit ── */
+.lr[data-phase="hero"] {
+  pointer-events: none;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .lr { display: none; }
+}

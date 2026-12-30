@@ -4,6 +4,7 @@ import { Backdrop } from "@/components/layout/Backdrop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LiquidCursor } from "@/components/ui/LiquidCursor";
+import { LogoReveal } from "@/components/ui/LogoReveal";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { display, displayRupee, sans, sansRupee } from "@/lib/fonts";
 import { locales } from "@/lib/i18n";
@@ -65,6 +66,7 @@ export default function RootLayout({ children, params }: { children: React.React
         <a href="#main" className="sr-only z-50 rounded-full bg-action px-5 py-3 font-semibold text-action-on focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
+        <LogoReveal />
         <Backdrop />
         <Header />
         <main id="main">{children}</main>
