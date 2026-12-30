@@ -1,0 +1,265 @@
+/* Home story: cinematic scroll-driven photo story with Ken Burns motion. */
+
+.on-world,
+html:has(.story):not([data-past-story]) header {
+  color-scheme: dark;
+  --bg: 7 20 38;
+  --surface: 12 32 56;
+  --surface-2: 18 42 68;
+  --text: 245 240 230;
+  --muted: 168 181 198;
+  --line: 100 118 148;
+  --link: 214 183 123;
+  --action: 214 183 123;
+  --on-action: 7 20 38;
+  --accent: 214 183 123;
+  color: rgb(var(--text));
+}
+html:has(.story):not([data-past-story]) header {
+  background: linear-gradient(rgb(7 20 38 / 0.86), rgb(7 20 38 / 0.44)) no-repeat border-box;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+html:has(.story):not([data-past-story]) header a[translate="no"] { color: rgb(var(--gold)); }
+
+.story {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h));
+}
+.story-world {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #071426;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STACK-BASED REVEAL + SCROLL-DRIVEN KEN BURNS
+   ═══════════════════════════════════════════════════════════ */
+
+.story-bgs { position: absolute; inset: 0; }
+
+.story-bg {
+  position: absolute;
+  inset: -50px;
+  opacity: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform, opacity;
+  transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* fixed z-index stack */
+.story-bg[data-scene="0"] { z-index: 1; }
+.story-bg[data-scene="1"] { z-index: 2; }
+.story-bg[data-scene="2"] { z-index: 3; }
+.story-bg[data-scene="3"] { z-index: 4; }
+.story-bg[data-scene="4"] { z-index: 5; }
+.story-bg[data-scene="5"] { z-index: 6; }
+
+/* scene 0: always visible */
+.story-bg[data-scene="0"] { opacity: 1; }
+
+/* scene N visible from beat N onward */
+.story[data-beat="1"] .story-bg[data-scene="1"],
+.story[data-beat="2"] .story-bg[data-scene="1"],
+.story[data-beat="3"] .story-bg[data-scene="1"],
+.story[data-beat="4"] .story-bg[data-scene="1"],
+.story[data-beat="5"] .story-bg[data-scene="1"] { opacity: 1; }
+
+.story[data-beat="2"] .story-bg[data-scene="2"],
+.story[data-beat="3"] .story-bg[data-scene="2"],
+.story[data-beat="4"] .story-bg[data-scene="2"],
+.story[data-beat="5"] .story-bg[data-scene="2"] { opacity: 1; }
+
+.story[data-beat="3"] .story-bg[data-scene="3"],
+.story[data-beat="4"] .story-bg[data-scene="3"],
+.story[data-beat="5"] .story-bg[data-scene="3"] { opacity: 1; }
+
+.story[data-beat="4"] .story-bg[data-scene="4"],
+.story[data-beat="5"] .story-bg[data-scene="4"] { opacity: 1; }
+
+.story[data-beat="5"] .story-bg[data-scene="5"] { opacity: 1; }
+
+/* cinematic vignette */
+.story-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 50%, transparent 20%, rgba(7,20,38,0.2) 60%, rgba(7,20,38,0.5) 100%),
+    linear-gradient(180deg, rgba(7,20,38,0.15) 0%, transparent 25%, transparent 65%, rgba(7,20,38,0.4) 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FLOATING PARTICLES — ambient golden dust
+   ═══════════════════════════════════════════════════════════ */
+
+.story-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(214,183,123,0.6) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 65%, rgba(214,183,123,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 40% 15%, rgba(214,183,123,0.5) 50%, transparent 100%),
+    radial-gradient(2px 2px at 55% 80%, rgba(214,183,123,0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 35%, rgba(214,183,123,0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 55%, rgba(214,183,123,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 15% 85%, rgba(214,183,123,0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.3) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(214,183,123,0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 35% 90%, rgba(255,255,255,0.2) 50%, transparent 100%);
+  animation: particles-drift 20s linear infinite;
+}
+@keyframes particles-drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, -15px); }
+  50% { transform: translate(5px, -30px); }
+  75% { transform: translate(-3px, -45px); }
+  100% { transform: translate(0, -60px); }
+}
+
+/* ═══════════════════════════════════════════════════════════ */
+
+/* text-readability gradient */
+.story-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(0deg, rgb(7 20 38 / 0.65) 0%, rgb(7 20 38 / 0.22) 25%, transparent 48%);
+}
+.story[data-beat="0"] .story-scrim,
+.story[data-beat="5"] .story-scrim { box-shadow: inset 0 0 0 100vmax rgb(7 20 38 / 0.08); }
+
+/* ── STORY BEATS: taller sections for each scene ── */
+
+.story-beats {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+  z-index: 9;
+}
+.beat {
+  display: flex;
+  align-items: flex-end;
+  height: 100svh;
+  padding: 0 var(--gutter) 9svh;
+}
+.beat:first-child { height: 100svh; }
+.beat:last-child  { height: 120svh; }
+
+.beat-copy {
+  max-width: 34rem;
+  pointer-events: auto;
+  text-shadow: 0 2px 32px rgb(0 0 0 / 0.7), 0 0 80px rgb(7 20 38 / 0.5);
+}
+.beat-copy:focus-within { opacity: 1 !important; }
+.beat-copy :is(h1, h2) {
+  font-size: clamp(2.5rem, 1.3rem + 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.beat-copy > p { margin-top: 1rem; }
+
+/* each beat brings its words in differently */
+.beat-copy > * {
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 1100ms var(--ease-out);
+}
+.beat-copy > :nth-child(2) { transition-delay: 120ms; }
+.beat-copy > :nth-child(3) { transition-delay: 240ms; }
+.story[data-live] .beat:not([data-on]) .beat-copy > * { opacity: 0; }
+.story[data-live] .beat:nth-child(1):not([data-on]) .beat-copy > * { transform: translate3d(0, 3rem, 0); }
+.story[data-live] .beat:nth-child(2):not([data-on]) .beat-copy > * { transform: translate3d(-3.5rem, 0, 0); }
+.story[data-live] .beat:nth-child(3):not([data-on]) .beat-copy > * { transform: translate3d(0, 3.5rem, 0); }
+.story[data-live] .beat:nth-child(4):not([data-on]) .beat-copy > * { transform: scale(0.86); }
+.story[data-live] .beat:nth-child(5):not([data-on]) .beat-copy > * { transform: translate3d(0, -2.5rem, 0); }
+.story[data-live] .beat:nth-child(6):not([data-on]) .beat-copy > * { transform: scale(0.9); }
+
+.scroll-hint {
+  display: block;
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(rgb(var(--gold)), transparent);
+  transform-origin: top;
+  animation: scroll-hint 2.2s var(--ease-in-out) infinite;
+}
+@keyframes scroll-hint {
+  0% { transform: scaleY(0); opacity: 1; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* where you are in the story */
+.story-dots {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.story-dots button {
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  width: 2.75rem;
+  height: 1.75rem;
+  padding-right: 0.5rem;
+}
+.story-dots span {
+  width: 1.25rem;
+  height: 2px;
+  background: rgb(255 255 255 / 0.4);
+  transform: scaleX(0.55);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.story[data-beat="0"] [data-dot="0"] span,
+.story[data-beat="1"] [data-dot="1"] span,
+.story[data-beat="2"] [data-dot="2"] span,
+.story[data-beat="3"] [data-dot="3"] span,
+.story[data-beat="4"] [data-dot="4"] span,
+.story[data-beat="5"] [data-dot="5"] span {
+  background: rgb(var(--gold));
+  transform: scaleX(1.25);
+}
+
+@media (min-width: 1024px) {
+  .story-scrim {
+    background: linear-gradient(90deg, rgb(7 20 38 / 0.55) 0%, rgb(7 20 38 / 0.18) 30%, transparent 50%);
+  }
+  .beat {
+    align-items: center;
+    padding: 0 max(var(--gutter), calc((100vw - var(--content-max)) / 2));
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-line {
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: rgb(var(--gold));
+    transform-origin: left;
+    animation: scroll-line linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes scroll-line {
+    from { transform: scaleX(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-copy > *,
+  .story-dots span { transition: none; }
+  .story[data-live] .beat:not([data-on]) .beat-copy > * { opacity: 1; transform: none; }
+  .scroll-hint { animation: none; }
+  .story-bg { transition: none; }
+  .story-particles { animation: none; }
+}

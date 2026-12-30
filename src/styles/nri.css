@@ -1,0 +1,96 @@
+/* The NRI map: a night chart of the world with routes home to India. */
+.nri-sea {
+  background:
+    radial-gradient(60rem 30rem at 68% 45%, rgb(232 193 108 / 0.1), transparent 70%),
+    #031a1c;
+}
+.nri-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md, 1rem);
+  /* lines of latitude and longitude */
+  background:
+    linear-gradient(rgb(var(--line) / 0.08) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, rgb(var(--line) / 0.08) 1px, transparent 1px) 0 0 / 8.333% 100%;
+}
+.nri-camera {
+  position: relative;
+}
+.nri-land {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--line) / 0.24);
+  mask: url(/maps/world-land.svg) center / 100% 100% no-repeat;
+  -webkit-mask: url(/maps/world-land.svg) center / 100% 100% no-repeat;
+}
+.nri-india {
+  fill: rgb(var(--gold) / 0.75);
+  stroke: rgb(var(--gold));
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.nri-route {
+  fill: none;
+  stroke: rgb(var(--line) / 0.45);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+.nri-route[data-on] {
+  stroke: rgb(var(--gold));
+  stroke-width: 2.25;
+  stroke-dasharray: none;
+}
+.nri-city { fill: rgb(var(--muted)); }
+.nri-city[data-on],
+.nri-dot { fill: #fff3d2; }
+.nri-dot { filter: drop-shadow(0 0 5px rgb(var(--gold))); }
+.nri-mumbai { fill: #041615; stroke: #fff3d2; stroke-width: 2; }
+.nri-ping {
+  fill: none;
+  stroke: rgb(var(--gold));
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nri-ping 2.6s ease-out infinite;
+}
+@keyframes nri-ping {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(5); opacity: 0; }
+}
+.nri-label {
+  position: absolute;
+  translate: -50% calc(-100% - 0.6rem);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgb(var(--muted));
+  text-shadow: 0 1px 6px #021012;
+  pointer-events: none;
+}
+.nri-label[data-side="below"] { translate: -50% 0.6rem; }
+/* a city near the right edge keeps its name inside the map */
+.nri-label[data-edge] { translate: -85% calc(-100% - 0.6rem); }
+.nri-label[data-on] { color: #fff3d2; font-size: 0.875rem; }
+.nri-label[data-home] { color: rgb(var(--gold)); font-size: 0.875rem; }
+
+@media (max-width: 639px) {
+  .nri-map {
+    display: grid;
+    align-items: center;
+    aspect-ratio: 4 / 3;
+  }
+  .nri-camera {
+    transform-origin: var(--cx) var(--cy);
+    transform: translate(calc(50% - var(--cx)), calc(50% - var(--cy))) scale(var(--zoom));
+    transition: transform 700ms var(--ease-in-out);
+  }
+  /* names keep their size while the map zooms */
+  .nri-label { scale: calc(1 / var(--zoom)); transform-origin: center; }
+  .nri-label:not([data-on], [data-home]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nri-dot,
+  .nri-ping { display: none; }
+  .nri-camera { transition: none; }
+}

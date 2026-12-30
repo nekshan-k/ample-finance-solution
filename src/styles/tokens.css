@@ -1,0 +1,65 @@
+/* Design tokens: the single source for colour, type, spacing and motion.
+   Colours are RGB channels so Tailwind can apply alpha. */
+:root {
+  color-scheme: light;
+
+  --bg: 243 248 247;
+  --surface: 255 255 255;
+  --surface-2: 232 242 239;
+  --text: 5 34 32;
+  --muted: 66 90 86;
+  --line: 0 84 84;
+  --link: 0 105 105;
+  --action: 0 92 92;
+  --on-action: 255 255 255;
+  --accent: 125 94 31;      /* gold that is safe as text on light */
+
+  --gold: 212 179 103;      /* logo gold: fills and dark surfaces */
+  --teal: 0 105 105;        /* logo teal */
+  --aqua: 29 160 150;
+  --night: 4 24 23;         /* always-dark panels */
+  --on-night: 234 244 241;
+
+  --aurora-strength: 0.2;
+
+  /* Type: fluid between 360px and 1440px */
+  --text-display: clamp(2.375rem, 1.5rem + 3.9vw, 4.75rem);
+  --text-h1: clamp(2.125rem, 1.6rem + 2.4vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  /* Spacing */
+  --section-y: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+  --content-max: 76rem;
+  --header-h: 4.25rem;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.75rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 420ms;
+  --dur-slow: 700ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: 4 22 21;
+  --surface: 9 39 37;
+  --surface-2: 13 51 48;
+  --text: 234 244 241;
+  --muted: 168 196 190;
+  --line: 120 208 196;
+  --link: 104 212 198;
+  --action: 212 179 103;
+  --on-action: 5 30 28;
+  --accent: 232 207 138;
+
+  --aurora-strength: 0.32;
+}
