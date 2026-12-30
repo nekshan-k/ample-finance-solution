@@ -1,5 +1,5 @@
-/** The story has five beats. Everything in the world is a function of the stage, 0..4. */
-export const BEATS = 5;
+/** The story has six scenes. Everything in the world is a function of the stage, 0..5. */
+export const BEATS = 6;
 
 export const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 export const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -17,16 +17,6 @@ export function stageAt(progress: number) {
 
 /** Updated once per frame by the rig and read by every part of the world. */
 export type Clock = { progress: number; s: number; t: number; dt: number };
-
-/* Island outline and ground height, shared by the island, the water and everything placed on it. */
-export const coast = (angle: number) => 6 * (1 + 0.1 * Math.sin(3 * angle + 0.6) + 0.06 * Math.sin(5 * angle + 2));
-
-export function groundAt(x: number, z: number) {
-  const q = Math.hypot(x, z) / coast(Math.atan2(z, x));
-  const bumps = 0.08 * Math.sin(x * 1.7 + z * 0.9) * Math.cos(z * 1.3 - x * 0.6);
-  // a level garden, a gentle beach, then the drop into the sea
-  return 0.62 + bumps * (1 - range(q, 0.7, 0.9)) - smooth(range(q, 0.56, 0.9)) * 0.46 - smooth(range(q, 0.9, 1.2)) * 0.7;
-}
 
 /** Deterministic random, so the world is the same on every visit. */
 export function seeded(seed: number) {

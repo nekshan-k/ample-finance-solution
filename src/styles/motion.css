@@ -267,7 +267,3 @@ html[data-motion="off"] .pulse-y {
   .mobile-menu[open] { animation: none; }
 }
 
-/* the liquid cursor replaces the arrow once the mouse has moved */
-html.liquid-cursor,
-html.liquid-cursor * { cursor: none !important; }
-html.liquid-cursor :is(input, textarea, select, dialog, dialog *, [contenteditable]) { cursor: auto !important; }

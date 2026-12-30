@@ -4,7 +4,7 @@ import { LogoIntro } from "@/components/brand/LogoIntro";
 import { Backdrop } from "@/components/layout/Backdrop";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { LiquidCursor } from "@/components/ui/LiquidCursor";
+
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { display, displayRupee, sans, sansRupee } from "@/lib/fonts";
 import { locales } from "@/lib/i18n";
@@ -72,7 +72,7 @@ export default function RootLayout({ children, params }: { children: React.React
         <main id="main">{children}</main>
         <Footer />
         <RevealObserver />
-        <LiquidCursor />
+
       </body>
     </html>
   );

@@ -1,13 +1,14 @@
 /* DRAFT COPY for the home page. No figures or licence claims. To be confirmed by AMPL Wealth. */
 import type { TitledText } from "@/components/ui/blocks";
 
-/** The five beats of the story. Few words: the world does the telling. */
+/** Six scenes of the story. Few words: the world does the telling. */
 export const beats = [
-  { name: "One rupee", title: "Every rupee has a job to do.", text: "Follow one, and watch what it builds." },
-  { name: "A home", title: "First, a home.", text: "Home, personal, car and business loans, compared before you borrow.", link: "Explore loans", href: "/pages/products/loans" },
-  { name: "Growth", title: "Then it grows.", text: "SIPs, funds, deposits and retirement. Returns move with the market and are not guaranteed.", link: "Explore investments", href: "/pages/products/mutual-funds" },
-  { name: "Protection", title: "Storms come. It holds.", text: "Life, health, motor and home cover for the people who depend on you.", link: "Explore insurance", href: "/pages/products/insurance" },
-  { name: "Home, growth, protection", title: "One rupee. A whole life.", text: "Plan your home, your growth and your protection in one place.", link: "Talk to an advisor", href: "/pages/contact" },
+  { name: "Global", title: "Your world may be global.", text: "Your ambitions know no boundaries." },
+  { name: "India", title: "Thousands of miles apart. Connected to what matters.", text: "Stay connected to the financial opportunities that matter back home.", link: "Explore NRI solutions", href: "/pages/nri-solutions" },
+  { name: "Loans", title: "Your ambitions in India deserve a way forward.", text: "Explore financial solutions that bring your goals closer.", link: "Explore loans", href: "/pages/products/loans" },
+  { name: "Investments", title: "Build today for the future you imagine.", text: "Explore investment opportunities in India while living across the world.", link: "Explore investments", href: "/pages/products/mutual-funds" },
+  { name: "Insurance", title: "Some things deserve to be protected.", text: "Protect what matters, wherever life takes you.", link: "Explore insurance", href: "/pages/products/insurance" },
+  { name: "AMPL Wealth", title: "Wherever life takes you, your financial future stays within reach.", text: "Your ambitions in India deserve the right financial partner.", link: "Talk to an AMPL advisor", href: "/pages/contact" },
 ];
 
 export const services = [
